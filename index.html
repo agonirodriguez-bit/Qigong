@@ -89,6 +89,10 @@ p{margin:0}
 .choice span{font-size:.88rem;opacity:.85}
 .choice.qg{background:var(--jade);color:var(--btn-ink)}
 .choice.md{background:var(--lav);color:var(--btn-ink)}
+.choice.ls{grid-column:1/-1;min-height:5.5rem;flex-direction:row;align-items:center;justify-content:flex-start;gap:.9rem;background:linear-gradient(120deg,#3B5B86,#7E6AA8 60%,#E9A27C);color:#fff}
+.choice.ls svg{margin:0;width:3rem;height:3rem}
+.choice.ls b{font-size:1.35rem}
+.choice.ls span{display:block}
 .ch-sun{fill:var(--dawn)} .ch-hill{fill:color-mix(in srgb, var(--btn-ink) 30%, transparent)}
 .ch-fig{fill:none;stroke:var(--btn-ink);stroke-width:2.6;stroke-linecap:round} .ch-fig circle{fill:var(--jade)}
 .ch-halo{fill:color-mix(in srgb, var(--btn-ink) 22%, transparent)} .ch-orb{fill:var(--dawn)}
@@ -185,6 +189,49 @@ p{margin:0}
 .mp-done{display:flex;flex-direction:column;gap:.8rem;text-align:center;align-items:center}
 .mp-done .btn{width:100%}
 .cd{position:relative}
+
+/* Noche */
+body.night{--bg:#121A2B;--bg2:#1B2540;--ink:#E3E7F3;--soft:#9AA6C4;--jade:#8FA8E8;--dawn:#E8C98F;--track:#2A3656;--btn-ink:#121A2B;--lav:#B8A4DC;color-scheme:dark;background:var(--bg);color:var(--ink)}
+.q-seg{display:flex;background:var(--bg2);border-radius:999px;padding:.25rem;gap:.2rem}
+body.night #voice-toggle{display:none}
+.q-seg button{flex:1;font:inherit;font-weight:500;border:0;background:none;color:var(--soft);border-radius:999px;min-height:2.8rem;cursor:pointer}
+.q-seg button[aria-pressed="true"]{background:var(--jade);color:var(--btn-ink)}
+.day.done.nt i{background:var(--dawn);border-color:var(--dawn)}
+.cd.done.nt{background:var(--dawn);border-color:var(--dawn);color:#121A2B}
+/* Avisos */
+.avisos-link{align-self:center;margin-top:.4rem}
+.avisos{flex:1;display:flex;flex-direction:column;gap:1rem}
+.av-list{display:flex;flex-direction:column;gap:.5rem}
+.av-row{display:flex;align-items:center;gap:.75rem;background:var(--bg2);border-radius:1rem;padding:.7rem .9rem}
+.av-sw{flex:1;display:flex;align-items:center;gap:.7rem;cursor:pointer}
+.av-sw input{width:1.3rem;height:1.3rem;accent-color:var(--jade)}
+.av-sw span{display:flex;flex-direction:column}
+.av-sw b{font-weight:500}
+.av-sw small{color:var(--soft);font-size:.82rem}
+.av-row input[type=time]{font:inherit;font-weight:600;border:1.5px solid var(--track);background:var(--bg);color:var(--ink);border-radius:.6rem;padding:.4rem .5rem;min-height:2.6rem}
+.av-msg{font-size:.92rem;min-height:1.3em}
+.av-note{font-size:.85rem}
+
+/* Paisajes */
+.land{flex:1;display:flex;flex-direction:column;gap:1rem}
+.land-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.land-tile{font:inherit;border:0;border-radius:1.1rem;aspect-ratio:1.15;padding:.75rem;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;box-shadow:inset 0 -40px 40px -10px rgba(0,0,0,.35)}
+.land-tile b{font-family:var(--display);font-size:1.15rem;position:relative}
+.land-tile span{font-size:.8rem;opacity:.9;position:relative}
+.land-tile:focus-visible{outline:3px solid var(--dawn);outline-offset:2px}
+.lplay{position:fixed;inset:0;z-index:60;background:#000}
+#land-cv,.lv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.lv{opacity:0;transition:opacity 2.5s ease}
+.lv.on{opacity:1}
+.lv[hidden]{display:none}
+.lplay::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.35))}
+.lp-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + .8rem) 1rem calc(env(safe-area-inset-bottom,0px) + 1rem);transition:opacity .6s ease;color:#fff}
+.lp-ui.hide{opacity:0;pointer-events:none}
+.lp-top{display:flex;align-items:center;gap:.8rem}
+.lp-top span:first-of-type{flex:1;font-family:var(--display);font-size:1.15rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.lp-top span:last-child{font-variant-numeric:tabular-nums;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.lp-bot{display:flex;justify-content:center}
+.lp-btn{font:inherit;color:#fff;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.55rem 1.1rem;min-height:2.8rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
 /* Respiración guiada */
 .breath-cue{position:absolute;left:0;right:0;bottom:18%;text-align:center;font-size:.9rem;color:var(--soft);display:none}
@@ -315,13 +362,19 @@ p{margin:0}
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" class="ch-halo"/><circle cx="32" cy="32" r="14" class="ch-orb"/></svg>
         <b>Meditación</b><span>Respiración guiada o silencio</span>
       </button>
+    <button class="choice ls" id="go-land">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="22" r="7" class="ch-sun"/><path d="M2 46 L18 30 L28 40 L40 24 L62 46 V60 H2 Z" class="ch-hill"/></svg>
+      <b>Paisajes</b><span>Mira, escucha y relájate</span>
+    </button>
     </div>
+    <button class="guide-link avisos-link" id="open-avisos">Avisos y horarios</button>
   </section>
 
   <!-- Qigong -->
   <section class="qhome" id="qhome" hidden>
-    <div class="guide-top"><button class="chip" id="qh-back">Inicio</button><h2>Qigong de la mañana</h2></div>
-    <p class="soft">9 movimientos de un minuto, con un respiro para cambiar de posición entre uno y otro.</p>
+    <div class="guide-top"><button class="chip" id="qh-back">Inicio</button><h2 id="qh-title">Qigong de la mañana</h2></div>
+    <div class="q-seg" role="group" aria-label="Rutina"><button data-r="manana">☀︎ Mañana</button><button data-r="noche">☾ Noche</button></div>
+    <p class="soft" id="qh-desc">9 movimientos de un minuto, con un respiro para cambiar de posición entre uno y otro.</p>
     <div class="week">
       <p id="streak-intro"></p>
       <div class="days" id="days-intro"></div>
@@ -395,7 +448,7 @@ p{margin:0}
     <div class="med-chips med-opts" id="med-opts"></div>
     <p class="med-desc" id="med-desc"></p>
     <div class="med-row"><span class="med-lbl">Duración</span><div class="med-chips" id="med-dur"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button></div></div>
-    <div class="med-row"><span class="med-lbl">Fondo</span><div class="med-chips" id="med-amb"><button data-v="bowl">Cuenco</button><button data-v="rain">Lluvia</button><button data-v="waves">Olas</button><button data-v="birds">Pájaros</button><button data-v="none">Silencio</button></div></div>
+    <div class="med-row"><span class="med-lbl">Fondo</span><div class="med-chips" id="med-amb"><button data-v="bowl">Cuenco</button><button data-v="rain">Lluvia</button><button data-v="waves">Olas</button><button data-v="birds">Pájaros</button><button data-v="handpan">Handpan</button><button data-v="none">Silencio</button></div></div>
     <p class="soft med-note" id="med-note"></p>
     <div class="med-bar"><div class="med-bar-in"><p id="med-sum"></p><button class="btn primary" id="med-start">Empezar</button></div></div>
     <div class="intro-links"><button class="guide-link" id="open-mhist">Historial de meditación</button></div>
@@ -416,11 +469,40 @@ p{margin:0}
   </section>
 
   <!-- Final -->
+  <!-- Paisajes: elegir -->
+  <section class="land" id="land" hidden>
+    <div class="guide-top"><button class="chip" id="land-back">Inicio</button><h2>Paisajes</h2></div>
+    <p class="soft">Elige un paisaje, deja el móvil delante y respira. Toca la pantalla para ver los controles.</p>
+    <div class="land-grid" id="land-grid"></div>
+    <div class="med-row"><span class="med-lbl">Duración</span><div class="med-chips" id="land-dur"><button data-v="10">10 min</button><button data-v="20">20 min</button><button data-v="30">30 min</button><button data-v="0">Sin límite</button></div></div>
+  </section>
+
+  <!-- Paisajes: en pantalla -->
+  <section class="lplay" id="lplay" hidden>
+    <video id="land-vid" class="lv" muted playsinline preload="auto" aria-hidden="true" hidden></video>
+    <video id="land-vid2" class="lv" muted playsinline preload="auto" aria-hidden="true" hidden></video>
+    <canvas id="land-cv" aria-hidden="true"></canvas>
+    <div class="lp-ui" id="lp-ui">
+      <div class="lp-top"><button class="lp-btn" id="lp-close">Cerrar</button><span id="lp-name"></span><span id="lp-left"></span></div>
+      <div class="lp-bot"><button class="lp-btn" id="lp-mute">Silenciar</button></div>
+    </div>
+  </section>
+
+  <!-- Avisos -->
+  <section class="avisos" id="avisos" hidden>
+    <div class="guide-top"><button class="chip" id="av-back">Inicio</button><h2>Avisos</h2></div>
+    <p class="soft">Elige cuándo quieres que te avise el iPhone. Los avisos se añaden a tu Calendario como eventos que se repiten, con su notificación y el enlace a la app.</p>
+    <div class="av-list" id="av-list"></div>
+    <button class="btn primary" id="av-add">Añadir avisos al calendario</button>
+    <p class="av-msg" id="av-msg" aria-live="polite"></p>
+    <p class="soft av-note">Si más adelante cambias las horas, borra antes los avisos antiguos del Calendario para que no se dupliquen. Y si usas estos avisos, puedes borrar los de Qigong que tenías en Recordatorios para no recibir dos.</p>
+  </section>
+
   <section class="done" id="done" hidden>
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
     </div>
-    <h2>Rutina completada</h2>
+    <h2 id="done-title">Rutina completada</h2>
     <p class="lead" id="done-msg" style="color:var(--soft)">Buen comienzo de día.</p>
     <div class="week">
       <p id="streak-done"></p>
@@ -506,7 +588,10 @@ function renderWeek(daysEl, textEl){
 
 const REASONS = ["Sin tiempo", "Me encuentro mal", "Día de descanso", "Otro motivo"];
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
-function refreshIntro(){ renderWeek($("days-intro"), $("streak-intro")); }
+function refreshIntro(){
+  if(typeof routine !== "undefined" && routine === "noche"){ renderNightWeek($("days-intro"), $("streak-intro")); $("today").textContent = ""; $("go").textContent = "Empezar rutina de noche"; greet(); }
+  else renderWeek($("days-intro"), $("streak-intro"));
+}
 function renderToday(){
   greet();
   const box = $("today"); box.textContent = "";
@@ -551,7 +636,7 @@ function buzz(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 
 async function keepAwake(){ try{ if("wakeLock" in navigator) wake = await navigator.wakeLock.request("screen"); }catch(e){} }
 function releaseAwake(){ try{ wake && wake.release(); }catch(e){} wake = null; }
-document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && (running || (med && med.running))){ keepAwake(); ambLevel(true); } });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && (running || (med && med.running) || (lp && !lp.muted))){ keepAwake(); ambLevel(true); } });
 
 /* Sonidos de naturaleza (generados en el propio móvil) */
 const AMB = [
@@ -818,7 +903,7 @@ $("amb-toggle").addEventListener("click", () => {
 renderAmbBtn();
 const volEl = $("amb-vol"); volEl.value = ambVol;
 volEl.addEventListener("input", () => { ambVol = +volEl.value; try{ localStorage.setItem("qigong-vol", String(ambVol)); }catch(e){} ambLevel(running); });
-function show(id){ ["intro","qhome","session","done","guide","history","medit","mplay"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
+function show(id){ ["intro","qhome","session","done","guide","history","medit","mplay","avisos","land","lplay"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
 
 function setStep(i, rest = false){
   idx = i; resting = rest; total = (rest ? (i === 0 ? PREP : REST) : DUR)*1000; remaining = total; lastSec = null;
@@ -834,7 +919,7 @@ function setStep(i, rest = false){
     $("name").textContent = STEPS[i].name;
     $("how").textContent = i === 0 ? "Pies a la anchura de las caderas, rodillas sueltas y hombros relajados." : STEPS[i].how;
     $("next").textContent = "Empieza en unos segundos";
-    voiceRest(i);
+    if(routine !== "noche") voiceRest(i);
   } else {
     $("stepno").textContent = `${i+1} de ${STEPS.length}`;
     $("name").textContent = STEPS[i].name;
@@ -909,7 +994,7 @@ function draw(){
   $("time").textContent = Math.floor(secs/60) + ":" + String(secs%60).padStart(2,"0");
   arc.style.strokeDashoffset = C * (1 - remaining/total);
   if(running && secs !== lastSec){
-    if(secs>0 && secs<=3) tick();
+    if(secs>0 && secs<=3 && routine !== "noche") tick();
     lastSec = secs;
   }
 }
@@ -923,7 +1008,7 @@ function loop(){
 }
 
 function advance(){
-  if(resting){ chime(); buzz([120,80,120]); setStep(idx, false); }
+  if(resting){ if(routine === "noche") bowlStrike(196, 0.06); else chime(); buzz([120,80,120]); setStep(idx, false); }
   else if(idx < STEPS.length-1){ setStep(idx+1, true); }
   else finish();
 }
@@ -937,14 +1022,23 @@ function setRunning(r){
 }
 
 function finish(){
-  setRunning(false); stopAmbient(); finale(); buzz([200,100,200,100,400]); stopVoice(); voiceClip("fin", 0.6);
-  saveToday(); renderWeek($("days-done"), $("streak-done"));
+  setRunning(false); stopAmbient(); stopVoice();
+  if(routine === "noche"){
+    bowlStrike(196, 0.08); setTimeout(() => bowlStrike(196, 0.06), 2500);
+    saveNightToday(); renderNightWeek($("days-done"), $("streak-done"));
+    $("done-title").textContent = "Buenas noches"; $("done-msg").textContent = "Que descanses. El cuerpo ya está listo para dormir.";
+  } else {
+    finale(); buzz([200,100,200,100,400]); voiceClip("fin", 0.6);
+    saveToday(); renderWeek($("days-done"), $("streak-done"));
+    $("done-title").textContent = "Rutina completada"; $("done-msg").textContent = "Buen comienzo de día.";
+  }
   show("done");
 }
 
 $("go").addEventListener("click", () => {
   try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){ audio = null; }
   ensureAmb();
+  document.querySelector(".s-name").textContent = routine === "noche" ? "Qigong de la noche" : "Qigong de la mañana";
   show("session"); setStep(0, true); setRunning(true);
 });
 $("pause").addEventListener("click", () => { if(audio && audio.state !== "running"){ try{ audio.resume(); }catch(e){} } setRunning(!running); });
@@ -1118,7 +1212,7 @@ const MED_TYPES = {
     "Ahora siente el cuerpo entero, de los pies a la cabeza, respirando como un todo.",
     "Poco a poco, vuelve a mover los dedos, estírate si te apetece y, cuando quieras, abre los ojos."]}}
 };
-const MED_AMB_LABEL = {bowl:"Cuenco", rain:"Lluvia", waves:"Olas", birds:"Pájaros", none:"Silencio"};
+const MED_AMB_LABEL = {bowl:"Cuenco", rain:"Lluvia", waves:"Olas", birds:"Pájaros", handpan:"Handpan", none:"Silencio"};
 const GUIDED = {
   calma: {n:"Calma", v: null},
   naturaleza: {n:"Naturaleza", v:{pre:"med-n", w:[1, 1, 1, 1, 2, 2, 2, 2, 2, 6, 1, 0], txt:["Acomódate como estés a gusto y deja que los ojos se cierren despacio.", "Respira hondo… e imagina que caminas por un sendero de bosque, temprano por la mañana.", "El aire está fresco y limpio. Huele a tierra mojada, a pino, a hierba.", "Tus pies se apoyan en un suelo blando de hojas. Cada paso te trae un poco más aquí.", "Escucha… el viento entre las ramas, algún pájaro que despierta, el rumor de un arroyo cercano.", "Te detienes junto a un árbol grande y apoyas la espalda en su tronco. Lleva aquí muchos años, tranquilo.", "Al tomar aire, recibe su calma. Al soltarlo, deja que se vaya lo que ya no necesitas.", "Un rayo de sol se cuela entre las hojas y te calienta la cara.", "No tienes que ir a ningún sitio. Formas parte de este lugar, igual que el agua, la piedra y el musgo.", "Quédate aquí, respirando al ritmo lento del bosque.", "Guarda esta sensación dentro de ti. Puedes volver a este lugar siempre que lo necesites.", "Respira hondo, mueve suavemente las manos y, cuando quieras, abre los ojos."]}},
@@ -1176,7 +1270,7 @@ document.querySelectorAll(".med-seg button").forEach(b => b.addEventListener("cl
 document.querySelectorAll("#med-dur button").forEach(b => b.addEventListener("click", () => { medSel.d = +b.dataset.v; renderMedPick(); }));
 document.querySelectorAll("#med-amb button").forEach(b => b.addEventListener("click", () => { medSel.a = b.dataset.v; renderMedPick(); }));
 $("go-med").addEventListener("click", () => { renderMedPick(); renderMedWeek(); show("medit"); });
-$("go-qg").addEventListener("click", () => { show("qhome"); refreshIntro(); });
+$("go-qg").addEventListener("click", () => { const hr = new Date().getHours(); setRoutine(hr >= 19 || hr < 5 ? "noche" : "manana"); show("qhome"); refreshIntro(); });
 $("qh-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
 function medStreak(set){ let n = 0; const d = new Date(); if(!set.has(dayKey(d))) d.setDate(d.getDate() - 1); while(set.has(dayKey(d))){ n++; d.setDate(d.getDate() - 1); } return n; }
 function renderMedWeek(){
@@ -1362,11 +1456,19 @@ function bestStreak(log, skips){
 function renderHistory(){
   const y = calMonth.getFullYear(), m = calMonth.getMonth(), now = new Date(), todayK = dayKey(now), offset = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m+1, 0).getDate();
   $("m-title").textContent = MONTHS[m].charAt(0).toUpperCase() + MONTHS[m].slice(1) + " " + y;
-  $("hist-title").textContent = histMode === "m" ? "Tu meditación" : "Tu Qigong";
+  $("hist-title").textContent = histMode === "m" ? "Tu meditación" : histMode === "n" ? "Tu Qigong de noche" : "Tu Qigong";
   const stat = (n, t) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`;
   let html = "";
   for(let i = 0; i < offset; i++) html += '<span class="cd empty"></span>';
-  if(histMode === "m"){
+  if(histMode === "n"){
+    const set = new Set(loadNight()); let c = 0;
+    for(let d = 1; d <= days; d++){
+      const k = dayKey(new Date(y, m, d)), on = set.has(k); if(on) c++;
+      html += `<button class="cd${on ? " done nt" : ""}${k === todayK ? " today" : ""}${k > todayK ? " future" : ""}" data-k="${k}" aria-label="${d} de ${MONTHS[m]}${on ? ", hecho" : ""}">${d}</button>`;
+    }
+    $("cal").innerHTML = html; $("cal-note").textContent = "Toca un día para ver qué pasó.";
+    $("stats").innerHTML = stat(c, c === 1 ? "noche este mes" : "noches este mes") + stat(medStreak(set), "racha actual") + stat(set.size, set.size === 1 ? "noche en total" : "noches en total");
+  } else if(histMode === "m"){
     const list = loadMed(), byDay = {}; list.forEach(x => { (byDay[x.d] = byDay[x.d] || []).push(x); });
     let dCount = 0, mins = 0;
     for(let d = 1; d <= days; d++){
@@ -1397,6 +1499,7 @@ function renderHistory(){
 $("cal").addEventListener("click", e => {
   const b = e.target.closest(".cd[data-k]"); if(!b) return;
   const k = b.dataset.k, [y, m, d] = k.split("-").map(Number), when = d + " de " + MONTHS[m-1], skips = loadSkips();
+  if(histMode === "n"){ $("cal-note").textContent = when + (loadNight().includes(k) ? ": hiciste el Qigong de noche." : k > dayKey(new Date()) ? ": todavía no ha llegado." : ": sin Qigong de noche."); return; }
   if(histMode === "m"){
     const it = loadMed().filter(x => x.d === k), mm = it.reduce((a, x) => a + x.min, 0);
     $("cal-note").textContent = it.length ? when + ": meditaste " + mm + (mm === 1 ? " minuto" : " minutos") + " (" + [...new Set(it.map(x => (MED_TYPES[x.t] ? MED_TYPES[x.t].n.toLowerCase() : "meditación") + (x.th && GUIDED[x.th] ? " de " + GUIDED[x.th].n.toLowerCase() : "")))].join(", ") + ")."
@@ -1410,12 +1513,12 @@ $("m-prev").addEventListener("click", () => { calMonth = new Date(calMonth.getFu
 $("m-next").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderHistory(); });
 let histMode = "q";
 function openHistory(mode){ histMode = mode; const d = new Date(); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); $("bk-msg").textContent = ""; show("history"); renderHistory(); }
-$("open-hist").addEventListener("click", () => openHistory("q"));
+$("open-hist").addEventListener("click", () => openHistory(routine === "noche" ? "n" : "q"));
 $("open-mhist").addEventListener("click", () => openHistory("m"));
 $("hist-back").addEventListener("click", () => { if(histMode === "m"){ show("medit"); renderMedPick(); renderMedWeek(); } else { show("qhome"); refreshIntro(); } });
 
 /* Copia de seguridad */
-const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice", "qigong-med"];
+const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice", "qigong-med", "qigong-noche", "qigong-avisos"];
 function bkMsg(t){ $("bk-msg").textContent = t; }
 $("bk-save").addEventListener("click", async () => {
   const data = {}; BK_KEYS.forEach(k => { try{ const v = localStorage.getItem(k); if(v !== null) data[k] = v; }catch(e){} });
@@ -1440,6 +1543,7 @@ $("bk-file").addEventListener("change", () => {
       const s = Object.assign({}, JSON.parse(j.data["qigong-skip"] || "{}"), loadSkips()); merged.forEach(k => delete s[k]); saveSkips(s);
       const mk = x => x.d + "|" + x.min + "|" + x.t, haveM = new Set(loadMed().map(mk));
       saveMed(loadMed().concat(JSON.parse(j.data["qigong-med"] || "[]").filter(x => x && x.d && !haveM.has(mk(x)))));
+      try{ localStorage.setItem("qigong-noche", JSON.stringify([...new Set(loadNight().concat(JSON.parse(j.data["qigong-noche"] || "[]")))].sort())); }catch(e){}
       ["qigong-vol", "qigong-ambient", "qigong-voice"].forEach(k => { if(j.data[k] != null && localStorage.getItem(k) === null) localStorage.setItem(k, j.data[k]); });
       bkMsg("Copia recuperada: " + incoming.length + (incoming.length === 1 ? " día hecho." : " días hechos."));
       renderHistory();
@@ -1448,6 +1552,264 @@ $("bk-file").addEventListener("change", () => {
   };
   r.readAsText(f);
 });
+/* ---------- Qigong de la noche ---------- */
+let routine = "manana";
+const shiftQ = (q, dx, dy = 0) => { const o = {}; for(const k in q) o[k] = [q[k][0] + dx, q[k][1] + dy]; return o; };
+const NIGHT = {
+  steps: [
+    {name:"Respiración de la noche", how:"Manos en el bajo vientre. Toma aire en 4 tiempos y suéltalo en 6, despacio."},
+    {name:"Balanceo suave", how:"Mécete de un pie al otro con los brazos sueltos, como mecida por el viento."},
+    {name:"Manos como lluvia", how:"Sube las manos al tomar aire y bájalas por delante del cuerpo al soltarlo, como lluvia."},
+    {name:"Abrazar el árbol", how:"Rodillas sueltas y brazos en círculo, como abrazando un tronco. Quédate quieta y respira."},
+    {name:"Calentar los riñones", how:"Frota con suavidad la zona lumbar con las palmas, arriba y abajo."},
+    {name:"Cara y orejas", how:"Calienta las manos frotándolas, pásalas por la cara y masajea las orejas."},
+    {name:"Recoger", how:"Manos sobre el bajo vientre, una sobre otra. Respira largo y suelta el día."}
+  ],
+  amb: [
+    {key:"breath", label:"Cuenco al ritmo de la respiración"},
+    {key:"nightrain", label:"Lluvia de noche"}, {key:"nightrain", label:"Lluvia de noche"}, {key:"nightrain", label:"Lluvia de noche"},
+    {key:"nightrain", label:"Lluvia de noche"}, {key:"nightrain", label:"Lluvia de noche"},
+    {key:"nightclose", label:"Cuenco en calma"}
+  ],
+  guide: [
+    {how:"De pie o sentada, con las manos sobre el bajo vientre. Toma aire por la nariz en 4 tiempos, dejando que el vientre se llene, y suéltalo en 6, más despacio aún.", breath:"Espiración más larga que la inspiración: es lo que ayuda a calmarse.", tip:"Sigue el círculo de la pantalla y el sonido del cuenco."},
+    {how:"Pies a la anchura de las caderas y rodillas sueltas. Pasa el peso de un pie al otro, despacio, dejando que los brazos cuelguen y se mezan solos.", breath:"Respira tranquila, sin marcar ritmo.", tip:"Es un vaivén pequeño y lento, como una barca en agua quieta."},
+    {how:"Al tomar aire, sube las manos por los lados hasta encima de la cabeza. Al soltarlo, bájalas por delante del cuerpo, con las palmas hacia abajo, como si cayera lluvia sobre ti.", breath:"Sube al tomar aire, baja al soltarlo.", tip:"Imagina que la lluvia se lleva el cansancio del día."},
+    {how:"Rodillas un poco flexionadas, brazos redondeados a la altura del pecho como si abrazaras un tronco, hombros sueltos. Quédate quieta.", breath:"Respira despacio por la nariz.", tip:"Si los brazos se cansan, bájalos un poco. Lo importante es la quietud."},
+    {how:"Frota las palmas para calentarlas y pásalas por la zona lumbar, arriba y abajo, con suavidad.", breath:"Respira con naturalidad.", tip:"En la tradición china esta zona se asocia al descanso y la energía de reserva."},
+    {how:"Frota las manos, pásalas despacio por la cara de la frente a la barbilla y masajea las orejas con los dedos, del lóbulo hacia arriba.", breath:"Suelta el aire por la boca, despacio.", tip:"Sin apretar: un masaje suave relaja la cara y la mandíbula."},
+    {how:"Manos sobre el bajo vientre, una sobre otra. Quédate quieta y nota el calor de las manos.", breath:"Respiraciones largas, sin forzar.", tip:"Es el momento de soltar el día. Después, a la cama."}
+  ],
+  anim: [
+    {period:10000, frames:[P({el:[64,64],hl:[76,80],er:[96,64],hr:[84,80]}), P({el:[60,64],hl:[71,80],er:[100,64],hr:[89,80]})],
+     extra:i => `<ellipse class="mark breathe-ring" cx="80" cy="80" rx="22" ry="15" stroke-dasharray="4 6"/>`},
+    {period:5000, frames:[shiftQ(P({el:[62,68],hl:[60,92],er:[90,68],hr:[92,92]}), -5), shiftQ(P({el:[70,68],hl:[68,92],er:[98,68],hr:[100,92]}), 5)],
+     extra:i => ar(i,"M54 150 H40") + ar(i,"M106 150 H120")},
+    {period:10000, frames:[P({el:[56,72],hl:[64,92],er:[104,72],hr:[96,92],kl:[71,124],kr:[89,124]}), P({el:[52,24],hl:[60,8],er:[108,24],hr:[100,8]})],
+     extra:i => mark("M40 40 v8 M120 50 v8 M34 70 v8 M126 80 v8")},
+    {period:8000, frames:[P({el:[50,56],hl:[66,52],er:[110,56],hr:[94,52],kl:[70,126],kr:[90,126],p:[80,94],fl:[68,158],fr:[92,158]}), P({el:[50,55],hl:[66,51],er:[110,55],hr:[94,51],kl:[70,126],kr:[90,126],p:[80,94],fl:[68,158],fr:[92,158]})],
+     extra:i => `<circle class="mark" cx="80" cy="54" r="26" stroke-dasharray="3 6"/>`},
+    {period:1800, frames:[P({el:[58,78],hl:[66,92],er:[102,78],hr:[94,92]}), P({el:[58,70],hl:[66,80],er:[102,70],hr:[94,80]})],
+     extra:i => mark("M56 84 q-6 4 0 8 M104 84 q6 4 0 8")},
+    {period:2400, frames:[P({el:[60,46],hl:[72,26],er:[100,46],hr:[88,26]}), P({el:[56,42],hl:[68,16],er:[104,42],hr:[92,16]})],
+     extra:i => mark("M62 14 l-5 -3 M98 14 l5 -3")},
+    {period:10000, frames:[P({el:[64,68],hl:[76,88],er:[96,68],hr:[84,88]}), P({el:[62,67],hl:[75,86],er:[98,67],hr:[85,86]})],
+     extra:i => `<path class="mark pulse" d="M62 22 a20 20 0 0 1 36 0 M54 18 a30 30 0 0 1 52 0"/>`}
+  ]
+};
+const MORNING = { steps: STEPS.slice(), amb: AMB.slice(), guide: GUIDE.slice(), anim: ANIM.slice() };
+Object.assign(SCENES, {
+  nightrain: o => [part(o, "rain", 0.55, x => softRain(x, 1)), droneBed(o)],
+  nightclose: o => [part(o, "bowl", 1, x => bowlBed(x))]
+});
+function setRoutine(r){
+  routine = r; const src = r === "noche" ? NIGHT : MORNING;
+  [[STEPS, src.steps], [AMB, src.amb], [GUIDE, src.guide], [ANIM, src.anim]].forEach(([dst, s]) => dst.splice(0, dst.length, ...s));
+  $("progress").innerHTML = STEPS.map(() => "<b></b>").join("");
+  buildGuide();
+  document.body.classList.toggle("night", r === "noche");
+  document.querySelectorAll(".q-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === r)));
+  $("qh-title").textContent = r === "noche" ? "Qigong de la noche" : "Qigong de la mañana";
+  $("qh-desc").textContent = r === "noche" ? "7 movimientos lentos de un minuto para calmar el cuerpo y preparar el sueño." : "9 movimientos de un minuto, con un respiro para cambiar de posición entre uno y otro.";
+}
+document.querySelectorAll(".q-seg button").forEach(b => b.addEventListener("click", () => { setRoutine(b.dataset.r); refreshIntro(); }));
+function loadNight(){ try{ return JSON.parse(localStorage.getItem("qigong-noche") || "[]"); }catch(e){ return []; } }
+function saveNightToday(){ const l = loadNight(), k = dayKey(new Date()); if(!l.includes(k)) l.push(k); try{ localStorage.setItem("qigong-noche", JSON.stringify(l.slice(-800))); }catch(e){} }
+function renderNightWeek(daysEl, textEl){
+  const set = new Set(loadNight()), today = new Date(), monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const L = ["L","M","X","J","V","S","D"]; let html = "", c = 0;
+  for(let i = 0; i < 7; i++){ const d = new Date(monday); d.setDate(monday.getDate() + i); const k = dayKey(d), on = set.has(k); if(on) c++;
+    html += `<div class="day${on ? " done nt" : ""}${k === dayKey(today) ? " today" : ""}"><i></i><span>${L[i]}</span></div>`; }
+  daysEl.innerHTML = html; const s = medStreak(set);
+  textEl.textContent = c ? `Esta semana: ${c} ${c === 1 ? "noche" : "noches"}.` + (s > 1 ? ` Llevas ${s} seguidas.` : "") : "Tu semana de noches empieza aquí.";
+}
+$("home").addEventListener("click", () => { if(routine === "noche") setRoutine("manana"); });
+$("qh-back").addEventListener("click", () => { if(routine === "noche") setRoutine("manana"); });
+
+/* ---------- Avisos en el Calendario ---------- */
+const AV_DEFAULT = [
+  {id:"qm",  n:"Qigong de la mañana", d:"De lunes a viernes", days:"MO,TU,WE,TH,FR", t:"07:00", on:true},
+  {id:"qmw", n:"Qigong de la mañana", d:"Sábado y domingo", days:"SA,SU", t:"09:30", on:true},
+  {id:"qn",  n:"Qigong de la noche", d:"Todos los días", days:"MO,TU,WE,TH,FR,SA,SU", t:"22:00", on:true},
+  {id:"md",  n:"Meditación", d:"Todos los días", days:"MO,TU,WE,TH,FR,SA,SU", t:"21:30", on:false}
+];
+function loadAv(){ try{ const s = JSON.parse(localStorage.getItem("qigong-avisos") || "null"); return AV_DEFAULT.map(a => Object.assign({}, a, s && s[a.id] ? s[a.id] : {})); }catch(e){ return AV_DEFAULT.map(a => Object.assign({}, a)); } }
+function saveAv(list){ const o = {}; list.forEach(a => o[a.id] = {t: a.t, on: a.on}); try{ localStorage.setItem("qigong-avisos", JSON.stringify(o)); }catch(e){} }
+function renderAv(){
+  const list = loadAv();
+  $("av-list").innerHTML = list.map(a => `<div class="av-row"><label class="av-sw"><input type="checkbox" data-id="${a.id}" ${a.on ? "checked" : ""}><span><b>${a.n}</b><small>${a.d}</small></span></label><input type="time" data-id="${a.id}" value="${a.t}" aria-label="Hora de ${a.n}, ${a.d}"></div>`).join("");
+  $("av-list").querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+    const l = loadAv(), a = l.find(x => x.id === inp.dataset.id); if(inp.type === "checkbox") a.on = inp.checked; else a.t = inp.value || a.t; saveAv(l);
+  }));
+}
+function icsDate(d){ const z = n => String(n).padStart(2, "0"); return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "T" + z(d.getHours()) + z(d.getMinutes()) + "00"; }
+$("av-add").addEventListener("click", () => {
+  const list = loadAv().filter(a => a.on); if(!list.length){ $("av-msg").textContent = "Activa al menos un aviso."; return; }
+  const url = location.href.split("#")[0].split("?")[0], map = {SU:0, MO:1, TU:2, WE:3, TH:4, FR:5, SA:6}, now = new Date();
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Qigong de la manana//ES", "CALSCALE:GREGORIAN"];
+  list.forEach(a => {
+    const [hh, mm] = a.t.split(":").map(Number), want = a.days.split(",").map(x => map[x]); const d = new Date(now); d.setHours(hh, mm, 0, 0);
+    for(let i = 0; i < 8 && (!want.includes(d.getDay()) || d < now); i++){ d.setDate(d.getDate() + 1); d.setHours(hh, mm, 0, 0); }
+    lines.push("BEGIN:VEVENT", "UID:qigong-" + a.id + "-" + Date.now() + "@qigong", "DTSTAMP:" + icsDate(now), "DTSTART:" + icsDate(d), "DURATION:PT10M",
+      "RRULE:FREQ=WEEKLY;BYDAY=" + a.days, "SUMMARY:" + a.n, "DESCRIPTION:Abre la app: " + url, "URL:" + url,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + a.n, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  const blob = new Blob([lines.join("\r\n")], {type: "text/calendar"}), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "avisos-qigong.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $("av-msg").textContent = "Si el iPhone te pregunta, elige «Añadir todo» al calendario. Si no se abre el Calendario desde el icono, abre la app en Safari y vuelve a tocar el botón.";
+});
+$("open-avisos").addEventListener("click", () => { renderAv(); $("av-msg").textContent = ""; show("avisos"); });
+$("av-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
+
+/* ---------- Paisajes relajantes ---------- */
+const LANDS = [
+  {id:"frio", n:"Nieve en el bosque", d:"Clima frío", bg:"linear-gradient(#1b2638,#4a5d78 60%,#dfe8f2)", snd:"snow"},
+  {id:"calido", n:"Atardecer cálido", d:"Clima cálido", bg:"linear-gradient(#2b1d3a,#c4547a 45%,#f39a5b 70%,#6e3047)", snd:"warm"},
+  {id:"playa", n:"Playa", d:"Olas y sol", bg:"linear-gradient(#7fb4dc,#cfe6f2 45%,#3f8fb3 55%,#f0dcb4 85%)", snd:"beach"},
+  {id:"montana", n:"Lago de montaña", d:"Bruma y reflejos", bg:"linear-gradient(#9fc4d8,#e8eef0 40%,#6d8597 55%,#7d97a6)", snd:"mountain"},
+  {id:"medusas", n:"Medusas", d:"Bajo el mar", bg:"radial-gradient(circle at 50% 40%,#2d7fa3,#04314a 55%,#02131f)", snd:"jelly"},
+  {id:"universo", n:"Universo", d:"Estrellas y nebulosas", bg:"radial-gradient(circle at 30% 30%,#5b3b8a,#1a1440 45%,#05060f)", snd:"space"},
+  {id:"animales", n:"Animales", d:"Madres, crías y vida salvaje", bg:"linear-gradient(135deg,#c98a4b,#7c9a5a 55%,#3f6b4f)", snd:"mountain"}
+];
+Object.assign(SCENES, {
+  snow: o => [part(o, "pad", 0.8, x => padChords(x, 0.8)), droneBed(o)],
+  warm: o => [part(o, "birds", 0.5, x => birdSong(x, 0.6)), part(o, "handpan", 0.45, x => handpan(x, 0.5))],
+  beach: o => [part(o, "waves", 1, x => softWaves(x, 1))],
+  mountain: o => [part(o, "birds", 0.8, x => birdSong(x, 0.8)), part(o, "pad", 0.35, x => padChords(x, 0.35))],
+  jelly: o => [droneBed(o), part(o, "pad", 0.7, x => padChords(x, 0.7))],
+  space: o => [part(o, "pad", 1, x => padChords(x, 1)), droneBed(o)]
+});
+let landSel = (() => { try{ return JSON.parse(localStorage.getItem("qigong-landsel")) || {d:20}; }catch(e){ return {d:20}; } })();
+let lp = null;
+function renderLand(){
+  $("land-grid").innerHTML = LANDS.map(L => `<button class="land-tile" data-id="${L.id}" style="background:${L.bg}"><b>${L.n}</b><span>${L.d}</span></button>`).join("");
+  $("land-grid").querySelectorAll(".land-tile").forEach(b => b.addEventListener("click", () => startLand(b.dataset.id)));
+  document.querySelectorAll("#land-dur button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === landSel.d)));
+}
+document.querySelectorAll("#land-dur button").forEach(b => b.addEventListener("click", () => { landSel.d = +b.dataset.v; try{ localStorage.setItem("qigong-landsel", JSON.stringify(landSel)); }catch(e){} renderLand(); }));
+$("go-land").addEventListener("click", () => { renderLand(); show("land"); });
+$("land-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
+
+/* Dibujo de cada paisaje en el lienzo */
+function seeded(n){ let s = n; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function ridge(r, n, base, amp){ const pts = []; for(let i = 0; i <= n; i++) pts.push(base - amp * (0.35 + 0.65 * r()) * (0.6 + 0.4 * Math.sin(i * 1.7 + r() * 3))); return pts; }
+function drawRidge(c, W, H, pts, color, y0){ c.fillStyle = color; c.beginPath(); c.moveTo(0, H); pts.forEach((p, i) => c.lineTo(i / (pts.length - 1) * W, p * H)); c.lineTo(W, H); c.closePath(); c.fill(); }
+const LDRAW = {
+  frio(c, W, H, t, S){
+    if(!S.init){ const r = seeded(7); S.m1 = ridge(r, 9, 0.62, 0.22); S.m2 = ridge(r, 12, 0.72, 0.16); S.fl = Array.from({length: 170}, () => ({x: r(), y: r(), z: 0.4 + r() * 0.9, p: r() * 6})); S.tr = Array.from({length: 18}, () => ({x: r(), h: 0.07 + r() * 0.07})); S.init = 1; }
+    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1b2638"); g.addColorStop(0.6, "#4a5d78"); g.addColorStop(1, "#8fa3bd"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const mx = W * 0.76, my = H * 0.18, mr = Math.min(W, H) * 0.05; g = c.createRadialGradient(mx, my, mr * 0.5, mx, my, mr * 5); g.addColorStop(0, "rgba(235,240,255,.35)"); g.addColorStop(1, "rgba(235,240,255,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#eef2fa"; c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill();
+    drawRidge(c, W, H, S.m1, "#3a4a63"); drawRidge(c, W, H, S.m2, "#2a374c");
+    c.fillStyle = "#dfe8f2"; c.fillRect(0, H * 0.84, W, H * 0.16);
+    c.fillStyle = "#1c2533"; S.tr.forEach(p => { const x = p.x * W, b = H * 0.86, th = p.h * H; c.beginPath(); c.moveTo(x - th * 0.28, b); c.lineTo(x, b - th); c.lineTo(x + th * 0.28, b); c.fill(); });
+    c.fillStyle = "#fff"; S.fl.forEach(f => { const y = (f.y + t * 0.025 * f.z) % 1, x = (f.x + Math.sin(t * 0.5 + f.p) * 0.01 + t * 0.004 * f.z) % 1; c.globalAlpha = 0.5 + 0.4 * f.z / 1.3; c.beginPath(); c.arc(x * W, y * H, 1.2 + f.z * 1.6, 0, 7); c.fill(); }); c.globalAlpha = 1;
+  },
+  calido(c, W, H, t, S){
+    if(!S.init){ const r = seeded(11); S.d1 = ridge(r, 6, 0.74, 0.08); S.d2 = ridge(r, 5, 0.84, 0.07); S.b = Array.from({length: 4}, (_, i) => ({x: r(), y: 0.2 + r() * 0.25, s: 0.006 + r() * 0.006})); S.init = 1; }
+    let g = c.createLinearGradient(0, 0, 0, H * 0.72); g.addColorStop(0, "#2b1d3a"); g.addColorStop(0.45, "#c4547a"); g.addColorStop(0.8, "#f39a5b"); g.addColorStop(1, "#f7c97e"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const sx = W * 0.5, sy = H * 0.66 + Math.sin(t * 0.05) * 3, sr = Math.min(W, H) * 0.13;
+    g = c.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 3.5); g.addColorStop(0, "rgba(255,214,150,.55)"); g.addColorStop(1, "rgba(255,214,150,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, sy - sr, 0, sy + sr); g.addColorStop(0, "#ffe2a0"); g.addColorStop(1, "#f6a05a"); c.fillStyle = g; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill();
+    drawRidge(c, W, H, S.d1, "#9b4a52"); drawRidge(c, W, H, S.d2, "#6e3047"); c.fillStyle = "#4a2038"; c.fillRect(0, H * 0.92, W, H);
+    c.strokeStyle = "rgba(60,25,45,.75)"; c.lineWidth = 2; c.lineCap = "round";
+    S.b.forEach(b => { const x = ((b.x + t * b.s) % 1.2 - 0.1) * W, y = b.y * H + Math.sin(t * 0.7 + b.x * 9) * 6, w = 9 + Math.sin(t * 4 + b.x * 20) * 3; c.beginPath(); c.moveTo(x - 10, y - w * 0.4); c.quadraticCurveTo(x - 5, y - w * 0.6, x, y); c.quadraticCurveTo(x + 5, y - w * 0.6, x + 10, y - w * 0.4); c.stroke(); });
+  },
+  playa(c, W, H, t, S){
+    if(!S.init){ const r = seeded(5); S.gl = Array.from({length: 90}, () => ({x: r(), y: r(), p: r() * 6})); S.init = 1; }
+    const hz = H * 0.5; let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "#6fa8d6"); g.addColorStop(0.7, "#cfe6f2"); g.addColorStop(1, "#f6e2c4"); c.fillStyle = g; c.fillRect(0, 0, W, hz);
+    const sx = W * 0.68, sy = H * 0.28, sr = Math.min(W, H) * 0.06; g = c.createRadialGradient(sx, sy, sr, sx, sy, sr * 6); g.addColorStop(0, "rgba(255,250,225,.6)"); g.addColorStop(1, "rgba(255,250,225,0)"); c.fillStyle = g; c.fillRect(0, 0, W, hz); c.fillStyle = "#fffbea"; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill();
+    g = c.createLinearGradient(0, hz, 0, H * 0.8); g.addColorStop(0, "#2f7fa8"); g.addColorStop(1, "#6cc0cf"); c.fillStyle = g; c.fillRect(0, hz, W, H * 0.3);
+    S.gl.forEach(p => { const y = hz + p.y * H * 0.26, x = sx + (p.x - 0.5) * W * 0.18 * (1 + p.y), a = 0.5 + 0.5 * Math.sin(t * 3 + p.p * 7); c.fillStyle = `rgba(255,255,240,${(a * 0.7).toFixed(2)})`; c.fillRect(x, y, 6 + p.y * 10, 1.6); });
+    c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1.5;
+    for(let k = 0; k < 6; k++){ const y = hz + (k + 1) * H * 0.04; c.beginPath(); for(let x = 0; x <= W; x += 12) c.lineTo(x, y + Math.sin(x * 0.02 + t * (0.6 + k * 0.1) + k) * (2 + k)); c.stroke(); }
+    const sh = H * 0.8 + Math.sin(t * 0.45) * H * 0.03; c.fillStyle = "#f0dcb4"; c.beginPath(); c.moveTo(0, H); for(let x = 0; x <= W; x += 10) c.lineTo(x, sh + Math.sin(x * 0.012 + t * 0.4) * 6); c.lineTo(W, H); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 3; c.beginPath(); for(let x = 0; x <= W; x += 10) c.lineTo(x, sh + Math.sin(x * 0.012 + t * 0.4) * 6); c.stroke();
+  },
+  montana(c, W, H, t, S){
+    if(!S.init){ const r = seeded(3); S.m1 = ridge(r, 8, 0.48, 0.26); S.m2 = ridge(r, 11, 0.56, 0.14); S.tr = Array.from({length: 22}, () => ({x: r(), h: 0.05 + r() * 0.05})); S.init = 1; }
+    const hz = H * 0.6; let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "#8db8d0"); g.addColorStop(1, "#eef2f1"); c.fillStyle = g; c.fillRect(0, 0, W, hz);
+    const scene = () => { drawRidge(c, W, hz, S.m1.map(p => p / 0.6 * 0.6), "#6d8597"); drawRidge(c, W, hz, S.m2, "#4f6878"); c.fillStyle = "#2e4a45"; S.tr.forEach(p => { const x = p.x * W, b = hz, th = p.h * H; c.beginPath(); c.moveTo(x - th * 0.25, b); c.lineTo(x, b - th); c.lineTo(x + th * 0.25, b); c.fill(); }); };
+    c.save(); c.beginPath(); c.rect(0, 0, W, hz); c.clip(); c.translate(0, hz * 0.0); scene(); c.restore();
+    g = c.createLinearGradient(0, hz, 0, H); g.addColorStop(0, "#7d97a6"); g.addColorStop(1, "#4e6675"); c.fillStyle = g; c.fillRect(0, hz, W, H - hz);
+    c.save(); c.globalAlpha = 0.35; c.translate(0, hz * 2); c.scale(1, -1); c.beginPath(); c.rect(0, 0, W, hz); c.clip(); scene(); c.restore();
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 1; for(let k = 0; k < 10; k++){ const y = hz + 8 + k * (H - hz) / 10, off = Math.sin(t * 0.5 + k) * 20; c.beginPath(); c.moveTo(W * 0.2 + off, y); c.lineTo(W * 0.8 + off, y); c.stroke(); }
+    for(let k = 0; k < 3; k++){ const x = ((t * (0.008 + k * 0.004) + k * 0.33) % 1.4 - 0.2) * W, y = hz - H * (0.04 + k * 0.05); g = c.createRadialGradient(x, y, 0, x, y, W * 0.35); g.addColorStop(0, "rgba(255,255,255,.28)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(x - W * 0.35, y - H * 0.08, W * 0.7, H * 0.16); }
+  },
+  medusas(c, W, H, t, S){
+    if(!S.init){ const r = seeded(9); S.j = Array.from({length: 6}, () => ({x: 0.1 + r() * 0.8, y: r(), s: 0.004 + r() * 0.006, sz: 0.05 + r() * 0.06, h: [320, 280, 190, 340][Math.floor(r() * 4)], p: r() * 6})); S.pt = Array.from({length: 80}, () => ({x: r(), y: r(), z: 0.3 + r()})); S.init = 1; }
+    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d5b7a"); g.addColorStop(0.5, "#04314a"); g.addColorStop(1, "#02131f"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for(let k = 0; k < 4; k++){ const x = W * (0.2 + k * 0.22) + Math.sin(t * 0.2 + k) * 20; c.fillStyle = "rgba(180,230,255,.05)"; c.beginPath(); c.moveTo(x - 20, 0); c.lineTo(x + 30, 0); c.lineTo(x + 120, H); c.lineTo(x - 60, H); c.fill(); }
+    c.fillStyle = "rgba(200,235,255,.5)"; S.pt.forEach(p => { const y = (p.y - t * 0.008 * p.z + 10) % 1; c.beginPath(); c.arc(p.x * W, y * H, p.z * 1.4, 0, 7); c.fill(); });
+    c.globalCompositeOperation = "lighter";
+    S.j.forEach(j => {
+      const y = ((j.y - t * j.s + 10) % 1.3 - 0.15) * H, x = j.x * W + Math.sin(t * 0.3 + j.p) * 18, R = j.sz * Math.min(W, H) * 1.6, pulse = 1 + 0.12 * Math.sin(t * 1.6 + j.p);
+      const col = a => `hsla(${j.h},80%,72%,${a})`;
+      g = c.createRadialGradient(x, y, 0, x, y, R * 2.2); g.addColorStop(0, col(0.25)); g.addColorStop(1, col(0)); c.fillStyle = g; c.fillRect(x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+      c.fillStyle = col(0.45); c.beginPath(); c.ellipse(x, y, R * pulse, R * 0.75 / pulse, 0, Math.PI, 0); c.fill();
+      c.strokeStyle = col(0.4); c.lineWidth = 1.5;
+      for(let k = 0; k < 6; k++){ const tx = x - R * 0.8 + k * R * 0.32; c.beginPath(); c.moveTo(tx, y); for(let s = 1; s <= 12; s++) c.lineTo(tx + Math.sin(t * 1.4 + s * 0.6 + k + j.p) * 5, y + s * R * 0.22); c.stroke(); }
+    });
+    c.globalCompositeOperation = "source-over";
+  },
+  universo(c, W, H, t, S){
+    if(!S.init){ const r = seeded(13); S.st = Array.from({length: 260}, () => ({x: r(), y: r(), z: r(), p: r() * 6})); S.nb = [[0.3, 0.35, "120,70,190"], [0.7, 0.6, "40,150,170"], [0.55, 0.25, "200,70,140"]]; S.shoot = 0; S.init = 1; }
+    c.fillStyle = "#05060f"; c.fillRect(0, 0, W, H);
+    S.nb.forEach(([nx, ny, col], i) => { const x = (nx + Math.sin(t * 0.02 + i) * 0.03) * W, y = (ny + Math.cos(t * 0.017 + i) * 0.03) * H, R = Math.max(W, H) * (0.35 + i * 0.05); const g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${col},.32)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+    S.st.forEach(s => { const x = ((s.x + t * 0.002 * s.z) % 1) * W, a = 0.35 + 0.65 * Math.abs(Math.sin(t * (0.5 + s.z) + s.p)); c.fillStyle = `rgba(255,255,255,${(a * (0.4 + s.z * 0.6)).toFixed(2)})`; c.fillRect(x, s.y * H, 1 + s.z * 1.4, 1 + s.z * 1.4); });
+    const px = W * 0.8, py = H * 0.78, pr = Math.min(W, H) * 0.12; let g = c.createRadialGradient(px - pr * 0.4, py - pr * 0.4, pr * 0.1, px, py, pr); g.addColorStop(0, "#e9b48f"); g.addColorStop(1, "#5b3b6a"); c.fillStyle = g; c.beginPath(); c.arc(px, py, pr, 0, 7); c.fill();
+    c.strokeStyle = "rgba(230,200,170,.55)"; c.lineWidth = 2; c.beginPath(); c.ellipse(px, py, pr * 1.7, pr * 0.35, -0.3, 0, 7); c.stroke();
+    const sp = (t % 14) / 1.2; if(sp < 1){ const x0 = W * 0.15, y0 = H * 0.15, x = x0 + sp * W * 0.4, y = y0 + sp * H * 0.15; const lg = c.createLinearGradient(x - 60, y - 22, x, y); lg.addColorStop(0, "rgba(255,255,255,0)"); lg.addColorStop(1, `rgba(255,255,255,${(1 - sp).toFixed(2)})`); c.strokeStyle = lg; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 60, y - 22); c.lineTo(x, y); c.stroke(); }
+  }
+};
+function startLand(id){
+  if(!LDRAW.animales) LDRAW.animales = LDRAW.montana;
+  const L = LANDS.find(x => x.id === id);
+  try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){ audio = null; }
+  ensureAmb();
+  lp = { L, S: {}, t0: performance.now(), end: landSel.d ? performance.now() + landSel.d * 60000 : 0, raf: null, last: 0, hideT: null, muted: false };
+  $("lp-name").textContent = L.n; $("lp-mute").textContent = "Silenciar";
+  show("lplay"); medAmbient(L.snd); ambLevel(true); keepAwake(); lpShowUI();
+  // Vídeos: paisaje-<id>.mp4 o varios paisaje-<id>-1.mp4, -2… que se encadenan con fundidos, al estilo de los vídeos aéreos de relajación
+  lp.video = false; lp.clips = []; lp.ci = 0; lp.cur = 0;
+  landClips(id).then(list => { if(!lp || lp.L.id !== id || !list.length) return; lp.clips = list; playClip(0); });
+  lp.raf = requestAnimationFrame(landLoop);
+}
+function landLoop(now){
+  if(!lp) return;
+  lp.raf = requestAnimationFrame(landLoop);
+  if(now - lp.last < 33) return; lp.last = now;
+  const cv = $("land-cv"), dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+  if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const t = (REDUCED ? 0.15 : 1) * (now - lp.t0) / 1000;
+  if(!lp.video) LDRAW[lp.L.id](c, W, H, t, lp.S);
+  if(lp.end){ const left = Math.max(0, lp.end - now), s = Math.ceil(left / 1000); $("lp-left").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); if(left <= 0){ bowlStrike(220, 0.08); closeLand(); } }
+  else $("lp-left").textContent = "";
+}
+function lpShowUI(){ if(!lp) return; $("lp-ui").classList.remove("hide"); clearTimeout(lp.hideT); lp.hideT = setTimeout(() => $("lp-ui").classList.add("hide"), 3500); }
+async function landClips(id){
+  const names = ["paisaje-" + id + ".mp4"].concat([1,2,3,4,5,6].map(n => "paisaje-" + id + "-" + n + ".mp4")), ok = [];
+  await Promise.all(names.map(async (n, i) => { try{ const r = await fetch(n, {method: "HEAD", cache: "no-cache"}); if(r.ok) ok[i] = n; }catch(e){} }));
+  return ok.filter(Boolean);
+}
+function playClip(k){
+  if(!lp || !lp.clips.length) return;
+  const els = [$("land-vid"), $("land-vid2")], next = els[1 - lp.cur], prev = els[lp.cur], src = lp.clips[k % lp.clips.length];
+  next.loop = lp.clips.length === 1; next.hidden = false; next.src = src; next.currentTime = 0;
+  next.onended = () => { if(lp) playClip(k + 1); };
+  next.oncanplay = () => { next.oncanplay = null; next.play().then(() => {
+    if(!lp) return; next.classList.add("on"); prev.classList.remove("on"); lp.cur = 1 - lp.cur; lp.video = true;
+    setTimeout(() => { if(lp && !prev.classList.contains("on")){ prev.pause(); } $("land-cv").hidden = true; }, 2600);
+  }).catch(() => {}); };
+  next.load();
+}
+function closeLand(){ if(!lp) return; cancelAnimationFrame(lp.raf); clearTimeout(lp.hideT); lp = null; [$("land-vid"), $("land-vid2")].forEach(v => { v.pause(); v.onended = null; v.removeAttribute("src"); v.load(); v.hidden = true; v.classList.remove("on"); }); $("land-cv").hidden = false; stopAmbient(); releaseAwake(); renderLand(); show("land"); }
+$("lplay").addEventListener("click", e => { if(e.target.closest(".lp-btn")) return; lpShowUI(); });
+$("lp-close").addEventListener("click", closeLand);
+$("lp-mute").addEventListener("click", () => { if(!lp) return; lp.muted = !lp.muted; $("lp-mute").textContent = lp.muted ? "Activar sonido" : "Silenciar"; ambLevel(!lp.muted); lpShowUI(); });
+
 buildGuide();
 
 renderWeek($("days-intro"), $("streak-intro"));
