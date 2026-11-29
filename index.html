@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qigong de la mañana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4ECE7; --bg2:#D3E1D9; --ink:#1E3832; --soft:#4F6B63; --jade:#2F7F6E;
+  --dawn:#E9B48F; --track:#C3D5CB; --btn-ink:#F4F8F5;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Times New Roman",serif;
+  --body:"Zen Kaku Gothic New","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1E1A; --bg2:#162a25; --ink:#DDE9E3; --soft:#9DB5AC; --jade:#6CC0AB;
+    --dawn:#E3A57C; --track:#24403A; --btn-ink:#0F1E1A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1E1A; --bg2:#162a25; --ink:#DDE9E3; --soft:#9DB5AC; --jade:#6CC0AB;
+  --dawn:#E3A57C; --track:#24403A; --btn-ink:#0F1E1A; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  background:var(--bg);
+  color:var(--ink); font-family:var(--body); font-size:1.0625rem; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:30rem;margin:0 auto;min-height:100%;padding:1.5rem 1.25rem 2rem;display:flex;flex-direction:column}
+[hidden]{display:none !important}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;letter-spacing:.01em}
+p{margin:0}
+
+/* Inicio */
+.intro{flex:1;display:flex;flex-direction:column;gap:1.75rem;padding-top:1.5rem}
+.intro h1{font-size:clamp(2.2rem,9vw,3rem);line-height:1.1}
+.intro .lead{color:var(--soft);max-width:28ch}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr auto;align-items:baseline;
+  padding:.7rem 0;border-bottom:1px solid var(--track)}
+.steps li::before{content:counter(s);font-family:var(--display);color:var(--jade);font-weight:700}
+.steps li span:last-child{color:var(--soft);font-size:.9rem}
+.week{display:flex;flex-direction:column;gap:.6rem}
+.week p{color:var(--soft);font-size:.95rem}
+.days{display:flex;gap:.5rem}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.8rem;color:var(--soft)}
+.day i{width:100%;max-width:2.4rem;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--track);display:block}
+.day.done i{background:var(--jade);border-color:var(--jade)}
+.day.today span{color:var(--ink);font-weight:500}
+
+/* Botones */
+.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:1rem 1.6rem;cursor:pointer;
+  min-height:3.25rem;transition:transform .15s ease, background .2s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--dawn);outline-offset:3px}
+.primary{background:var(--jade);color:var(--btn-ink);font-size:1.1rem}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--track)}
+.intro .primary{margin-top:auto;width:100%}
+
+/* Sesión */
+.session{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.25rem}
+.progress{display:flex;gap:.4rem;width:100%;justify-content:center;padding-top:.25rem}
+.progress b{height:4px;flex:1;max-width:2.6rem;border-radius:2px;background:var(--track);transition:background .3s}
+.progress b.past{background:var(--jade)}
+.progress b.now{background:var(--dawn)}
+.stepno{color:var(--soft);font-size:.95rem;min-height:1.5em}
+.dial{position:relative;width:min(72vw,17rem);aspect-ratio:1;margin:.25rem 0}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .track{stroke:var(--track)}
+.dial .arc{stroke:var(--jade);stroke-linecap:round;transition:stroke .3s}
+.session.prep .dial .arc{stroke:var(--dawn)}
+.breath{position:absolute;inset:22%;border-radius:50%;background:var(--jade);opacity:.12}
+.running .breath{animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.08)}}
+.time{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);
+  font-size:clamp(3rem,15vw,4.4rem);font-variant-numeric:tabular-nums;font-weight:500}
+.name{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.15;max-width:16ch}
+.how{color:var(--soft);max-width:30ch;min-height:4.7em}
+.next{font-size:.9rem;color:var(--soft);min-height:1.5em}
+.controls{display:flex;gap:.75rem;width:100%;margin-top:auto}
+.controls .primary{flex:2}
+.controls .ghost{flex:1}
+.quit{background:none;border:0;color:var(--soft);font:inherit;font-size:.9rem;padding:.6rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.quit:focus-visible{outline:2px solid var(--dawn);border-radius:4px}
+
+/* Guía de ejercicios */
+.guide-link{align-self:flex-start}
+.session-links{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap}
+.guide{flex:1;display:flex;flex-direction:column;gap:1.5rem}
+.guide-top{display:flex;align-items:center;gap:1rem;padding-top:.5rem}
+.guide-top h2{font-size:1.9rem}
+.guide-list{list-style:none;margin:0;padding:0;counter-reset:g;display:flex;flex-direction:column;gap:2.25rem}
+.guide-list li{counter-increment:g;display:flex;flex-direction:column;gap:.7rem;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 1rem)}
+.g-head{display:flex;align-items:center;gap:1rem}
+.g-ill{width:7.5rem;flex:none;background:var(--bg2);border-radius:1.5rem;padding:.4rem}
+.g-head h3{font-family:var(--display);font-size:1.4rem;line-height:1.2;margin:0}
+.g-head h3::before{content:counter(g) ". ";color:var(--jade)}
+.g-note{color:var(--soft);font-size:.95rem}
+.g-note b{color:var(--ink);font-weight:500}
+.fig,.ghost{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fig{stroke:var(--ink)}
+.fig circle{fill:var(--bg2)}
+.ghost{stroke:var(--soft);opacity:.35}
+.arrow{fill:none;stroke:var(--jade);stroke-width:3.5;stroke-linecap:round}
+.arwhead{fill:var(--jade)}
+.mark{fill:none;stroke:var(--dawn);stroke-width:3;stroke-linecap:round}
+.ground{stroke:var(--track);stroke-width:3;stroke-linecap:round}
+
+/* Portada */
+.hero{display:block;width:calc(100% + 2.5rem);height:min(48vh,22rem);margin:-3rem -1.25rem -2.5rem}
+.hero .bird{fill:none;stroke:#7A6470;stroke-width:1.6;stroke-linecap:round}
+.hero .front{fill:var(--bg)}
+.hero .sun{animation:rise 2.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(40px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .sun{animation:none}}
+
+/* Hoy no lo hago */
+.day.skip i{border-style:dashed;border-color:var(--dawn)}
+.today{display:flex;flex-direction:column;gap:.7rem;color:var(--soft);font-size:.95rem}
+.today .row{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1.5px solid var(--track);border-radius:999px;padding:.5rem 1rem;min-height:2.6rem;cursor:pointer}
+.chip:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
+
+/* Sonido de fondo */
+.ambient{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem .75rem;font-size:.9rem;color:var(--soft)}
+.ambient span::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--jade);margin-right:.45rem;vertical-align:middle}
+.ambient.off span{opacity:.45}
+.soundbtn{font:inherit;font-size:.85rem;color:var(--ink);background:none;border:1.5px solid var(--track);border-radius:999px;padding:.35rem .9rem;cursor:pointer;min-height:2.25rem}
+.soundbtn:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
+
+/* Final */
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.4rem}
+.seal{width:6.5rem;aspect-ratio:1;border-radius:50%;background:var(--jade);display:grid;place-items:center;color:var(--btn-ink)}
+.seal svg{width:45%}
+.done h2{font-size:clamp(2rem,8vw,2.6rem)}
+.done .week{width:100%;margin-top:.5rem}
+.done .primary{width:100%;margin-top:1rem}
+
+@media (prefers-reduced-motion:reduce){
+  .running .breath{animation:none}
+  .btn,.progress b,.dial .arc{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Inicio -->
+  <section class="intro" id="intro">
+    <svg class="hero" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B9A3C6"/>
+          <stop offset=".33" stop-color="#E9AFA6"/>
+          <stop offset=".6" stop-color="#F6C89C"/>
+          <stop offset=".82" stop-color="#FBE2B8"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFF2CC" stop-opacity=".95"/>
+          <stop offset=".4" stop-color="#FFD89E" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#FFD89E" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="sunfill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE9AA"/>
+          <stop offset="1" stop-color="#F5A96B"/>
+        </linearGradient>
+        <filter id="mist" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <rect width="400" height="300" fill="url(#sky)"/>
+      <g class="sun">
+        <circle cx="252" cy="176" r="115" fill="url(#glow)"/>
+        <circle cx="252" cy="176" r="34" fill="url(#sunfill)"/>
+      </g>
+      <path class="bird" d="M88 74 q6 -6 12 0 q6 -6 12 0"/>
+      <path class="bird" d="M118 93 q4 -4 8 0 q4 -4 8 0"/>
+      <path class="bird" d="M70 100 q3 -3 6 0 q3 -3 6 0"/>
+      <path d="M0 188 L42 166 L80 182 L132 142 L180 178 L222 162 L264 184 L312 150 L362 176 L400 160 V300 H0Z" fill="#A9BCB0" opacity=".9"/>
+      <ellipse cx="200" cy="203" rx="250" ry="16" fill="#FFF4E6" opacity=".6" filter="url(#mist)"/>
+      <path d="M0 214 C60 196 112 200 162 212 S262 226 312 206 S382 194 400 199 V300 H0Z" fill="#7FA893"/>
+      <ellipse cx="170" cy="232" rx="230" ry="12" fill="#FFF4E6" opacity=".45" filter="url(#mist)"/>
+      <path d="M0 246 C70 228 132 236 192 246 S302 258 400 236 V300 H0Z" fill="#4F8B78"/>
+      <g fill="#3D7464">
+        <path d="M30 241 L37 219 L44 241Z"/><path d="M44 240 L50 224 L56 240Z"/>
+        <path d="M318 248 L326 224 L334 248Z"/><path d="M334 246 L341 228 L348 246Z"/><path d="M356 242 L362 226 L368 242Z"/>
+      </g>
+      <path class="front" d="M0 276 C90 262 170 268 240 277 S350 285 400 270 V300 H0Z"/>
+    </svg>
+    <div>
+      <h1>Qigong de la mañana</h1>
+      <p class="lead">Nueve movimientos de un minuto, con sonidos de naturaleza de fondo. Te aviso cuando toca cambiar.</p>
+    </div>
+    <ol class="steps" id="list"></ol>
+    <button class="chip guide-link" id="open-guide">Ver cómo se hace cada ejercicio</button>
+    <div class="week">
+      <p id="streak-intro"></p>
+      <div class="days" id="days-intro"></div>
+    </div>
+    <div class="today" id="today"></div>
+    <button class="btn primary" id="go">Empezar rutina</button>
+  </section>
+
+  <!-- Sesión -->
+  <section class="session" id="session" hidden>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="stepno" id="stepno"></p>
+    <div class="dial">
+      <div class="breath"></div>
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+        <circle class="track" cx="130" cy="130" r="120" fill="none" stroke-width="8"/>
+        <circle class="arc" id="arc" cx="130" cy="130" r="120" fill="none" stroke-width="8"/>
+      </svg>
+      <div class="time" id="time" aria-live="off">1:00</div>
+    </div>
+    <h2 class="name" id="name" aria-live="polite"></h2>
+    <p class="how" id="how"></p>
+    <p class="next" id="next"></p>
+    <div class="ambient"><span id="amb-name">Olas del mar</span><button class="soundbtn" id="amb-toggle">Silenciar</button></div>
+    <div class="controls">
+      <button class="btn primary" id="pause">Pausa</button>
+      <button class="btn ghost" id="skip">Saltar</button>
+    </div>
+    <div class="session-links"><button class="quit" id="howto">Ver cómo se hace</button><button class="quit" id="quit">Terminar ahora</button></div>
+  </section>
+
+  <!-- Guía -->
+  <section class="guide" id="guide" hidden>
+    <div class="guide-top"><button class="chip" id="guide-back">Volver</button><h2>Cómo se hace</h2></div>
+    <ol class="guide-list" id="guide-list"></ol>
+  </section>
+
+  <!-- Final -->
+  <section class="done" id="done" hidden>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h2>Rutina completada</h2>
+    <p class="lead" id="done-msg" style="color:var(--soft)">Buen comienzo de día.</p>
+    <div class="week">
+      <p id="streak-done"></p>
+      <div class="days" id="days-done"></div>
+    </div>
+    <button class="btn primary" id="home">Volver al inicio</button>
+  </section>
+
+</main>
+<script>
+const STEPS = [
+  {name:"Respiración abdominal", how:"Inspira despacio por la nariz llenando la tripa y suelta el aire largo por la boca."},
+  {name:"Golpecitos suaves", how:"Con las manos sueltas, da palmaditas por brazos, piernas y torso, siempre hacia el centro del cuerpo."},
+  {name:"Sacudir el cuerpo", how:"Rodillas un poco flexionadas. Deja que el cuerpo rebote suave y los brazos cuelguen sueltos."},
+  {name:"Olas", how:"Baja en sentadilla llevando los brazos hacia atrás y sube estirándolos hacia arriba."},
+  {name:"Brazos alternos", how:"Sube un brazo mientras bajas el otro y alterna con un ritmo tranquilo."},
+  {name:"Giros de tronco", how:"Brazos a la altura del pecho y caderas quietas. Gira el tronco de lado a lado desde el pecho."},
+  {name:"Golf swings", how:"Manos juntas como si sujetaras un palo. Sube hacia un lado y lanza el swing hacia el otro."},
+  {name:"Rodillas a las manos", how:"Pon las manos delante a la altura de la cintura y sube las rodillas hasta tocarlas."},
+  {name:"Cierre en calma", how:"Quédate quieta con las manos sobre el abdomen y respira despacio, notando cómo se calma el cuerpo."}
+];
+const DUR = 60, PREP = 5, C = 2*Math.PI*120;
+const $ = id => document.getElementById(id);
+const arc = $("arc"); arc.style.strokeDasharray = C;
+
+let idx = -1, total = PREP*1000, remaining = total, endAt = 0, running = false, lastSec = null, raf = null;
+let audio = null, wake = null;
+
+/* Lista inicial */
+$("list").innerHTML = STEPS.map(s => `<li><span>${s.name}</span><span>1 min</span></li>`).join("");
+$("progress").innerHTML = STEPS.map(() => "<b></b>").join("");
+
+/* Registro */
+function dayKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function loadLog(){ try{ return JSON.parse(localStorage.getItem("qigong-log")||"[]"); }catch(e){ return []; } }
+function loadSkips(){ try{ return JSON.parse(localStorage.getItem("qigong-skip")||"{}"); }catch(e){ return {}; } }
+function saveSkips(s){ try{ localStorage.setItem("qigong-skip", JSON.stringify(s)); }catch(e){} }
+function saveToday(){
+  const log = loadLog(), k = dayKey(new Date());
+  if(!log.includes(k)) log.push(k);
+  try{ localStorage.setItem("qigong-log", JSON.stringify(log.slice(-400))); }catch(e){}
+  const s = loadSkips(); if(k in s){ delete s[k]; saveSkips(s); }
+}
+/* Los días que avisas que no lo haces no rompen la racha, pero tampoco suman */
+function streak(log, skips){
+  const set = new Set(log); let n = 0; const d = new Date();
+  const k0 = dayKey(d); if(!set.has(k0) && !(k0 in skips)) d.setDate(d.getDate()-1);
+  for(let guard=0; guard<800; guard++){
+    const k = dayKey(d);
+    if(set.has(k)) n++; else if(!(k in skips)) break;
+    d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+function renderWeek(daysEl, textEl){
+  const log = new Set(loadLog()), skips = loadSkips(), today = new Date(); let skipped = 0;
+  const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay()+6)%7));
+  const letters = ["L","M","X","J","V","S","D"]; let html = "", count = 0;
+  for(let i=0;i<7;i++){
+    const d = new Date(monday); d.setDate(monday.getDate()+i);
+    const k = dayKey(d), done = log.has(k), skip = !done && (k in skips);
+    if(done) count++; if(skip) skipped++;
+    const isToday = k === dayKey(today);
+    html += `<div class="day${done?" done":""}${skip?" skip":""}${isToday?" today":""}"><i></i><span>${letters[i]}</span></div>`;
+  }
+  daysEl.innerHTML = html;
+  const s = streak([...log], skips);
+  const extra = skipped === 1 ? ", 1 día saltado" : skipped > 1 ? `, ${skipped} días saltados` : "";
+  textEl.textContent = (s > 1 ? `Llevas ${s} días seguidos. ` : "")
+    + (count || skipped ? `Esta semana: ${count} de 7${extra}.` : (s > 1 ? "" : "Tu semana empieza aquí."));
+  renderToday();
+}
+
+const REASONS = ["Sin tiempo", "Me encuentro mal", "Día de descanso", "Otro motivo"];
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+function refreshIntro(){ renderWeek($("days-intro"), $("streak-intro")); }
+function renderToday(){
+  const box = $("today"); box.textContent = "";
+  const k = dayKey(new Date()), skips = loadSkips();
+  if(loadLog().includes(k)){ box.append(el("p", "", "Hoy ya está hecho.")); $("go").textContent = "Repetir rutina"; return; }
+  $("go").textContent = "Empezar rutina";
+  if(k in skips){
+    box.append(el("p", "", "Hoy has avisado que no lo haces" + (skips[k] ? ": " + skips[k].toLowerCase() : "") + "."));
+    const row = el("div", "row"), undo = el("button", "chip", "Deshacer");
+    undo.addEventListener("click", () => { const s = loadSkips(); delete s[k]; saveSkips(s); refreshIntro(); });
+    row.append(undo); box.append(row); return;
+  }
+  const row = el("div", "row"), skipBtn = el("button", "chip", "Hoy no lo hago");
+  skipBtn.addEventListener("click", () => {
+    box.textContent = "";
+    box.append(el("p", "", "¿Por qué no lo haces hoy?"));
+    const r = el("div", "row");
+    REASONS.forEach(reason => {
+      const c = el("button", "chip", reason);
+      c.addEventListener("click", () => { const s = loadSkips(); s[k] = reason; saveSkips(s); refreshIntro(); });
+      r.append(c);
+    });
+    const cancel = el("button", "chip", "Cancelar"); cancel.addEventListener("click", renderToday); r.append(cancel);
+    box.append(r); r.querySelector("button").focus();
+  });
+  row.append(skipBtn); box.append(row);
+}
+
+/* Sonido */
+function tone(freq, start, len, vol){
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, start);
+  g.gain.linearRampToValueAtTime(vol, start+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, start+len);
+  o.connect(g).connect(audio.destination); o.start(start); o.stop(start+len+0.05);
+}
+function chime(){ if(!audio) return; const t = audio.currentTime; tone(659.25,t,1.4,.25); tone(987.77,t+.18,1.6,.18); }
+function tick(){ if(!audio) return; tone(880, audio.currentTime, .15, .08); }
+function finale(){ if(!audio) return; const t = audio.currentTime; [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,t+i*.22,2,.18)); }
+function buzz(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
+
+async function keepAwake(){ try{ if("wakeLock" in navigator) wake = await navigator.wakeLock.request("screen"); }catch(e){} }
+function releaseAwake(){ try{ wake && wake.release(); }catch(e){} wake = null; }
+document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && running) keepAwake(); });
+
+/* Sonidos de naturaleza (generados en el propio móvil) */
+const AMB = [
+  {key:"waves",  label:"Olas del mar"},
+  {key:"rain",   label:"Lluvia suave"},
+  {key:"stream", label:"Arroyo"},
+  {key:"surf",   label:"Olas en la orilla"},
+  {key:"birds",  label:"Pájaros al amanecer"},
+  {key:"wind",   label:"Brisa entre los árboles"},
+  {key:"meadow", label:"Prado al amanecer"},
+  {key:"forest", label:"Bosque con arroyo"},
+  {key:"bowl",   label:"Cuenco y mar en calma"}
+];
+let ambOn = (()=>{ try{ return localStorage.getItem("qigong-ambient") !== "off"; }catch(e){ return true; } })();
+let ambMaster = null, ambCur = null, noiseW = null, noiseB = null;
+
+function ensureAmb(){
+  if(!audio || ambMaster) return;
+  ambMaster = audio.createGain(); ambMaster.gain.value = 0; ambMaster.connect(audio.destination);
+  const len = audio.sampleRate*6;
+  noiseW = audio.createBuffer(1, len, audio.sampleRate);
+  noiseB = audio.createBuffer(1, len, audio.sampleRate);
+  const w = noiseW.getChannelData(0), b = noiseB.getChannelData(0); let last = 0;
+  for(let i=0;i<len;i++){ const r = Math.random()*2-1; w[i] = r; last = (last + 0.02*r)/1.02; b[i] = last*3.5; }
+}
+function loopSrc(buf){ const s = audio.createBufferSource(); s.buffer = buf; s.loop = true; s.start(audio.currentTime, Math.random()*4); return s; }
+function lfo(freq, depth, param, center){ const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = freq; g.gain.value = depth; param.value = center; o.connect(g).connect(param); o.start(); return o; }
+function stopper(nodes, timers){ return () => { nodes.forEach(n => { try{ n.stop(); }catch(e){} }); (timers||[]).forEach(t => clearInterval(t)); }; }
+function vol(out, v){ const g = audio.createGain(); g.gain.value = v; g.connect(out); return g; }
+
+function waveBed(out, strong, v){
+  const s = loopSrc(noiseB), f = audio.createBiquadFilter(), g = audio.createGain();
+  f.type = "lowpass"; s.connect(f).connect(g).connect(vol(out, v));
+  const rate = strong ? 1/6 : 1/8;
+  const a = lfo(rate, strong ? 550 : 380, f.frequency, strong ? 950 : 680);
+  const b = lfo(rate, strong ? 0.45 : 0.35, g.gain, strong ? 0.55 : 0.42);
+  return stopper([s, a, b]);
+}
+function rainBed(out){
+  const s = loopSrc(noiseW), hp = audio.createBiquadFilter(), lp = audio.createBiquadFilter(), g = audio.createGain();
+  hp.type = "highpass"; hp.frequency.value = 900; lp.type = "lowpass"; lp.frequency.value = 5200; g.gain.value = 0.16;
+  s.connect(hp).connect(lp).connect(g).connect(out);
+  const t = setInterval(() => g.gain.setTargetAtTime(0.12 + Math.random()*0.08, audio.currentTime, 0.3), 700);
+  return stopper([s], [t]);
+}
+function streamBed(out, v){
+  const s = loopSrc(noiseW), f = audio.createBiquadFilter(), g = audio.createGain();
+  f.type = "bandpass"; f.Q.value = 0.9; f.frequency.value = 1400; g.gain.value = 0.55*v;
+  s.connect(f).connect(g).connect(out);
+  const t = setInterval(() => {
+    f.frequency.setTargetAtTime(900 + Math.random()*1600, audio.currentTime, 0.05);
+    g.gain.setTargetAtTime((0.4 + Math.random()*0.3)*v, audio.currentTime, 0.05);
+  }, 120);
+  return stopper([s], [t]);
+}
+function windBed(out, v){
+  const s = loopSrc(noiseB), f = audio.createBiquadFilter(), g = audio.createGain();
+  f.type = "bandpass"; f.Q.value = 0.8; s.connect(f).connect(g).connect(vol(out, v));
+  const a = lfo(0.07, 250, f.frequency, 500), b = lfo(0.11, 0.25, g.gain, 0.45);
+  return stopper([s, a, b]);
+}
+function chirp(dest){
+  const t0 = audio.currentTime + 0.02, n = 2 + Math.floor(Math.random()*5), base = 2200 + Math.random()*2000, up = Math.random() < 0.5;
+  let out = dest;
+  if(audio.createStereoPanner){ const p = audio.createStereoPanner(); p.pan.value = Math.random()*1.6 - 0.8; p.connect(dest); out = p; }
+  for(let i=0;i<n;i++){
+    const st = t0 + i*(0.09 + Math.random()*0.05), len = 0.05 + Math.random()*0.06;
+    const o = audio.createOscillator(), g = audio.createGain(); o.type = "sine";
+    o.frequency.setValueAtTime(up ? base : base*1.4, st);
+    o.frequency.exponentialRampToValueAtTime(up ? base*1.5 : base*0.8, st + len);
+    g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(0.06, st + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, st + len);
+    o.connect(g).connect(out); o.start(st); o.stop(st + len + 0.02);
+  }
+}
+function birdSong(out, density){
+  let alive = true, timer = null;
+  (function song(){ if(!alive) return; chirp(out); timer = setTimeout(song, (700 + Math.random()*2600)/density); })();
+  return () => { alive = false; clearTimeout(timer); };
+}
+function bowlBed(out){
+  const pad = vol(out, 1), oscs = [110, 164.81, 220.5].map(f => { const o = audio.createOscillator(); o.frequency.value = f; o.connect(vol(pad, 0.035)); o.start(); return o; });
+  const strike = () => { const t = audio.currentTime + 0.05; [[220,1],[528,0.5],[880,0.22]].forEach(([f,a]) => {
+    const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.11*a, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 7);
+    o.connect(g).connect(out); o.start(t); o.stop(t + 7.2); }); };
+  strike(); const t = setInterval(strike, 15000);
+  return stopper(oscs, [t]);
+}
+const SCENES = {
+  waves:  o => [waveBed(o, false, 1)],
+  rain:   o => [rainBed(o)],
+  stream: o => [streamBed(o, 1)],
+  surf:   o => [waveBed(o, true, 1)],
+  birds:  o => [birdSong(o, 1), windBed(o, 0.4)],
+  wind:   o => [windBed(o, 1), birdSong(o, 0.35)],
+  meadow: o => [windBed(o, 0.55), birdSong(o, 0.7)],
+  forest: o => [streamBed(o, 0.6), birdSong(o, 0.8)],
+  bowl:   o => [waveBed(o, false, 0.45), bowlBed(o)]
+};
+function fadeOutCur(sec){
+  if(!ambCur) return; const c = ambCur; ambCur = null;
+  c.g.gain.cancelScheduledValues(audio.currentTime); c.g.gain.setTargetAtTime(0, audio.currentTime, sec/3);
+  setTimeout(() => { c.stops.forEach(s => s()); try{ c.g.disconnect(); }catch(e){} }, sec*1000 + 300);
+}
+function playAmbient(i){
+  $("amb-name").textContent = AMB[i].label;
+  if(!audio || !ambMaster) return;
+  const key = AMB[i].key;
+  if(ambCur && ambCur.key === key) return;
+  fadeOutCur(1.5);
+  const g = audio.createGain(); g.gain.value = 0; g.connect(ambMaster);
+  const stops = SCENES[key](g);
+  g.gain.setTargetAtTime(1, audio.currentTime, 0.6);
+  ambCur = {key, g, stops};
+}
+function ambLevel(on){
+  if(!ambMaster) return;
+  ambMaster.gain.cancelScheduledValues(audio.currentTime);
+  ambMaster.gain.setTargetAtTime(on && ambOn ? 0.4 : 0, audio.currentTime, 0.4);
+}
+function stopAmbient(){ ambLevel(false); if(audio) fadeOutCur(2); }
+function renderAmbBtn(){
+  const b = $("amb-toggle");
+  b.textContent = ambOn ? "Silenciar" : "Activar sonido";
+  b.setAttribute("aria-pressed", String(!ambOn));
+  b.parentElement.classList.toggle("off", !ambOn);
+}
+$("amb-toggle").addEventListener("click", () => {
+  ambOn = !ambOn;
+  try{ localStorage.setItem("qigong-ambient", ambOn ? "on" : "off"); }catch(e){}
+  renderAmbBtn(); ambLevel(running);
+});
+renderAmbBtn();
+
+/* Pantallas */
+function show(id){ ["intro","session","done","guide"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
+
+function setStep(i){
+  idx = i; total = (i<0 ? PREP : DUR)*1000; remaining = total; lastSec = null;
+  endAt = performance.now() + remaining;
+  playAmbient(i < 0 ? 0 : i);
+  const ses = $("session");
+  ses.classList.toggle("prep", i<0);
+  [...$("progress").children].forEach((b,k)=>{ b.className = k<i ? "past" : k===i ? "now" : ""; });
+  if(i<0){
+    $("stepno").textContent = "Prepárate";
+    $("name").textContent = "Colócate de pie";
+    $("how").textContent = "Pies a la anchura de las caderas, rodillas sueltas y hombros relajados.";
+    $("next").textContent = "Empiezas con: " + STEPS[0].name;
+  } else {
+    $("stepno").textContent = `${i+1} de ${STEPS.length}`;
+    $("name").textContent = STEPS[i].name;
+    $("how").textContent = STEPS[i].how;
+    $("next").textContent = i < STEPS.length-1 ? "Después: " + STEPS[i+1].name : "Último movimiento";
+  }
+  draw();
+}
+
+function draw(){
+  const secs = Math.max(0, Math.ceil(remaining/1000));
+  $("time").textContent = Math.floor(secs/60) + ":" + String(secs%60).padStart(2,"0");
+  arc.style.strokeDashoffset = C * (1 - remaining/total);
+  if(running && secs !== lastSec){
+    if(secs>0 && secs<=3) tick();
+    lastSec = secs;
+  }
+}
+
+function loop(){
+  if(!running) return;
+  remaining = endAt - performance.now();
+  if(remaining <= 0){ advance(); }
+  else { draw(); }
+  raf = requestAnimationFrame(loop);
+}
+
+function advance(){
+  if(idx < STEPS.length-1){ chime(); buzz([120,80,120]); setStep(idx+1); }
+  else finish();
+}
+
+function setRunning(r){
+  running = r;
+  $("session").classList.toggle("running", r);
+  $("pause").textContent = r ? "Pausa" : "Seguir";
+  if(r){ endAt = performance.now() + remaining; keepAwake(); ambLevel(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+  else { remaining = Math.max(0, endAt - performance.now()); cancelAnimationFrame(raf); releaseAwake(); ambLevel(false); draw(); }
+}
+
+function finish(){
+  setRunning(false); stopAmbient(); finale(); buzz([200,100,200,100,400]);
+  saveToday(); renderWeek($("days-done"), $("streak-done"));
+  show("done");
+}
+
+$("go").addEventListener("click", () => {
+  try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){ audio = null; }
+  ensureAmb();
+  show("session"); setStep(-1); setRunning(true);
+});
+$("pause").addEventListener("click", () => setRunning(!running));
+$("skip").addEventListener("click", () => {
+  const wasRunning = running;
+  if(idx >= STEPS.length-1){ finish(); return; }
+  setStep(idx+1);
+  if(!wasRunning){ remaining = total; draw(); } else { endAt = performance.now() + remaining; }
+});
+$("quit").addEventListener("click", () => {
+  setRunning(false); stopAmbient(); renderWeek($("days-intro"), $("streak-intro")); show("intro");
+});
+$("home").addEventListener("click", () => { renderWeek($("days-intro"), $("streak-intro")); show("intro"); });
+/* Guía con ilustraciones */
+const GUIDE = [
+  {how:"De pie, con los pies a la anchura de las caderas y las rodillas sueltas, pon las manos sobre el abdomen. Al tomar aire por la nariz, deja que la tripa empuje las manos hacia fuera. Al soltarlo por la boca, deja que vuelva a entrar.",
+   breath:"Toma aire en unos 4 segundos y suéltalo en 6. Puedes seguir el círculo de la pantalla.",
+   tip:"Los hombros no suben: todo el movimiento está en la tripa."},
+  {how:"Con la mano relajada, como una almohadilla, da palmaditas suaves por el brazo contrario, desde la mano hasta el hombro. Cambia de brazo y sigue por el pecho, los costados y las piernas, de los tobillos hacia arriba.",
+   breath:"Respira con naturalidad, sin aguantar el aire.",
+   tip:"Ve siempre hacia el centro del cuerpo y con suavidad: no tiene que doler."},
+  {how:"Flexiona un poco las rodillas y rebota suave sobre los talones, dejando que el temblor suba por todo el cuerpo. Brazos, manos y hombros cuelgan sueltos y se mueven solos.",
+   breath:"Suelta el aire por la boca, incluso con un suspiro.",
+   tip:"El rebote es pequeño y la mandíbula va relajada."},
+  {how:"Desde de pie, baja en sentadilla llevando las caderas atrás y los brazos hacia atrás. Al subir, estira las piernas y lleva los brazos por delante hasta arriba, como una ola que crece.",
+   breath:"Suelta el aire al bajar y tómalo al subir.",
+   tip:"Las rodillas van en la línea de los pies. Baja solo hasta donde estés cómoda."},
+  {how:"Sube un brazo estirado por delante hasta arriba mientras el otro baja, y cambia, con un ritmo tranquilo y continuo. Puedes acompañarlo con un pequeño balanceo de rodillas.",
+   breath:"Respira con naturalidad, siguiendo el ritmo de los brazos.",
+   tip:"Hombros lejos de las orejas: el estiramiento sale del costado."},
+  {how:"Con los pies firmes y las caderas mirando al frente, levanta los brazos a la altura del pecho, con los codos doblados y las manos delante. Gira el tronco de un lado a otro desde el pecho y deja que la mirada acompañe el giro.",
+   breath:"Suelta el aire en cada giro.",
+   tip:"La cadera se queda quieta: el giro es del pecho hacia arriba. No fuerces la espalda."},
+  {how:"Junta las manos como si sujetaras un palo de golf. Sube los brazos por un lado girando el tronco hacia atrás y lánzalos hacia abajo y hacia el otro lado, como un swing. Cambia de lado cada pocas repeticiones.",
+   breath:"Toma aire al subir y suéltalo en el lanzamiento.",
+   tip:"Rodillas sueltas. El talón de atrás se levanta un poco para acompañar el giro."},
+  {how:"Pon las manos delante, con las palmas hacia abajo, a la altura de la cintura. Sube una rodilla hasta tocar la mano y bájala, luego la otra, como si marcharas en el sitio.",
+   breath:"Mantén un ritmo constante, sin aguantar el aire.",
+   tip:"Espalda recta. Si cuesta, baja un poco las manos o ve más despacio."},
+  {how:"Quédate de pie y quieta, con las manos sobre el bajo vientre, una sobre otra. Cierra los ojos si te apetece y nota el calor de las manos y cómo se calma el cuerpo.",
+   breath:"Lenta y larga, sin forzar.",
+   tip:"Deja que los hombros y la cara se relajen del todo."}
+];
+const STAND = {h:[80,30],n:[80,44],p:[80,92],el:[66,66],hl:[62,90],er:[94,66],hr:[98,90],kl:[72,124],fl:[70,158],kr:[88,124],fr:[90,158]};
+const pose = o => Object.assign({}, STAND, o);
+function figure(q, cls){
+  const P = a => a.join(" "), s = [q.n[0], q.n[1]+4];
+  return `<g class="${cls}"><circle cx="${q.h[0]}" cy="${q.h[1]}" r="10"/><path d="M${P(q.n)} L${P(q.p)} M${P(s)} L${P(q.el)} L${P(q.hl)} M${P(s)} L${P(q.er)} L${P(q.hr)} M${P(q.p)} L${P(q.kl)} L${P(q.fl)} M${P(q.p)} L${P(q.kr)} L${P(q.fr)}"/></g>`;
+}
+const ar = (i, d) => `<path class="arrow" d="${d}" marker-end="url(#arw${i})"/>`;
+const mark = d => `<path class="mark" d="${d}"/>`;
+const ILL = [
+  i => figure(pose({el:[64,64],hl:[76,80],er:[96,64],hr:[84,80]}),"fig")
+       + `<ellipse class="mark" cx="80" cy="80" rx="22" ry="15" stroke-dasharray="4 6"/>` + ar(i,"M54 80 H42") + ar(i,"M106 80 H118"),
+  i => figure(pose({el:[64,68],hl:[58,92],er:[96,62],hr:[68,72]}),"fig")
+       + mark("M54 64 l-6 -6 M52 74 h-8 M56 82 l-6 5") + ar(i,"M46 104 Q38 84 50 62"),
+  i => figure(STAND,"ghost")
+       + figure(pose({h:[80,36],n:[80,50],p:[80,98],el:[66,72],hl:[64,96],er:[94,72],hr:[96,96],kl:[70,128],kr:[90,128],fl:[68,158],fr:[92,158]}),"fig")
+       + mark("M46 70 q-6 8 0 16 M38 66 q-8 12 0 24 M114 70 q6 8 0 16 M122 66 q8 12 0 24"),
+  i => figure(pose({el:[68,24],hl:[66,6],er:[92,24],hr:[94,6]}),"ghost")
+       + figure(pose({h:[80,54],n:[80,68],p:[80,110],el:[62,90],hl:[50,106],er:[98,90],hr:[110,106],kl:[60,130],fl:[64,158],kr:[100,130],fr:[96,158]}),"fig")
+       + ar(i,"M124 104 Q140 58 110 14"),
+  i => figure(pose({er:[94,26],hr:[96,8]}),"ghost")
+       + figure(pose({el:[66,26],hl:[64,8]}),"fig") + ar(i,"M46 44 V18") + ar(i,"M116 40 V66"),
+  i => figure(pose({el:[56,58],hl:[74,62],er:[104,58],hr:[86,62]}),"fig")
+       + ar(i,"M84 10 Q104 6 120 18") + ar(i,"M76 10 Q56 6 40 18"),
+  i => figure(pose({el:[70,72],hl:[68,100],er:[78,72],hr:[72,100]}),"ghost")
+       + figure(pose({el:[98,54],hl:[112,36],er:[104,58],hr:[116,40]}),"fig")
+       + ar(i,"M52 112 Q96 136 128 52"),
+  i => figure(pose({el:[62,76],hl:[70,102],er:[98,76],hr:[90,102],kl:[76,124],fl:[75,158],kr:[92,106],fr:[96,136]}),"fig")
+       + mark("M100 98 l6 -5 M102 108 h8") + ar(i,"M116 140 V112"),
+  i => figure(pose({el:[64,68],hl:[76,88],er:[96,68],hr:[84,88]}),"fig")
+       + mark("M62 22 a20 20 0 0 1 36 0 M54 18 a30 30 0 0 1 52 0")
+];
+function buildGuide(){
+  $("guide-list").innerHTML = STEPS.map((s,i) => `<li id="g-${i}">
+    <div class="g-head"><svg class="g-ill" viewBox="0 0 160 170" aria-hidden="true"><defs><marker id="arw${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path class="arwhead" d="M0 0 L10 5 L0 10z"/></marker></defs><path class="ground" d="M40 162 H120"/>${ILL[i](i)}</svg><h3>${s.name}</h3></div>
+    <p>${GUIDE[i].how}</p>
+    <p class="g-note"><b>Respiración.</b> ${GUIDE[i].breath}</p>
+    <p class="g-note"><b>Fíjate.</b> ${GUIDE[i].tip}</p></li>`).join("");
+}
+let guideFrom = "intro";
+function openGuide(from, i){
+  guideFrom = from; show("guide");
+  if(i > 0) requestAnimationFrame(() => $("g-"+i).scrollIntoView({block:"start"}));
+}
+$("open-guide").addEventListener("click", () => openGuide("intro", 0));
+$("howto").addEventListener("click", () => { if(running) setRunning(false); openGuide("session", Math.max(0, idx)); });
+$("guide-back").addEventListener("click", () => { show(guideFrom); if(guideFrom === "intro") refreshIntro(); });
+buildGuide();
+
+renderWeek($("days-intro"), $("streak-intro"));
+</script>
+</body>
+</html>
