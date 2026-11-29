@@ -159,7 +159,20 @@ p{margin:0}
 .med-chips{display:flex;flex-wrap:wrap;gap:.45rem}
 .med-chips button{font:inherit;font-size:.95rem;border:1.5px solid var(--track);background:none;color:var(--ink);border-radius:999px;padding:.5rem 1rem;min-height:2.7rem;cursor:pointer}
 .med-chips button[aria-pressed="true"]{background:var(--lav);border-color:var(--lav);color:var(--btn-ink)}
-.med-note{font-size:.9rem;min-height:1.3em}
+.med-note{font-size:.9rem;min-height:0}
+.medit{padding-bottom:6.5rem}
+.medit .week{gap:.45rem}
+.med-seg{display:flex;background:var(--bg2);border-radius:999px;padding:.25rem;gap:.2rem}
+.med-seg button{flex:1;font:inherit;font-weight:500;border:0;background:none;color:var(--soft);border-radius:999px;min-height:2.8rem;cursor:pointer}
+.med-seg button[aria-pressed="true"]{background:var(--lav);color:var(--btn-ink)}
+.med-opts{gap:.4rem}
+.med-desc{color:var(--soft);font-size:.92rem;min-height:2.6em;margin:-.2rem 0 0}
+.med-row{display:flex;flex-direction:column;gap:.4rem}
+.med-lbl{font-size:.85rem;color:var(--soft)}
+.med-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb, var(--bg) 94%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--track);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px))}
+.med-bar-in{max-width:30rem;margin:0 auto;display:flex;align-items:center;gap:.8rem}
+.med-bar-in p{flex:1;font-size:.88rem;color:var(--soft);line-height:1.3;margin:0}
+.med-bar-in .btn{width:auto;flex:none;padding:.9rem 1.6rem}
 .mp-top{display:flex;justify-content:space-between;align-items:center;color:var(--soft)}
 .mp-orb{position:relative;width:min(78vw,19rem);aspect-ratio:1;margin:1.5rem auto .5rem}
 .mp-halo,.mp-core{position:absolute;inset:0;border-radius:50%}
@@ -167,7 +180,7 @@ p{margin:0}
 .mp-core{inset:18%;background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--dawn) 70%, var(--bg)), var(--lav) 75%);box-shadow:0 0 40px color-mix(in srgb, var(--lav) 40%, transparent)}
 .mp-cue{text-align:center;font-family:var(--display);font-size:clamp(1.7rem,7vw,2.2rem);min-height:1.3em}
 .mp-cue.long{font-family:var(--body);font-size:1.15rem;line-height:1.5;min-height:4.5em;max-width:28ch;margin:0 auto;color:var(--soft)}
-.mp-left{text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
+.mp-left{text-align:center;color:var(--soft);font-variant-numeric:tabular-nums;white-space:pre-line;font-size:.95rem}
 .mplay .btn{margin-top:auto}
 .mp-done{display:flex;flex-direction:column;gap:.8rem;text-align:center;align-items:center}
 .mp-done .btn{width:100%}
@@ -376,20 +389,15 @@ p{margin:0}
       <p id="streak-med"></p>
       <div class="days" id="days-med"></div>
     </div>
-    <div class="med-types" id="med-types">
-      <button class="med-type" data-t="478" aria-pressed="true"><b>Respiración 4-7-8</b><span>Toma aire en 4, mantén 7 y suelta en 8. Calma y ayuda a dormir.</span></button>
-      <button class="med-type" data-t="cuadrada" aria-pressed="false"><b>Respiración cuadrada</b><span>4 tiempos para tomar aire, mantener, soltar y mantener. Centra y despeja.</span></button>
-      <button class="med-type" data-t="coherente" aria-pressed="false"><b>Respiración coherente</b><span>5 segundos tomando aire y 5 soltándolo. Equilibra y relaja.</span></button>
-      <button class="med-type" data-t="silencio" aria-pressed="false"><b>Silencio con cuencos</b><span>Medita a tu ritmo. El cuenco marca el inicio, cada 5 minutos y el final.</span></button>
-      <button class="med-type" data-t="guiada" aria-pressed="false"><b>Meditación guiada</b><span>Una voz te acompaña a soltar tensión y volver a la respiración.</span></button>
-      <button class="med-type" data-t="escaneo" aria-pressed="false"><b>Escaneo corporal</b><span>Recorre el cuerpo de los pies a la cabeza, relajando cada zona.</span></button>
+    <div class="med-seg" role="group" aria-label="Tipo de meditación">
+      <button data-c="resp">Respiración</button><button data-c="guiada">Guiada</button><button data-c="silencio">Silencio</button>
     </div>
-    <h3 class="med-h">Duración</h3>
-    <div class="med-chips" id="med-dur"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button></div>
-    <h3 class="med-h">Sonido de fondo</h3>
-    <div class="med-chips" id="med-amb"><button data-v="bowl">Cuenco</button><button data-v="rain">Lluvia</button><button data-v="waves">Olas</button><button data-v="birds">Pájaros</button><button data-v="none">Silencio</button></div>
+    <div class="med-chips med-opts" id="med-opts"></div>
+    <p class="med-desc" id="med-desc"></p>
+    <div class="med-row"><span class="med-lbl">Duración</span><div class="med-chips" id="med-dur"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button></div></div>
+    <div class="med-row"><span class="med-lbl">Fondo</span><div class="med-chips" id="med-amb"><button data-v="bowl">Cuenco</button><button data-v="rain">Lluvia</button><button data-v="waves">Olas</button><button data-v="birds">Pájaros</button><button data-v="none">Silencio</button></div></div>
     <p class="soft med-note" id="med-note"></p>
-    <button class="btn primary" id="med-start">Empezar</button>
+    <div class="med-bar"><div class="med-bar-in"><p id="med-sum"></p><button class="btn primary" id="med-start">Empezar</button></div></div>
     <div class="intro-links"><button class="guide-link" id="open-mhist">Historial de meditación</button></div>
   </section>
 
@@ -1111,18 +1119,60 @@ const MED_TYPES = {
     "Poco a poco, vuelve a mover los dedos, estírate si te apetece y, cuando quieras, abre los ojos."]}}
 };
 const MED_AMB_LABEL = {bowl:"Cuenco", rain:"Lluvia", waves:"Olas", birds:"Pájaros", none:"Silencio"};
+const GUIDED = {
+  calma: {n:"Calma", v: null},
+  naturaleza: {n:"Naturaleza", v:{pre:"med-n", w:[1, 1, 1, 1, 2, 2, 2, 2, 2, 6, 1, 0], txt:["Acomódate como estés a gusto y deja que los ojos se cierren despacio.", "Respira hondo… e imagina que caminas por un sendero de bosque, temprano por la mañana.", "El aire está fresco y limpio. Huele a tierra mojada, a pino, a hierba.", "Tus pies se apoyan en un suelo blando de hojas. Cada paso te trae un poco más aquí.", "Escucha… el viento entre las ramas, algún pájaro que despierta, el rumor de un arroyo cercano.", "Te detienes junto a un árbol grande y apoyas la espalda en su tronco. Lleva aquí muchos años, tranquilo.", "Al tomar aire, recibe su calma. Al soltarlo, deja que se vaya lo que ya no necesitas.", "Un rayo de sol se cuela entre las hojas y te calienta la cara.", "No tienes que ir a ningún sitio. Formas parte de este lugar, igual que el agua, la piedra y el musgo.", "Quédate aquí, respirando al ritmo lento del bosque.", "Guarda esta sensación dentro de ti. Puedes volver a este lugar siempre que lo necesites.", "Respira hondo, mueve suavemente las manos y, cuando quieras, abre los ojos."]}},
+  paz: {n:"Paz mental", v:{pre:"med-p", w:[1, 1, 1, 1, 2, 2, 2, 2, 2, 6, 1, 0], txt:["Acomódate y cierra los ojos. Durante estos minutos no hay nada que resolver ni nada que hacer bien.", "Toma aire despacio… y suéltalo en un suspiro largo, como si dejaras una mochila en el suelo.", "Imagina tu mente como un cielo amplio, abierto, sin bordes.", "Los pensamientos son nubes que cruzan ese cielo. Unas grandes, otras pequeñas. Todas pasan.", "No hace falta perseguirlas ni apartarlas. Solo míralas llegar… y marcharse.", "Si te das cuenta de que te has ido detrás de una, no pasa nada. Sonríe y vuelve al cielo.", "Debajo de las nubes, el cielo sigue intacto. Esa calma también está en ti, siempre.", "Con cada exhalación, el cielo se hace un poco más grande y más claro.", "Repite por dentro, sin prisa: estoy aquí… estoy en calma.", "Descansa en ese espacio tranquilo, sin buscar nada más.", "Nota cómo está ahora tu mente: quizá un poco más ligera, un poco más despejada.", "Respira hondo y, cuando quieras, abre los ojos. Esta calma te acompaña."]}},
+  positivos: {n:"Mensajes positivos", v:{pre:"med-m", w:[1, 1, 1, 1, 2, 2, 2, 2, 2, 6, 1, 0], txt:["Acomódate, cierra los ojos y lleva una mano al pecho, justo sobre el corazón.", "Respira despacio y nota el calor de tu mano. Ese gesto ya es una forma de cuidarte.", "Voy a decirte unas frases. Repítelas por dentro y deja que lleguen, sin juzgarlas.", "Soy suficiente tal y como soy hoy.", "Me hablo con la misma ternura con la que hablo a quien quiero.", "Tengo recursos para afrontar lo que venga, paso a paso.", "Me permito descansar sin sentirme culpable.", "Mis errores me enseñan; no me definen.", "Suelto lo que no depende de mí y cuido lo que sí.", "Quédate unos momentos sintiendo estas palabras en el cuerpo.", "Elige la frase que más necesites hoy y llévatela contigo.", "Respira hondo y, cuando quieras, abre los ojos."]}},
+  gratitud: {n:"Gratitud", v:{pre:"med-a", w:[1, 1, 1, 1, 2, 2, 2, 2, 2, 6, 1, 0], txt:["Acomódate, cierra los ojos y deja que la respiración se vaya calmando.", "Fíjate en el aire que entra y sale. Te acompaña en cada momento sin que tengas que pedirlo.", "Trae a la mente algo pequeño de hoy que te haya hecho bien.", "Quizá un café caliente, una luz bonita en la ventana, una palabra amable.", "Siente cómo ese recuerdo se convierte en un calor suave en el pecho.", "Ahora piensa en alguien que te haya cuidado o ayudado, aunque fuera con un gesto pequeño.", "Imagina que le miras a los ojos y le das las gracias de corazón.", "Agradece también a tu cuerpo: te sostiene, te lleva y te cuida cada día.", "Y date las gracias a ti, por todo lo que haces para estar bien.", "Quédate en esta sensación de gratitud, respirando con ella.", "Nota cómo cambia tu ánimo cuando miras lo que ya tienes.", "Respira hondo y, cuando quieras, abre los ojos con una pequeña sonrisa."]}},
+  femenina: {n:"Salud femenina", v:{pre:"med-f", w:[1, 1, 1, 1, 2, 2, 2, 2, 2, 6, 1, 0], txt:["Acomódate, cierra los ojos y apoya las manos con suavidad sobre el bajo vientre.", "Respira despacio y deja que el abdomen se mueva libre bajo tus manos.", "Este momento es solo para ti, para escuchar a tu cuerpo sin exigirle nada.", "Lleva la atención a la pelvis, el centro de tu cuerpo. Imagina que se llena de una luz cálida.", "Con cada exhalación, suelta la tensión de la zona lumbar, las caderas y el vientre.", "Tu cuerpo tiene sus ritmos y sus estaciones, como la naturaleza. Todos forman parte de ti.", "Si hoy notas cansancio o molestias, recíbelos con cariño. No tienes que pelear con ellos.", "Da las gracias a tu cuerpo por todo lo que sostiene, crea y atraviesa.", "Repite por dentro: escucho a mi cuerpo, lo respeto y lo cuido.", "Quédate respirando hacia esa calidez y deja que se extienda por todo el cuerpo.", "Piensa en un pequeño gesto de cuidado que puedas regalarte hoy.", "Respira hondo y, cuando quieras, abre los ojos con suavidad."]}},
+};
+GUIDED.calma.v = MED_TYPES.guiada.voice;
+GUIDED.escaneo = {n:"Escaneo corporal", v: MED_TYPES.escaneo.voice};
 let medSel = (() => { try{ return JSON.parse(localStorage.getItem("qigong-medsel")) || {t:"478", d:5, a:"bowl"}; }catch(e){ return {t:"478", d:5, a:"bowl"}; } })();
 let med = null;
 function loadMed(){ try{ return JSON.parse(localStorage.getItem("qigong-med") || "[]"); }catch(e){ return []; } }
 function saveMed(list){ try{ localStorage.setItem("qigong-med", JSON.stringify(list.slice(-1000))); }catch(e){} }
+const MED_DESC = {
+  "478": "Toma aire en 4, mantén 7 y suelta en 8. Calma y ayuda a dormir.",
+  cuadrada: "4 tiempos para tomar aire, mantener, soltar y mantener. Centra y despeja.",
+  coherente: "5 segundos tomando aire y 5 soltándolo. Equilibra y relaja.",
+  silencio: "Medita a tu ritmo. El cuenco marca el inicio, cada 5 minutos y el final.",
+  calma: "Una voz te acompaña a soltar tensión y volver a la respiración.",
+  naturaleza: "Un paseo imaginado por un bosque al amanecer.",
+  paz: "Observa los pensamientos como nubes que pasan.",
+  positivos: "Frases amables para repetir por dentro.",
+  gratitud: "Fíjate en lo bueno de tu día y en quien te cuida.",
+  femenina: "Conecta con el vientre, la pelvis y los ritmos de tu cuerpo.",
+  escaneo: "Recorre el cuerpo de los pies a la cabeza, relajando cada zona."
+};
+const RESP_OPTS = [["478","4-7-8"],["cuadrada","Cuadrada"],["coherente","Coherente"]];
+const medCat = () => medSel.t === "guiada" ? "guiada" : medSel.t === "silencio" ? "silencio" : "resp";
 function renderMedPick(){
-  document.querySelectorAll(".med-type").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === medSel.t)));
+  if(medSel.t === "escaneo"){ medSel.t = "guiada"; medSel.th = "escaneo"; }
+  medSel.th = medSel.th && GUIDED[medSel.th] ? medSel.th : "calma";
+  const cat = medCat();
+  document.querySelectorAll(".med-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cat)));
+  const opts = cat === "resp" ? RESP_OPTS : cat === "guiada" ? Object.keys(GUIDED).map(k => [k, GUIDED[k].n]) : [];
+  const cur = cat === "guiada" ? medSel.th : medSel.t;
+  $("med-opts").innerHTML = opts.map(([v, n]) => `<button data-v="${v}" aria-pressed="${v === cur}">${n}</button>`).join("");
+  $("med-opts").hidden = !opts.length;
+  $("med-opts").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { if(cat === "guiada") medSel.th = b.dataset.v; else { medSel.t = b.dataset.v; medSel.lastResp = b.dataset.v; } renderMedPick(); }));
+  $("med-desc").textContent = MED_DESC[cat === "guiada" ? medSel.th : medSel.t] || "";
   document.querySelectorAll("#med-dur button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === medSel.d)));
   document.querySelectorAll("#med-amb button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === medSel.a)));
   $("med-note").textContent = medSel.t === "478" && medSel.d > 5 ? "Si es la primera vez con 4-7-8, empieza con 5 minutos: al principio puede marear un poco." : "";
+  const what = cat === "guiada" ? GUIDED[medSel.th].n : cat === "silencio" ? "Silencio con cuencos" : MED_TYPES[medSel.t].n;
+  $("med-sum").textContent = what + ", " + medSel.d + " min, " + MED_AMB_LABEL[medSel.a].toLowerCase();
   try{ localStorage.setItem("qigong-medsel", JSON.stringify(medSel)); }catch(e){}
 }
-document.querySelectorAll(".med-type").forEach(b => b.addEventListener("click", () => { medSel.t = b.dataset.t; renderMedPick(); }));
+document.querySelectorAll(".med-seg button").forEach(b => b.addEventListener("click", () => {
+  const c = b.dataset.c;
+  if(c === "guiada") medSel.t = "guiada";
+  else if(c === "silencio") medSel.t = "silencio";
+  else if(medCat() !== "resp") medSel.t = medSel.lastResp || "478";
+  renderMedPick();
+}));
 document.querySelectorAll("#med-dur button").forEach(b => b.addEventListener("click", () => { medSel.d = +b.dataset.v; renderMedPick(); }));
 document.querySelectorAll("#med-amb button").forEach(b => b.addEventListener("click", () => { medSel.a = b.dataset.v; renderMedPick(); }));
 $("go-med").addEventListener("click", () => { renderMedPick(); renderMedWeek(); show("medit"); });
@@ -1145,15 +1195,29 @@ function renderMedWeek(){
 $("med-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
 
 /* Voces de la meditación guiada y el escaneo: med-g-1.mp3… y med-e-1.mp3… junto a la app */
-const medVoiceBuf = {};
+const medVoiceBuf = {}, medVoiceRaw = {}, medVoiceErr = {};
+function fetchMedVoice(name){
+  if(!(name in medVoiceRaw)) medVoiceRaw[name] = fetch(name + ".mp3", {cache: "no-cache"}).then(r => { if(!r.ok) throw new Error("http " + r.status); return r.arrayBuffer(); }).catch(e => { medVoiceErr[name] = "descarga: " + e.message; return null; });
+  return medVoiceRaw[name];
+}
 function loadMedVoices(V){
   V.txt.forEach((_, i) => {
     const name = V.pre + "-" + (i + 1);
-    if(name in medVoiceBuf) return; medVoiceBuf[name] = null;
-    fetch(name + ".mp3").then(r => r.ok ? r.arrayBuffer() : null).then(a => a ? new Promise((res, rej) => audio.decodeAudioData(a, res, rej)) : null)
-      .then(b => { if(b) medVoiceBuf[name] = b; }).catch(() => {});
+    if(medVoiceBuf[name]) return;
+    fetchMedVoice(name).then(a => {
+      if(!a || !audio) return null;
+      // Safari antiguo solo acepta la forma con callbacks; se pasa una copia por si el búfer ya se usó
+      return new Promise((res, rej) => { try{ const p = audio.decodeAudioData(a.slice(0), res, rej); if(p && p.then) p.then(res, rej); }catch(e){ rej(e); } });
+    }).then(b => { if(b) medVoiceBuf[name] = b; }).catch(e => { medVoiceErr[name] = "lectura: " + (e && e.message || e); });
   });
 }
+// Se empiezan a descargar al abrir la app, para que estén listas al meditar
+addEventListener("load", () => {
+  const all = [MED_TYPES.escaneo.voice].concat(Object.values(GUIDED).map(g => g.v));
+  // Primero el tema elegido, luego el resto
+  const first = medSel.t === "guiada" && GUIDED[medSel.th] ? GUIDED[medSel.th].v : GUIDED.calma.v;
+  [first].concat(all.filter(v => v !== first)).forEach(V => V.txt.forEach((_, i) => fetchMedVoice(V.pre + "-" + (i + 1))));
+});
 function medSchedule(V, total){
   const est = V.txt.map((t, i) => { const b = medVoiceBuf[V.pre + "-" + (i + 1)]; return (b ? b.duration : Math.max(2.5, t.length / 13)) * 1000; });
   const lead = 3000, tail = 5000, speech = est.reduce((a, b) => a + b, 0), sw = V.w.reduce((a, b) => a + b, 0);
@@ -1170,6 +1234,28 @@ function playMedVoice(name){
   medVoiceSrc = s;
 }
 function stopMedVoice(){ try{ if(medVoiceSrc) medVoiceSrc.stop(); }catch(e){} medVoiceSrc = null; }
+/* Sonido de la respiración: un tono suave que sube al tomar aire, baja al soltarlo y una campanita al mantener */
+function medBreathSound(kind, dur){
+  if(!audio || !ambOn) return;
+  const t = audio.currentTime + 0.02, out = audio.createGain(), lp = audio.createBiquadFilter();
+  lp.type = "lowpass"; lp.frequency.value = 900; out.connect(audio.destination); lp.connect(out);
+  const lvl = 0.09 * ambVol / 70;
+  if(kind === "in" || kind === "out"){
+    const up = kind === "in", f0 = up ? 196 : 293.66, f1 = up ? 293.66 : 196;
+    [[1, 1], [1.5, 0.35], [2, 0.18]].forEach(([m, a]) => {
+      const o = audio.createOscillator(), g = audio.createGain(); o.type = "sine";
+      o.frequency.setValueAtTime(f0 * m, t); o.frequency.exponentialRampToValueAtTime(f1 * m, t + dur);
+      g.gain.value = a; o.connect(g).connect(lp); o.start(t); o.stop(t + dur + 0.1);
+    });
+    out.gain.setValueAtTime(0.0001, t);
+    if(up){ out.gain.exponentialRampToValueAtTime(lvl, t + dur * 0.85); out.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+    else { out.gain.exponentialRampToValueAtTime(lvl, t + 0.4); out.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+  } else {
+    const o = audio.createOscillator(); o.frequency.value = kind === "hold" ? 880 : 660;
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(lvl * 0.5, t + 0.02); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    lp.frequency.value = 3000; o.connect(lp); o.start(t); o.stop(t + 1.5);
+  }
+}
 function medTone(f, vol){
   if(!audio || !ambOn) return;
   const t = audio.currentTime + 0.02, o = audio.createOscillator(), g = audio.createGain();
@@ -1188,10 +1274,11 @@ $("med-start").addEventListener("click", () => {
   try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){ audio = null; }
   ensureAmb();
   med = { type: medSel.t, total: medSel.d * 60000, elapsed: 0, last: performance.now(), running: true, phase: -1, bell: 0, raf: null, vi: 0, sched: null, text: "" };
-  const V = MED_TYPES[med.type].voice;
+  const V = med.type === "guiada" ? GUIDED[medSel.th || "calma"].v : MED_TYPES[med.type].voice;
+  med.voice = V; med.th = med.type === "guiada" ? (medSel.th || "calma") : null;
   if(V){ loadMedVoices(V); setTimeout(() => { if(med && med.vi === 0) med.sched = medSchedule(V, med.total); }, 1200); med.sched = medSchedule(V, med.total); }
-  $("mp-cue").classList.toggle("long", !!V);
-  $("mp-type").textContent = MED_TYPES[med.type].n;
+  $("mp-cue").classList.toggle("long", !!V); delete $("mp-left").dataset.warn;
+  $("mp-type").textContent = MED_TYPES[med.type].n + (med.th ? ": " + GUIDED[med.th].n : "");
   $("mp-done").hidden = true; ["mp-pause","mp-cue","mp-left","mp-end"].forEach(id => $(id).hidden = false); document.querySelector(".mp-orb").hidden = false;
   $("mp-pause").textContent = "Pausa";
   show("mplay"); medAmbient(medSel.a); ambLevel(true); keepAwake();
@@ -1211,11 +1298,16 @@ function medLoop(now){
     scale = kind === "in" ? 0.62 + 0.38 * ease(f) : kind === "out" ? 1 - 0.38 * ease(f) : kind === "hold" ? 1 : 0.62;
     cue = name + "  " + secLeft;
     const ph = Math.floor(med.elapsed / cyc) * T.ph.length + idx;
-    if(med.running && ph !== med.phase){ med.phase = ph; if(kind === "in") medTone(396, 0.05); else if(kind === "out") medTone(264, 0.045); }
-  } else if(T.voice){
+    if(med.running && ph !== med.phase){ med.phase = ph; medBreathSound(kind, dur); }
+  } else if(med.voice){
     scale = 0.8 + 0.12 * Math.sin(med.elapsed / 1000 * Math.PI * 2 / 10);
     if(med.running && med.sched && med.vi < med.sched.length && med.elapsed >= med.sched[med.vi]){
-      playMedVoice(T.voice.pre + "-" + (med.vi + 1)); med.text = T.voice.txt[med.vi]; med.vi++;
+      const V = med.voice, name = V.pre + "-" + (med.vi + 1), late = med.elapsed - med.sched[med.vi];
+      if(medVoiceBuf[name] || late > 5000 || medVoiceErr[name]){
+        if(medVoiceBuf[name]) playMedVoice(name);
+        else $("mp-left").dataset.warn = "No se ha podido cargar la voz (" + (medVoiceErr[name] || "tarda demasiado") + "). Se muestran los textos.";
+        med.text = V.txt[med.vi]; med.vi++;
+      }
     }
     cue = med.text || "Ponte cómoda y prepárate";
   } else {
@@ -1226,7 +1318,7 @@ function medLoop(now){
   $("mp-core").style.transform = "scale(" + scale.toFixed(3) + ")";
   $("mp-halo").style.transform = "scale(" + (0.85 + scale * 0.25).toFixed(3) + ")";
   $("mp-cue").textContent = med.running ? cue : "En pausa";
-  const s = Math.ceil(left / 1000); $("mp-left").textContent = "Quedan " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  const s = Math.ceil(left / 1000); $("mp-left").textContent = "Quedan " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + ($("mp-left").dataset.warn ? "\n" + $("mp-left").dataset.warn : "");
   if(left <= 0){ endMed(true); return; }
   med.raf = requestAnimationFrame(medLoop);
 }
@@ -1240,11 +1332,11 @@ $("mp-end").addEventListener("click", () => endMed(false));
 function endMed(finished){
   if(!med) return;
   cancelAnimationFrame(med.raf); stopMedVoice();
-  const mins = Math.round(med.elapsed / 60000), type = med.type; med = null;
+  const mins = Math.round(med.elapsed / 60000), type = med.type, th = med.th; med = null;
   if(finished){ bowlStrike(220, 0.11); setTimeout(() => bowlStrike(220, 0.09), 2500); setTimeout(() => bowlStrike(220, 0.07), 5000); setTimeout(stopAmbient, 6000); }
   else stopAmbient();
   releaseAwake();
-  if(mins >= 1){ const list = loadMed(); list.push({ d: dayKey(new Date()), min: mins, t: type }); saveMed(list); }
+  if(mins >= 1){ const list = loadMed(); list.push(Object.assign({ d: dayKey(new Date()), min: mins, t: type }, th ? {th} : {})); saveMed(list); }
   if(!finished && mins < 1){ show("medit"); renderMedPick(); renderMedWeek(); return; }
   ["mp-pause","mp-cue","mp-left","mp-end"].forEach(id => $(id).hidden = true); document.querySelector(".mp-orb").hidden = true;
   $("mp-done").querySelector("h2").textContent = finished ? "Meditación completada" : "Meditación guardada";
@@ -1307,7 +1399,7 @@ $("cal").addEventListener("click", e => {
   const k = b.dataset.k, [y, m, d] = k.split("-").map(Number), when = d + " de " + MONTHS[m-1], skips = loadSkips();
   if(histMode === "m"){
     const it = loadMed().filter(x => x.d === k), mm = it.reduce((a, x) => a + x.min, 0);
-    $("cal-note").textContent = it.length ? when + ": meditaste " + mm + (mm === 1 ? " minuto" : " minutos") + " (" + [...new Set(it.map(x => MED_TYPES[x.t] ? MED_TYPES[x.t].n.toLowerCase() : "meditación"))].join(", ") + ")."
+    $("cal-note").textContent = it.length ? when + ": meditaste " + mm + (mm === 1 ? " minuto" : " minutos") + " (" + [...new Set(it.map(x => (MED_TYPES[x.t] ? MED_TYPES[x.t].n.toLowerCase() : "meditación") + (x.th && GUIDED[x.th] ? " de " + GUIDED[x.th].n.toLowerCase() : "")))].join(", ") + ")."
       : k > dayKey(new Date()) ? when + ": todavía no ha llegado." : when + ": sin meditación.";
     return;
   }
