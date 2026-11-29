@@ -82,7 +82,9 @@ p{margin:0}
 .progress b.past{background:var(--jade)}
 .progress b.now{background:var(--dawn)}
 .stepno{color:var(--soft);font-size:.95rem;min-height:1.5em}
-.dial{position:relative;width:min(72vw,17rem);aspect-ratio:1;margin:.25rem 0}
+.dial-row{display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%}
+.now-ill{width:min(30vw,7.5rem)!important}
+.dial{position:relative;width:min(52vw,14rem);aspect-ratio:1;margin:.25rem 0}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .dial .track{stroke:var(--track)}
 .dial .arc{stroke:var(--jade);stroke-linecap:round;transition:stroke .3s}
@@ -91,7 +93,7 @@ p{margin:0}
 .running .breath{animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.08)}}
 .time{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);
-  font-size:clamp(3rem,15vw,4.4rem);font-variant-numeric:tabular-nums;font-weight:500}
+  font-size:clamp(2.4rem,11vw,3.6rem);font-variant-numeric:tabular-nums;font-weight:500}
 .name{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.15;max-width:16ch}
 .how{color:var(--soft);max-width:30ch;min-height:4.7em}
 .next{font-size:.9rem;color:var(--soft);min-height:1.5em}
@@ -124,6 +126,12 @@ p{margin:0}
 .arwhead{fill:var(--jade)}
 .mark{fill:none;stroke:var(--dawn);stroke-width:3;stroke-linecap:round}
 .ground{stroke:var(--track);stroke-width:3;stroke-linecap:round}
+
+.breathe-ring{transform-box:fill-box;transform-origin:center;animation:ring 8s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:scale(.8)}50%{transform:scale(1.1)}}
+.pulse{animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.breathe-ring,.pulse{animation:none}}
 
 /* Portada */
 .hero{display:block;width:calc(100% + 2.5rem);height:clamp(13rem,46vh,26rem);margin:-3rem -1.25rem -1.75rem}
@@ -222,6 +230,8 @@ p{margin:0}
   <section class="session" id="session" hidden>
     <div class="progress" id="progress" aria-hidden="true"></div>
     <p class="stepno" id="stepno"></p>
+    <div class="dial-row">
+    <svg class="g-ill now-ill" id="now-ill" viewBox="0 0 160 170" aria-hidden="true"></svg>
     <div class="dial">
       <div class="breath"></div>
       <svg viewBox="0 0 260 260" aria-hidden="true">
@@ -229,6 +239,7 @@ p{margin:0}
         <circle class="arc" id="arc" cx="130" cy="130" r="120" fill="none" stroke-width="8"/>
       </svg>
       <div class="time" id="time" aria-live="off">1:00</div>
+    </div>
     </div>
     <h2 class="name" id="name" aria-live="polite"></h2>
     <p class="how" id="how"></p>
@@ -631,6 +642,7 @@ function setStep(i){
   idx = i; total = (i<0 ? PREP : DUR)*1000; remaining = total; lastSec = null;
   endAt = performance.now() + remaining;
   playAmbient(i < 0 ? 0 : i);
+  renderNowIll(i < 0 ? 0 : i);
   const ses = $("session");
   ses.classList.toggle("prep", i<0);
   [...$("progress").children].forEach((b,k)=>{ b.className = k<i ? "past" : k===i ? "now" : ""; });
@@ -762,9 +774,57 @@ const ILL = [
   i => figure(pose({el:[64,68],hl:[76,88],er:[96,68],hr:[84,88]}),"fig")
        + mark("M62 22 a20 20 0 0 1 36 0 M54 18 a30 30 0 0 1 52 0")
 ];
+/* Dibujos animados de la guía */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P = o => pose(o);
+const ANIM = [
+  {period:8000, frames:[P({el:[64,64],hl:[76,80],er:[96,64],hr:[84,80]}), P({el:[60,64],hl:[71,80],er:[100,64],hr:[89,80]})],
+   extra:i => `<ellipse class="mark breathe-ring" cx="80" cy="80" rx="22" ry="15" stroke-dasharray="4 6"/>` + ar(i,"M54 80 H42") + ar(i,"M106 80 H118")},
+  {period:2400, frames:[P({el:[64,68],hl:[58,92],er:[94,76],hr:[62,92]}), P({el:[64,68],hl:[58,92],er:[96,64],hr:[63,76]}), P({el:[64,68],hl:[58,92],er:[96,54],hr:[68,58]})],
+   extra:i => mark("M54 64 l-6 -6 M52 74 h-8 M56 82 l-6 5") + ar(i,"M46 104 Q38 84 50 62")},
+  {period:600, frames:[STAND, P({h:[80,36],n:[80,50],p:[80,98],el:[66,72],hl:[64,96],er:[94,72],hr:[96,96],kl:[70,128],kr:[90,128],fl:[68,158],fr:[92,158]})],
+   extra:i => mark("M46 70 q-6 8 0 16 M38 66 q-8 12 0 24 M114 70 q6 8 0 16 M122 66 q8 12 0 24")},
+  {period:4000, frames:[P({el:[68,24],hl:[66,6],er:[92,24],hr:[94,6]}), P({h:[80,54],n:[80,68],p:[80,110],el:[62,90],hl:[50,106],er:[98,90],hr:[110,106],kl:[60,130],fl:[64,158],kr:[100,130],fr:[96,158]})],
+   extra:i => ar(i,"M124 104 Q140 58 110 14")},
+  {period:3000, frames:[P({el:[66,26],hl:[64,8]}), P({er:[94,26],hr:[96,8]})],
+   extra:i => ar(i,"M46 44 V18") + ar(i,"M116 40 V66")},
+  {period:3000, frames:[P({el:[66,60],hl:[92,62],er:[110,56],hr:[104,60]}), P({el:[50,56],hl:[56,60],er:[94,60],hr:[68,62]})],
+   extra:i => ar(i,"M84 10 Q104 6 120 18") + ar(i,"M76 10 Q56 6 40 18")},
+  {period:3200, frames:[P({el:[70,72],hl:[68,100],er:[78,72],hr:[72,100]}), P({el:[62,54],hl:[48,40],er:[56,58],hr:[44,44]}), P({el:[70,72],hl:[68,100],er:[78,72],hr:[72,100]}), P({el:[98,54],hl:[112,36],er:[104,58],hr:[116,40]})],
+   extra:i => ar(i,"M52 112 Q96 136 128 52")},
+  {period:1600, frames:[P({el:[62,76],hl:[70,102],er:[98,76],hr:[90,102],kl:[76,124],fl:[75,158],kr:[92,106],fr:[96,136]}), P({el:[62,76],hl:[70,102],er:[98,76],hr:[90,102],kl:[68,106],fl:[64,136],kr:[84,124],fr:[85,158]})],
+   extra:i => ar(i,"M118 140 V112") + ar(i,"M42 140 V112")},
+  {period:8000, frames:[P({el:[64,68],hl:[76,88],er:[96,68],hr:[84,88]}), P({el:[62,67],hl:[75,86],er:[98,67],hr:[85,86]})],
+   extra:i => `<path class="mark pulse" d="M62 22 a20 20 0 0 1 36 0 M54 18 a30 30 0 0 1 52 0"/>`}
+];
+function figParts(q){
+  const Pt = a => a.map(v => +v.toFixed(1)).join(" "), s = [q.n[0], q.n[1]+4];
+  return {cx:q.h[0], cy:q.h[1], d:`M${Pt(q.n)} L${Pt(q.p)} M${Pt(s)} L${Pt(q.el)} L${Pt(q.hl)} M${Pt(s)} L${Pt(q.er)} L${Pt(q.hr)} M${Pt(q.p)} L${Pt(q.kl)} L${Pt(q.fl)} M${Pt(q.p)} L${Pt(q.kr)} L${Pt(q.fr)}`};
+}
+function lerpPose(a, b, e){ const o = {}; for(const k in a) o[k] = [a[k][0] + (b[k][0]-a[k][0])*e, a[k][1] + (b[k][1]-a[k][1])*e]; return o; }
+function animSvg(i, pre = "af", mk = i){
+  const A = ANIM[i], f = figParts(A.frames[0]);
+  return (REDUCED ? figure(A.frames[1], "ghost") : "") + `<g class="fig" id="${pre}-${i}"><circle cx="${f.cx}" cy="${f.cy}" r="10"/><path d="${f.d}"/></g>` + A.extra(mk);
+}
+function renderNowIll(i){
+  $("now-ill").innerHTML = `<defs><marker id="arws${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path class="arwhead" d="M0 0 L10 5 L0 10z"/></marker></defs><path class="ground" d="M40 162 H120"/>` + animSvg(i, "an", "s" + i);
+}
+function moveFig(g, A, now){
+  if(!g) return;
+  const n = A.frames.length, t = (now % A.period)/(A.period/n), k = Math.floor(t), e = (1 - Math.cos(Math.PI*(t-k)))/2;
+  const f = figParts(lerpPose(A.frames[k], A.frames[(k+1) % n], e));
+  const c = g.querySelector("circle"), p = g.querySelector("path");
+  c.setAttribute("cx", f.cx); c.setAttribute("cy", f.cy); p.setAttribute("d", f.d);
+}
+function animLoop(now){
+  if(!$("guide").hidden) ANIM.forEach((A, i) => moveFig($("af-"+i), A, now));
+  if(!$("session").hidden){ const i = Math.max(0, idx); moveFig($("an-"+i), ANIM[i], now); }
+  requestAnimationFrame(animLoop);
+}
+if(!REDUCED) requestAnimationFrame(animLoop);
 function buildGuide(){
   $("guide-list").innerHTML = STEPS.map((s,i) => `<li id="g-${i}">
-    <div class="g-head"><svg class="g-ill" viewBox="0 0 160 170" aria-hidden="true"><defs><marker id="arw${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path class="arwhead" d="M0 0 L10 5 L0 10z"/></marker></defs><path class="ground" d="M40 162 H120"/>${ILL[i](i)}</svg><h3>${s.name}</h3></div>
+    <div class="g-head"><svg class="g-ill" viewBox="0 0 160 170" aria-hidden="true"><defs><marker id="arw${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path class="arwhead" d="M0 0 L10 5 L0 10z"/></marker></defs><path class="ground" d="M40 162 H120"/>${animSvg(i)}</svg><h3>${s.name}</h3></div>
     <p>${GUIDE[i].how}</p>
     <p class="g-note"><b>Respiración.</b> ${GUIDE[i].breath}</p>
     <p class="g-note"><b>Fíjate.</b> ${GUIDE[i].tip}</p></li>`).join("");
