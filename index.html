@@ -103,6 +103,36 @@ p{margin:0}
 .quit{background:none;border:0;color:var(--soft);font:inherit;font-size:.9rem;padding:.6rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .quit:focus-visible{outline:2px solid var(--dawn);border-radius:4px}
 
+/* Historial */
+.intro-links{display:flex;justify-content:center;gap:.25rem;flex-wrap:wrap}
+.history{flex:1;display:flex;flex-direction:column;gap:1.1rem}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.month-nav h3{font-family:var(--display);font-size:1.5rem;margin:0}
+.month-nav .chip:disabled{opacity:.35;cursor:default}
+.cal-head,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;text-align:center}
+.cal-head{font-size:.8rem;color:var(--soft)}
+.cd{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--track);background:none;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;display:grid;place-items:center;padding:0;min-width:0}
+.cd.empty{border:0;cursor:default}
+.cd.done{background:var(--jade);border-color:var(--jade);color:var(--btn-ink)}
+.cd.skip{border-style:dashed;border-color:var(--dawn)}
+.cd.today{outline:2px solid var(--dawn);outline-offset:2px}
+.cd.future{opacity:.4}
+.cd:focus-visible{outline:3px solid var(--dawn);outline-offset:2px}
+.cal-note{color:var(--soft);font-size:.95rem;min-height:1.5em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.stat{background:var(--bg2);border-radius:1rem;padding:.75rem 1rem}
+.stat b{display:block;font-family:var(--display);font-size:1.8rem;line-height:1.1}
+.stat span{font-size:.85rem;color:var(--soft)}
+.backup{display:flex;flex-direction:column;gap:.6rem;border-top:1px solid var(--track);padding-top:1.25rem;margin-top:.5rem}
+.backup h3{font-family:var(--display);font-size:1.3rem;margin:0}
+.backup p{color:var(--soft);font-size:.95rem}
+.backup .row{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* Respiración guiada */
+.breath-cue{position:absolute;left:0;right:0;bottom:18%;text-align:center;font-size:.9rem;color:var(--soft);display:none}
+.session.guided .breath-cue{display:block}
+.session.guided .breath{animation:none !important}
+
 /* Guía de ejercicios */
 .guide-link{align-self:center;background:none;border:0;color:var(--jade);font:inherit;font-weight:500;padding:.5rem 1rem;min-height:2.75rem;cursor:pointer;border-radius:999px}
 .guide-link:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
@@ -223,7 +253,7 @@ p{margin:0}
     </div>
     <div class="today" id="today"></div>
     <button class="btn primary" id="go">Empezar rutina</button>
-    <button class="guide-link" id="open-guide">Ver los ejercicios</button>
+    <div class="intro-links"><button class="guide-link" id="open-guide">Ver los ejercicios</button><button class="guide-link" id="open-hist">Mi historial</button></div>
   </section>
 
   <!-- Sesión -->
@@ -239,12 +269,13 @@ p{margin:0}
         <circle class="arc" id="arc" cx="130" cy="130" r="120" fill="none" stroke-width="8"/>
       </svg>
       <div class="time" id="time" aria-live="off">1:00</div>
+      <div class="breath-cue" id="cue" aria-live="polite"></div>
     </div>
     </div>
     <h2 class="name" id="name" aria-live="polite"></h2>
     <p class="how" id="how"></p>
     <p class="next" id="next"></p>
-    <div class="ambient"><span id="amb-name">Cuenco tibetano</span><input type="range" id="amb-vol" min="0" max="100" aria-label="Volumen del sonido de fondo"><button class="soundbtn" id="amb-toggle">Silenciar</button></div>
+    <div class="ambient"><span id="amb-name">Cuenco tibetano</span><input type="range" id="amb-vol" min="0" max="100" aria-label="Volumen del sonido de fondo"><button class="soundbtn" id="amb-toggle">Silenciar</button><button class="soundbtn" id="voice-toggle">Voz: sí</button></div>
     <div class="controls">
       <button class="btn primary" id="pause">Pausa</button>
       <button class="btn ghost" id="skip">Saltar</button>
@@ -256,6 +287,23 @@ p{margin:0}
   <section class="guide" id="guide" hidden>
     <div class="guide-top"><button class="chip" id="guide-back">Volver</button><h2>Los ejercicios</h2></div>
     <ol class="guide-list" id="guide-list"></ol>
+  </section>
+
+  <!-- Historial -->
+  <section class="history" id="history" hidden>
+    <div class="guide-top"><button class="chip" id="hist-back">Volver</button><h2>Tu historial</h2></div>
+    <div class="month-nav"><button class="chip" id="m-prev" aria-label="Mes anterior">‹</button><h3 id="m-title"></h3><button class="chip" id="m-next" aria-label="Mes siguiente">›</button></div>
+    <div class="cal-head" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="cal" id="cal"></div>
+    <p class="cal-note" id="cal-note" aria-live="polite"></p>
+    <div class="stats" id="stats"></div>
+    <div class="backup">
+      <h3>Copia de seguridad</h3>
+      <p>Guarda tu registro en un archivo para no perderlo si cambias de móvil o borras la app. Al recuperarla se suma a lo que ya tengas.</p>
+      <div class="row"><button class="chip" id="bk-save">Guardar copia</button><button class="chip" id="bk-load">Recuperar copia</button></div>
+      <input type="file" id="bk-file" accept=".json,application/json" hidden>
+      <p class="bk-msg" id="bk-msg" aria-live="polite"></p>
+    </div>
   </section>
 
   <!-- Final -->
@@ -285,11 +333,11 @@ const STEPS = [
   {name:"Rodillas a las manos", how:"Pon las manos delante a la altura de la cintura y sube las rodillas hasta tocarlas."},
   {name:"Cierre en calma", how:"Quédate quieta con las manos sobre el abdomen y respira despacio, notando cómo se calma el cuerpo."}
 ];
-const DUR = 60, PREP = 5, C = 2*Math.PI*120;
+const DUR = 60, PREP = 5, REST = 5, C = 2*Math.PI*120;
 const $ = id => document.getElementById(id);
 const arc = $("arc"); arc.style.strokeDasharray = C;
 
-let idx = -1, total = PREP*1000, remaining = total, endAt = 0, running = false, lastSec = null, raf = null;
+let idx = -1, resting = false, total = PREP*1000, remaining = total, endAt = 0, running = false, lastSec = null, raf = null;
 let audio = null, wake = null;
 
 /* Lista inicial */
@@ -388,16 +436,16 @@ function buzz(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 
 async function keepAwake(){ try{ if("wakeLock" in navigator) wake = await navigator.wakeLock.request("screen"); }catch(e){} }
 function releaseAwake(){ try{ wake && wake.release(); }catch(e){} wake = null; }
-document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && running) keepAwake(); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && running){ keepAwake(); ambLevel(true); } });
 
 /* Sonidos de naturaleza (generados en el propio móvil) */
 const AMB = [
-  {key:"bowl",    label:"Cuenco tibetano"},
+  {key:"breath",  label:"Cuenco al ritmo de la respiración"},
   {key:"handpan", label:"Handpan"},
   {key:"birds",   label:"Pájaros y meditación"},
   {key:"waves",   label:"Olas del mar"},
   {key:"handbirds", label:"Handpan y pájaros"},
-  {key:"handpan", label:"Handpan"},
+  {key:"pad",     label:"Música de meditación"},
   {key:"birds",   label:"Pájaros y meditación"},
   {key:"rain",    label:"Lluvia suave"},
   {key:"close",   label:"Cuenco y pájaros lejanos"}
@@ -410,6 +458,7 @@ function ensureAmb(){
   if(!audio || ambMaster) return;
   ambMaster = audio.createGain(); ambMaster.gain.value = 0; ambMaster.connect(audio.destination);
   loadRecordings();
+  loadVoiceClips();
   const len = audio.sampleRate*6;
   noiseW = audio.createBuffer(1, len, audio.sampleRate);
   noiseB = audio.createBuffer(1, len, audio.sampleRate);
@@ -565,6 +614,20 @@ function handpan(out, v){
   })();
   return () => { alive = false; clearTimeout(timer); };
 }
+/* Cuenco al ritmo de la respiración: zumbido de fondo y golpes sincronizados */
+function droneBed(out){
+  const pad = vol(out, 1), oscs = [110, 164.81, 220.5].map(f => { const o = audio.createOscillator(); o.frequency.value = f; o.connect(vol(pad, 0.03)); o.start(); return o; });
+  return stopper(oscs);
+}
+function bowlStrike(base, a){
+  if(!audio || !ambMaster || !ambOn) return;
+  const t = audio.currentTime + 0.02;
+  [[1,1],[2.4,0.5],[4,0.22]].forEach(([m, k]) => {
+    const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = base*m;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a*k, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 6);
+    o.connect(g).connect(ambMaster); o.start(t); o.stop(t + 6.2);
+  });
+}
 /* Grabaciones reales: si el archivo está junto a la app se usa; si no, el sonido generado */
 const REC_FILES = {bowl:"cuenco.mp3", handpan:"handpan.mp3", birds:"pajaros.mp3", waves:"olas.mp3", pad:"meditacion.mp3", rain:"lluvia.mp3"};
 const recBuf = {}, recGain = {};
@@ -592,6 +655,7 @@ function recLoop(out, k, v){
 const part = (o, k, v, synth) => recBuf[k] ? recLoop(o, k, v) : synth(o);
 const SCENES = {
   bowl:      o => [part(o,"bowl",1, x => bowlBed(x))],
+  breath:    o => [droneBed(o)],
   handpan:   o => [part(o,"handpan",1, x => handpan(x, 1))],
   birds:     o => [part(o,"birds",1, x => birdSong(x, 1)), part(o,"pad",0.6, x => padChords(x, 0.6))],
   waves:     o => [part(o,"waves",1, x => padChords(x, 1))],
@@ -618,8 +682,11 @@ function playAmbient(i){
 }
 function ambLevel(on){
   if(!ambMaster) return;
-  ambMaster.gain.cancelScheduledValues(audio.currentTime);
-  ambMaster.gain.setTargetAtTime(on && ambOn ? 0.8*ambVol/100 : 0, audio.currentTime, 0.4);
+  if(on && audio.state !== "running"){ try{ audio.resume(); }catch(e){} }
+  const now = audio.currentTime, g = ambMaster.gain;
+  g.cancelScheduledValues(now);
+  g.setValueAtTime(g.value, now);
+  g.linearRampToValueAtTime(on && ambOn ? 0.8*ambVol/100 : 0, now + 0.6);
 }
 function stopAmbient(){ ambLevel(false); if(audio) fadeOutCur(2); }
 function renderAmbBtn(){
@@ -636,21 +703,23 @@ $("amb-toggle").addEventListener("click", () => {
 renderAmbBtn();
 const volEl = $("amb-vol"); volEl.value = ambVol;
 volEl.addEventListener("input", () => { ambVol = +volEl.value; try{ localStorage.setItem("qigong-vol", String(ambVol)); }catch(e){} ambLevel(running); });
-function show(id){ ["intro","session","done","guide"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
+function show(id){ ["intro","session","done","guide","history"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
 
-function setStep(i){
-  idx = i; total = (i<0 ? PREP : DUR)*1000; remaining = total; lastSec = null;
+function setStep(i, rest = false){
+  idx = i; resting = rest; total = (rest ? (i === 0 ? PREP : REST) : DUR)*1000; remaining = total; lastSec = null;
   endAt = performance.now() + remaining;
-  playAmbient(i < 0 ? 0 : i);
-  renderNowIll(i < 0 ? 0 : i);
+  playAmbient(i);
+  renderNowIll(i);
   const ses = $("session");
-  ses.classList.toggle("prep", i<0);
+  ses.classList.toggle("prep", rest);
+  ses.classList.toggle("guided", i === 0 && !rest); lastBreath = -1;
   [...$("progress").children].forEach((b,k)=>{ b.className = k<i ? "past" : k===i ? "now" : ""; });
-  if(i<0){
-    $("stepno").textContent = "Prepárate";
-    $("name").textContent = "Colócate de pie";
-    $("how").textContent = "Pies a la anchura de las caderas, rodillas sueltas y hombros relajados.";
-    $("next").textContent = "Empiezas con: " + STEPS[0].name;
+  if(rest){
+    $("stepno").textContent = i === 0 ? "Prepárate" : "Respira y cambia de posición";
+    $("name").textContent = STEPS[i].name;
+    $("how").textContent = i === 0 ? "Pies a la anchura de las caderas, rodillas sueltas y hombros relajados." : STEPS[i].how;
+    $("next").textContent = "Empieza en unos segundos";
+    voiceRest(i);
   } else {
     $("stepno").textContent = `${i+1} de ${STEPS.length}`;
     $("name").textContent = STEPS[i].name;
@@ -660,7 +729,67 @@ function setStep(i){
   draw();
 }
 
+/* Voz que guía: grabaciones voz-*.mp3 junto a la app, para que suene igual en todos los móviles */
+let voiceOn = (()=>{ try{ return localStorage.getItem("qigong-voice") !== "off"; }catch(e){ return true; } })();
+const voiceBuf = {}, voiceP = {};
+let voiceSrc = [], voiceToken = 0;
+const VOICE_NAMES = ["prepara", "fin"].concat(STEPS.map((_, k) => String(k + 1)));
+const voiceRaw = {};
+VOICE_NAMES.forEach(n => { voiceRaw[n] = fetch("voz-" + n + ".mp3").then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
+function loadVoiceClips(){
+  VOICE_NAMES.forEach(n => {
+    if(n in voiceP) return;
+    voiceP[n] = voiceRaw[n].then(a => a ? new Promise((res, rej) => audio.decodeAudioData(a, res, rej)) : null)
+      .then(b => { voiceBuf[n] = b; }).catch(() => {});
+  });
+}
+function duck(on){
+  if(!ambMaster) return;
+  const now = audio.currentTime, g = ambMaster.gain, base = running && ambOn ? 0.8*ambVol/100 : 0;
+  g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(base * (on ? 0.35 : 1), now + 0.3);
+}
+function voiceClip(name, delay = 0){
+  if(!voiceOn || !audio || !voiceBuf[name]) return 0;
+  const s = audio.createBufferSource(); s.buffer = voiceBuf[name]; s.connect(audio.destination);
+  s.start(audio.currentTime + 0.05 + delay);
+  duck(true); s.onended = () => duck(false);
+  voiceSrc.push(s);
+  return voiceBuf[name].duration;
+}
+function stopVoice(){ voiceToken++; voiceSrc.forEach(s => { try{ s.stop(); }catch(e){} }); voiceSrc = []; }
+function voiceRest(i){
+  stopVoice();
+  const token = ++voiceToken, a = String(i + 1);
+  Promise.all([voiceP.prepara, voiceP[a]]).then(() => {
+    if(token !== voiceToken) return;
+    if(i === 0){ const d = voiceClip("prepara"); voiceClip(a, d ? d + 0.25 : 0); }
+    else voiceClip(a);
+  });
+}
+function renderVoiceBtn(){ $("voice-toggle").textContent = voiceOn ? "Voz: sí" : "Voz: no"; $("voice-toggle").setAttribute("aria-pressed", String(voiceOn)); }
+$("voice-toggle").addEventListener("click", () => {
+  voiceOn = !voiceOn; try{ localStorage.setItem("qigong-voice", voiceOn ? "on" : "off"); }catch(e){}
+  if(!voiceOn) stopVoice();
+  renderVoiceBtn();
+});
+renderVoiceBtn();
+
+/* Ciclo de 10 s: 4 tomando aire y 6 soltándolo. El cuenco suena al empezar cada fase. */
+let lastBreath = -1;
+const breathEl = document.querySelector(".breath");
+function breathGuide(){
+  if(idx !== 0 || resting){ breathEl.style.transform = ""; return; }
+  const el = Math.max(0, total - remaining), p = (el % 10000) / 1000, inhale = p < 4;
+  const ease = x => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, x)))) / 2;
+  const s = inhale ? 0.78 + 0.3 * ease(p / 4) : 1.08 - 0.3 * ease((p - 4) / 6);
+  breathEl.style.transform = "scale(" + s.toFixed(3) + ")";
+  $("cue").textContent = inhale ? "Toma aire" : "Suelta el aire";
+  const evt = Math.floor(el / 10000) * 2 + (inhale ? 0 : 1);
+  if(running && evt > lastBreath){ if(evt % 2 === 0) bowlStrike(220, 0.11); else bowlStrike(196, 0.055); }
+  if(running) lastBreath = evt;
+}
 function draw(){
+  breathGuide();
   const secs = Math.max(0, Math.ceil(remaining/1000));
   $("time").textContent = Math.floor(secs/60) + ":" + String(secs%60).padStart(2,"0");
   arc.style.strokeDashoffset = C * (1 - remaining/total);
@@ -679,7 +808,8 @@ function loop(){
 }
 
 function advance(){
-  if(idx < STEPS.length-1){ chime(); buzz([120,80,120]); setStep(idx+1); }
+  if(resting){ chime(); buzz([120,80,120]); setStep(idx, false); }
+  else if(idx < STEPS.length-1){ setStep(idx+1, true); }
   else finish();
 }
 
@@ -692,7 +822,7 @@ function setRunning(r){
 }
 
 function finish(){
-  setRunning(false); stopAmbient(); finale(); buzz([200,100,200,100,400]);
+  setRunning(false); stopAmbient(); finale(); buzz([200,100,200,100,400]); stopVoice(); voiceClip("fin", 0.6);
   saveToday(); renderWeek($("days-done"), $("streak-done"));
   show("done");
 }
@@ -700,13 +830,13 @@ function finish(){
 $("go").addEventListener("click", () => {
   try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){ audio = null; }
   ensureAmb();
-  show("session"); setStep(-1); setRunning(true);
+  show("session"); setStep(0, true); setRunning(true);
 });
-$("pause").addEventListener("click", () => setRunning(!running));
+$("pause").addEventListener("click", () => { if(audio && audio.state !== "running"){ try{ audio.resume(); }catch(e){} } setRunning(!running); });
 $("skip").addEventListener("click", () => {
   const wasRunning = running;
-  if(idx >= STEPS.length-1){ finish(); return; }
-  setStep(idx+1);
+  if(!resting && idx >= STEPS.length-1){ finish(); return; }
+  setStep(resting ? idx : idx+1, false);
   if(!wasRunning){ remaining = total; draw(); } else { endAt = performance.now() + remaining; }
 });
 $("quit").addEventListener("click", () => {
@@ -716,7 +846,7 @@ $("home").addEventListener("click", () => { renderWeek($("days-intro"), $("strea
 /* Guía con ilustraciones */
 const GUIDE = [
   {how:"De pie, con los pies a la anchura de las caderas y las rodillas sueltas, pon las manos sobre el abdomen. Al tomar aire por la nariz, deja que la tripa empuje las manos hacia fuera. Al soltarlo por la boca, deja que vuelva a entrar.",
-   breath:"Toma aire en unos 4 segundos y suéltalo en 6. Puedes seguir el círculo de la pantalla.",
+   breath:"Toma aire en unos 4 segundos y suéltalo en 6. El círculo te marca el ritmo y el cuenco suena al empezar a tomar aire, y más suave al soltarlo.",
    tip:"Los hombros no suben: todo el movimiento está en la tripa."},
   {how:"Con la mano relajada, como una almohadilla, da palmaditas suaves por el brazo contrario, desde la mano hasta el hombro. Cambia de brazo y sigue por el pecho, los costados y las piernas, de los tobillos hacia arriba.",
    breath:"Respira con naturalidad, sin aguantar el aire.",
@@ -837,6 +967,83 @@ function openGuide(from, i){
 $("open-guide").addEventListener("click", () => openGuide("intro", 0));
 $("howto").addEventListener("click", () => { if(running) setRunning(false); openGuide("session", Math.max(0, idx)); });
 $("guide-back").addEventListener("click", () => { show(guideFrom); if(guideFrom === "intro") refreshIntro(); });
+
+/* Historial del mes */
+const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+let calMonth = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+function bestStreak(log, skips){
+  const keys = [...log].concat(Object.keys(skips)).sort(); if(!keys.length) return 0;
+  const [y, m, d] = keys[0].split("-").map(Number), day = new Date(y, m-1, d), end = dayKey(new Date());
+  let best = 0, run = 0;
+  for(let g = 0; g < 2000; g++){
+    const k = dayKey(day);
+    if(log.has(k)){ run++; best = Math.max(best, run); } else if(!(k in skips)) run = 0;
+    if(k >= end) break; day.setDate(day.getDate() + 1);
+  }
+  return best;
+}
+function renderHistory(){
+  const log = new Set(loadLog()), skips = loadSkips(), y = calMonth.getFullYear(), m = calMonth.getMonth();
+  const now = new Date(), todayK = dayKey(now), offset = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m+1, 0).getDate();
+  $("m-title").textContent = MONTHS[m].charAt(0).toUpperCase() + MONTHS[m].slice(1) + " " + y;
+  let html = "", done = 0, skipped = 0;
+  for(let i = 0; i < offset; i++) html += '<span class="cd empty"></span>';
+  for(let d = 1; d <= days; d++){
+    const k = dayKey(new Date(y, m, d)), isDone = log.has(k), isSkip = !isDone && (k in skips);
+    if(isDone) done++; if(isSkip) skipped++;
+    const cls = (isDone ? " done" : isSkip ? " skip" : "") + (k === todayK ? " today" : "") + (k > todayK ? " future" : "");
+    html += `<button class="cd${cls}" data-k="${k}" aria-label="${d} de ${MONTHS[m]}${isDone ? ", hecho" : isSkip ? ", saltado" : ""}">${d}</button>`;
+  }
+  $("cal").innerHTML = html;
+  $("cal-note").textContent = "Toca un día para ver qué pasó.";
+  const stat = (n, t) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`;
+  $("stats").innerHTML = stat(done, done === 1 ? "día hecho este mes" : "días hechos este mes") + stat(skipped, skipped === 1 ? "día avisado sin hacer" : "días avisados sin hacer")
+    + stat(streak([...log], skips), "racha actual") + stat(bestStreak(log, skips), "mejor racha");
+  $("m-next").disabled = y > now.getFullYear() || (y === now.getFullYear() && m >= now.getMonth());
+}
+$("cal").addEventListener("click", e => {
+  const b = e.target.closest(".cd[data-k]"); if(!b) return;
+  const k = b.dataset.k, [y, m, d] = k.split("-").map(Number), when = d + " de " + MONTHS[m-1], skips = loadSkips();
+  $("cal-note").textContent = loadLog().includes(k) ? when + ": rutina hecha." : (k in skips) ? when + ": no la hiciste" + (skips[k] ? " (" + skips[k].toLowerCase() + ")" : "") + "."
+    : k > dayKey(new Date()) ? when + ": todavía no ha llegado." : when + ": sin registro.";
+});
+$("m-prev").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderHistory(); });
+$("m-next").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderHistory(); });
+$("open-hist").addEventListener("click", () => { const d = new Date(); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); $("bk-msg").textContent = ""; show("history"); renderHistory(); });
+$("hist-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
+
+/* Copia de seguridad */
+const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice"];
+function bkMsg(t){ $("bk-msg").textContent = t; }
+$("bk-save").addEventListener("click", async () => {
+  const data = {}; BK_KEYS.forEach(k => { try{ const v = localStorage.getItem(k); if(v !== null) data[k] = v; }catch(e){} });
+  const name = "qigong-copia-" + dayKey(new Date()) + ".json";
+  const blob = new Blob([JSON.stringify({ app: "qigong-manana", version: 1, saved: new Date().toISOString(), data })], { type: "application/json" });
+  try{
+    const file = new File([blob], name, { type: "application/json" });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], title: "Copia de Qigong" }); bkMsg("Copia lista. Si no lo has hecho, guárdala en Archivos."); return; }
+  }catch(e){ if(e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); bkMsg("Copia guardada como " + name + ".");
+});
+$("bk-load").addEventListener("click", () => $("bk-file").click());
+$("bk-file").addEventListener("change", () => {
+  const f = $("bk-file").files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const j = JSON.parse(r.result); if(j.app !== "qigong-manana" || !j.data) throw new Error("no");
+      const incoming = JSON.parse(j.data["qigong-log"] || "[]"), merged = [...new Set(loadLog().concat(incoming))].sort();
+      localStorage.setItem("qigong-log", JSON.stringify(merged));
+      const s = Object.assign({}, JSON.parse(j.data["qigong-skip"] || "{}"), loadSkips()); merged.forEach(k => delete s[k]); saveSkips(s);
+      ["qigong-vol", "qigong-ambient", "qigong-voice"].forEach(k => { if(j.data[k] != null && localStorage.getItem(k) === null) localStorage.setItem(k, j.data[k]); });
+      bkMsg("Copia recuperada: " + incoming.length + (incoming.length === 1 ? " día hecho." : " días hechos."));
+      renderHistory();
+    }catch(e){ bkMsg("Ese archivo no es una copia de esta app."); }
+    $("bk-file").value = "";
+  };
+  r.readAsText(f);
+});
 buildGuide();
 
 renderWeek($("days-intro"), $("streak-intro"));
