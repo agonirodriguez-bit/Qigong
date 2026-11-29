@@ -42,9 +42,9 @@ h1,h2{font-family:var(--display);font-weight:700;margin:0;letter-spacing:.01em}
 p{margin:0}
 
 /* Inicio */
-.intro{flex:1;display:flex;flex-direction:column;gap:1.75rem;padding-top:1.5rem}
-.intro h1{font-size:clamp(2.2rem,9vw,3rem);line-height:1.1}
-.intro .lead{color:var(--soft);max-width:28ch}
+.intro{flex:1;display:flex;flex-direction:column;gap:1.1rem;padding-top:1.5rem}
+.intro h1{font-size:clamp(2rem,8.5vw,2.7rem);line-height:1.1}
+.intro .lead{color:var(--soft);max-width:30ch;margin-top:.4rem}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr auto;align-items:baseline;
   padding:.7rem 0;border-bottom:1px solid var(--track)}
@@ -56,7 +56,7 @@ p{margin:0}
 .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.8rem;color:var(--soft)}
 .day i{width:100%;max-width:2.4rem;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--track);display:block}
 .day.done i{background:var(--jade);border-color:var(--jade)}
-.day.today span{color:var(--ink);font-weight:500}
+.day.today span{color:var(--jade);font-weight:500}
 
 /* Botones */
 .btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:1rem 1.6rem;cursor:pointer;
@@ -94,7 +94,8 @@ p{margin:0}
 .quit:focus-visible{outline:2px solid var(--dawn);border-radius:4px}
 
 /* Guía de ejercicios */
-.guide-link{align-self:flex-start}
+.guide-link{align-self:center;background:none;border:0;color:var(--jade);font:inherit;font-weight:500;padding:.5rem 1rem;min-height:2.75rem;cursor:pointer;border-radius:999px}
+.guide-link:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
 .session-links{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap}
 .guide{flex:1;display:flex;flex-direction:column;gap:1.5rem}
 .guide-top{display:flex;align-items:center;gap:1rem;padding-top:.5rem}
@@ -117,9 +118,9 @@ p{margin:0}
 .ground{stroke:var(--track);stroke-width:3;stroke-linecap:round}
 
 /* Portada */
-.hero{display:block;width:calc(100% + 2.5rem);height:min(48vh,22rem);margin:-3rem -1.25rem -2.5rem}
+.hero{display:block;width:calc(100% + 2.5rem);height:clamp(13rem,46vh,26rem);margin:-3rem -1.25rem -1.75rem}
 .hero .bird{fill:none;stroke:#7A6470;stroke-width:1.6;stroke-linecap:round}
-.hero .front{fill:var(--bg)}
+.hero .front{fill:var(--bg);stroke:var(--bg);stroke-width:3}
 .hero .sun{animation:rise 2.8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{transform:translateY(40px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.hero .sun{animation:none}}
@@ -193,20 +194,19 @@ p{margin:0}
         <path d="M30 241 L37 219 L44 241Z"/><path d="M44 240 L50 224 L56 240Z"/>
         <path d="M318 248 L326 224 L334 248Z"/><path d="M334 246 L341 228 L348 246Z"/><path d="M356 242 L362 226 L368 242Z"/>
       </g>
-      <path class="front" d="M0 276 C90 262 170 268 240 277 S350 285 400 270 V300 H0Z"/>
+      <path class="front" d="M0 276 C90 262 170 268 240 277 S350 285 400 270 V304 H0Z"/>
     </svg>
-    <div>
+    <div class="welcome">
       <h1>Qigong de la mañana</h1>
-      <p class="lead">Nueve movimientos de un minuto, con sonidos de naturaleza de fondo. Te aviso cuando toca cambiar.</p>
+      <p class="lead" id="greet">Buenos días. Nueve minutos para despertar el cuerpo.</p>
     </div>
-    <ol class="steps" id="list"></ol>
-    <button class="chip guide-link" id="open-guide">Ver cómo se hace cada ejercicio</button>
     <div class="week">
       <p id="streak-intro"></p>
       <div class="days" id="days-intro"></div>
     </div>
     <div class="today" id="today"></div>
     <button class="btn primary" id="go">Empezar rutina</button>
+    <button class="guide-link" id="open-guide">Ver los ejercicios</button>
   </section>
 
   <!-- Sesión -->
@@ -234,7 +234,7 @@ p{margin:0}
 
   <!-- Guía -->
   <section class="guide" id="guide" hidden>
-    <div class="guide-top"><button class="chip" id="guide-back">Volver</button><h2>Cómo se hace</h2></div>
+    <div class="guide-top"><button class="chip" id="guide-back">Volver</button><h2>Los ejercicios</h2></div>
     <ol class="guide-list" id="guide-list"></ol>
   </section>
 
@@ -273,7 +273,11 @@ let idx = -1, total = PREP*1000, remaining = total, endAt = 0, running = false, 
 let audio = null, wake = null;
 
 /* Lista inicial */
-$("list").innerHTML = STEPS.map(s => `<li><span>${s.name}</span><span>1 min</span></li>`).join("");
+function greet(){
+  const h = new Date().getHours(), g = h < 13 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches";
+  $("greet").textContent = `${g}. ${STEPS.length} minutos para despertar el cuerpo.`;
+}
+greet();
 $("progress").innerHTML = STEPS.map(() => "<b></b>").join("");
 
 /* Registro */
@@ -321,6 +325,7 @@ const REASONS = ["Sin tiempo", "Me encuentro mal", "Día de descanso", "Otro mot
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
 function refreshIntro(){ renderWeek($("days-intro"), $("streak-intro")); }
 function renderToday(){
+  greet();
   const box = $("today"); box.textContent = "";
   const k = dayKey(new Date()), skips = loadSkips();
   if(loadLog().includes(k)){ box.append(el("p", "", "Hoy ya está hecho.")); $("go").textContent = "Repetir rutina"; return; }
