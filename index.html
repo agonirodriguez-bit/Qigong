@@ -81,7 +81,7 @@ p{margin:0}
 .cd.done.md{background:var(--lav);border-color:var(--lav);color:var(--btn-ink)}
 .s-name{font-family:var(--display);font-size:1.15rem;color:var(--ink);margin:0}
 .choose{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.choice{font:inherit;text-align:left;border:0;border-radius:1.4rem;padding:1rem;min-height:9.5rem;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem;transition:transform .15s ease}
+.choice{font:inherit;text-align:left;border:0;border-radius:1.4rem;padding:1rem;min-height:8.6rem;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem;transition:transform .15s ease}
 .choice:active{transform:scale(.97)}
 .choice:focus-visible{outline:3px solid var(--dawn);outline-offset:3px}
 .choice svg{width:3.4rem;height:3.4rem;margin-bottom:auto}
@@ -89,10 +89,87 @@ p{margin:0}
 .choice span{font-size:.88rem;opacity:.85}
 .choice.qg{background:var(--jade);color:var(--btn-ink)}
 .choice.md{background:var(--lav);color:var(--btn-ink)}
-.choice.ls{grid-column:1/-1;min-height:5.5rem;flex-direction:row;align-items:center;justify-content:flex-start;gap:.9rem;background:linear-gradient(120deg,#3B5B86,#7E6AA8 60%,#E9A27C);color:#fff}
-.choice.ls svg{margin:0;width:3rem;height:3rem}
-.choice.ls b{font-size:1.35rem}
-.choice.ls span{display:block}
+.choice.ls{background:linear-gradient(120deg,#3B5B86,#7E6AA8 60%,#E9A27C);color:#fff}
+.choice.ms{background:linear-gradient(120deg,#B7695A,#D98F72 55%,#EBC08F);color:#fff}
+.ch-hand{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.masaje,.maplay{flex:1;display:flex;flex-direction:column;gap:1rem}
+.masaje{padding-bottom:6.5rem}
+.ms-sug{background:color-mix(in srgb, var(--dawn) 22%, var(--bg2));border-radius:1rem;padding:.8rem 1rem;margin:0;font-size:.95rem}
+.ms-list{display:flex;flex-direction:column;gap:.55rem}
+.ms-opt{text-align:left;background:var(--bg2);border:1.5px solid transparent;border-radius:1.1rem;padding:.85rem 1rem;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:.15rem}
+.ms-opt b{font-family:var(--display);font-size:1.2rem;display:flex;justify-content:space-between;gap:.5rem}
+.ms-opt b small{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--soft)}
+.ms-opt span{font-size:.9rem;color:var(--soft)}
+.ms-opt[aria-pressed="true"]{border-color:#C9775F;background:color-mix(in srgb, #C9775F 14%, var(--bg2))}
+.ms-opt.sug b::after{content:"Para hoy";font-family:var(--body);font-size:.72rem;font-weight:600;background:var(--dawn);color:#2a1e12;border-radius:999px;padding:.15rem .55rem;align-self:center;margin-left:auto}
+.ms-opt.sug b small{display:none}
+#ms-amb button[aria-pressed="true"]{background:#C9775F;border-color:#C9775F;color:#fff}
+.mf{width:100%;height:100%;overflow:visible}
+.mf .mf-b{fill:color-mix(in srgb, var(--track) 85%, var(--bg2))}
+.mf .mf-b2{fill:color-mix(in srgb, var(--track) 55%, var(--ink) 18%)}
+.mf .mf-l{fill:none;stroke:color-mix(in srgb, var(--ink) 35%, transparent);stroke-width:1.2;stroke-linecap:round}
+.mf .mf-h{fill:#C9775F;stroke:var(--bg);stroke-width:.9}
+.mf .mf-ar{fill:none;stroke:#A85A45;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.mf .mf-spot{fill:#E9B48F;opacity:.7}
+.mf .mf-heat path{fill:none;stroke:#E39A6F;stroke-width:1.4;stroke-linecap:round;animation:mfheat 2.4s ease-in-out infinite}
+.mf .mf-pulse circle{fill:none;stroke:#C9775F;stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:mfpulse 2s ease-out infinite}
+.mf .mf-bighand{fill:color-mix(in srgb, var(--track) 85%, var(--bg2))}
+.mf .mf-ruler rect{fill:none;stroke:#A85A45;stroke-width:.8;stroke-dasharray:1.5 1.2;opacity:.7}
+.mf .a-press-up{animation:mfpup 2s ease-in-out infinite}
+.mf .a-knock{animation:mfknock .9s ease-in-out infinite}
+.mf .a-knock2{animation:mfknock .9s ease-in-out .45s infinite}
+.mf .a-circ{animation:mfcirc 2.2s linear infinite}
+.mf .a-circ-big{animation:mfcircbig 3.6s linear infinite}
+.mf .a-press{transform-box:fill-box;transform-origin:center;animation:mfpress 2s ease-in-out infinite}
+.mf .a-out-l{animation:mfoutl 2s ease-in-out infinite}
+.mf .a-out-r{animation:mfoutr 2s ease-in-out infinite}
+.mf .a-in-l{animation:mfinl 2s ease-in-out infinite}
+.mf .a-in-r{animation:mfinr 2s ease-in-out infinite}
+.mf .a-down{animation:mfdown 2s ease-in-out infinite}
+.mf .a-up{animation:mfup 1.8s ease-in-out infinite}
+.mf .a-rub-a{animation:mfruba .7s ease-in-out infinite}
+.mf .a-rub-b{animation:mfrubb .7s ease-in-out infinite}
+.mf .a-arm{animation:mfarm 3s ease-in-out infinite}
+.mf .a-tap{animation:mftap 2.4s ease-in-out infinite}
+.mf .a-slide-neck{animation:mfneck 2.4s ease-in-out infinite}
+.mf .a-breath{transform-box:fill-box;transform-origin:center;animation:mfbreath 4s ease-in-out infinite}
+@keyframes mfcirc{0%{transform:translate(2.5px,0)}25%{transform:translate(0,2.5px)}50%{transform:translate(-2.5px,0)}75%{transform:translate(0,-2.5px)}100%{transform:translate(2.5px,0)}}
+@keyframes mfcircbig{0%{transform:translate(0,-9px)}25%{transform:translate(9px,0)}50%{transform:translate(0,9px)}75%{transform:translate(-9px,0)}100%{transform:translate(0,-9px)}}
+@keyframes mfpress{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+@keyframes mfoutl{0%,15%{transform:translate(0,0)}70%,100%{transform:translate(-8px,2px)}}
+@keyframes mfoutr{0%,15%{transform:translate(0,0)}70%,100%{transform:translate(8px,2px)}}
+@keyframes mfinl{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,0)}}
+@keyframes mfinr{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,0)}}
+@keyframes mfdown{0%,10%{transform:translate(0,0)}70%,100%{transform:translate(0,9px)}}
+@keyframes mfup{0%,10%{transform:translate(0,0)}70%,100%{transform:translate(-14px,0)}}
+@keyframes mfruba{0%,100%{transform:translate(0,-6px)}50%{transform:translate(0,6px)}}
+@keyframes mfrubb{0%,100%{transform:translate(0,6px)}50%{transform:translate(0,-6px)}}
+@keyframes mfarm{0%,100%{transform:translate(0,0)}50%{transform:translate(52px,0)}}
+@keyframes mftap{0%{transform:translate(28px,0)}25%{transform:translate(14px,-4px)}50%{transform:translate(0,0)}75%{transform:translate(-14px,-4px)}100%{transform:translate(-28px,0)}}
+@keyframes mfneck{0%,10%{transform:translate(0,0)}70%,100%{transform:translate(2px,18px)}}
+@keyframes mfbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes mfpup{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-2.5px)}}
+@keyframes mfknock{0%,100%{transform:translate(0,-5px)}50%{transform:translate(0,1px)}}
+@keyframes mfpulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@keyframes mfheat{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-2px)}}
+@media (prefers-reduced-motion: reduce){.mf *{animation:none!important}}
+
+.ma-vis{display:grid;grid-template-columns:1fr 6.5rem;gap:.8rem;align-items:center}
+.ma-fig{aspect-ratio:120/130;background:var(--bg2);border-radius:1.2rem;padding:.4rem;max-height:15rem;justify-self:center;width:100%}
+.ma-step{font-size:.9rem;color:var(--soft);margin:0}
+.ma-zone{font-size:.85rem;color:var(--soft);margin:0;text-transform:uppercase;letter-spacing:.06em}
+.ma-title{font-family:var(--display);font-size:1.75rem;line-height:1.15;margin:0}
+.ma-how{font-size:1.08rem;line-height:1.5;margin:0}
+.ma-ring{position:relative;width:6.5rem;height:6.5rem;margin:0}
+.ma-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ma-ring circle{fill:none;stroke-width:7}
+.ma-ring .bg{stroke:var(--track)}
+.ma-ring .fg{stroke:#C9775F;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.ma-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:1.8rem}
+.ma-next{font-size:.92rem;color:var(--soft);margin:0;text-align:center}
+.ma-btns{display:flex;gap:.6rem;margin-top:auto}
+.ma-btns .btn{flex:1}
+.ma-done{display:flex;flex-direction:column;gap:1rem;text-align:center;margin:auto 0}
 .ch-sun{fill:var(--dawn)} .ch-hill{fill:color-mix(in srgb, var(--btn-ink) 30%, transparent)}
 .ch-fig{fill:none;stroke:var(--btn-ink);stroke-width:2.6;stroke-linecap:round} .ch-fig circle{fill:var(--jade)}
 .ch-halo{fill:color-mix(in srgb, var(--btn-ink) 22%, transparent)} .ch-orb{fill:var(--dawn)}
@@ -443,6 +520,10 @@ body.night #voice-toggle{display:none}
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="22" r="7" class="ch-sun"/><path d="M2 46 L18 30 L28 40 L40 24 L62 46 V60 H2 Z" class="ch-hill"/></svg>
       <b>Paisajes</b><span>Mira, escucha y relájate</span>
     </button>
+    <button class="choice ms" id="go-mas">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="ch-hand" d="M20 54 V30 a4 4 0 0 1 8 0 V24 a4 4 0 0 1 8 0 V26 a4 4 0 0 1 8 0 V30 a4 4 0 0 1 8 0 V42 C52 50 46 56 38 56 H28 C24 56 20 54 20 54 Z M20 38 L12 32 a4 4 0 0 0 -5 6 L20 50"/><path class="ch-hand" d="M10 14 q4 -4 8 0 M24 9 q4 -4 8 0 M38 12 q4 -4 8 0" opacity=".7"/></svg>
+      <b>Automasaje</b><span>Suelta tensión, zona a zona</span>
+    </button>
     </div>
     <div class="intro-links"><button class="guide-link" id="open-feelhist">Cómo estoy</button><button class="guide-link" id="open-avisos">Avisos y horarios</button></div>
   </section>
@@ -555,6 +636,32 @@ body.night #voice-toggle{display:none}
   </section>
 
   <!-- Paisajes: en pantalla -->
+  <section class="masaje" id="masaje" hidden>
+    <div class="guide-top"><button class="chip" id="ms-back">Inicio</button><h2>Automasaje</h2></div>
+    <p class="ms-sug" id="ms-sug" hidden></p>
+    <div class="ms-list" id="ms-list"></div>
+    <div class="med-row"><span class="med-lbl">Fondo</span><div class="med-chips" id="ms-amb"><button data-v="bowl">Cuenco</button><button data-v="rain">Lluvia</button><button data-v="waves">Olas</button><button data-v="handpan">Handpan</button><button data-v="none">Silencio</button></div></div>
+    <p class="soft med-note">Presiona siempre con suavidad y sin llegar a doler. Si notas dolor, para.</p>
+    <div class="med-bar"><div class="med-bar-in"><p id="ms-sum"></p><button class="btn primary" id="ms-start">Empezar</button></div></div>
+  </section>
+
+  <section class="maplay" id="maplay" hidden>
+    <div class="mp-top"><span id="ma-top"></span><button class="chip" id="ma-end">Terminar</button></div>
+    <div id="ma-run" style="display:flex;flex-direction:column;gap:.8rem;flex:1">
+      <p class="ma-zone" id="ma-zone"></p>
+      <div class="ma-vis"><div class="ma-fig" id="ma-fig"></div><div class="ma-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ma-fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="ma-sec"></b></div></div>
+      <h2 class="ma-title" id="ma-title"></h2>
+      <p class="ma-how" id="ma-how"></p>
+      <p class="ma-next" id="ma-next"></p>
+      <div class="ma-btns"><button class="btn" id="ma-pause">Pausa</button><button class="btn primary" id="ma-skip">Siguiente</button></div>
+    </div>
+    <div class="ma-done" id="ma-done" hidden>
+      <h2>Automasaje terminado</h2>
+      <p class="soft">Quédate un momento quieta y nota cómo está ahora esa zona.</p>
+      <button class="btn primary" id="ma-home">Volver al inicio</button>
+    </div>
+  </section>
+
   <section class="lplay" id="lplay" hidden>
     <video id="land-vid" class="lv" muted playsinline preload="auto" aria-hidden="true" hidden></video>
     <video id="land-vid2" class="lv" muted playsinline preload="auto" aria-hidden="true" hidden></video>
@@ -1015,7 +1122,7 @@ $("amb-toggle").addEventListener("click", () => {
 renderAmbBtn();
 const volEl = $("amb-vol"); volEl.value = ambVol;
 volEl.addEventListener("input", () => { ambVol = +volEl.value; try{ localStorage.setItem("qigong-vol", String(ambVol)); }catch(e){} ambLevel(running); });
-function show(id){ ["intro","qhome","session","done","guide","history","medit","mplay","avisos","land","lplay","feelhist"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
+function show(id){ ["intro","qhome","session","done","guide","history","medit","mplay","avisos","land","lplay","feelhist","masaje","maplay"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
 
 function setStep(i, rest = false){
   idx = i; resting = rest; total = (rest ? (i === 0 ? PREP : REST) : DUR)*1000; remaining = total; lastSec = null;
@@ -1630,7 +1737,7 @@ $("open-mhist").addEventListener("click", () => openHistory("m"));
 $("hist-back").addEventListener("click", () => { if(histMode === "m"){ show("medit"); renderMedPick(); renderMedWeek(); } else { show("qhome"); refreshIntro(); } });
 
 /* Copia de seguridad */
-const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice", "qigong-med", "qigong-noche", "qigong-avisos", "qigong-sentir", "qigong-regla"];
+const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice", "qigong-med", "qigong-noche", "qigong-avisos", "qigong-sentir", "qigong-regla", "qigong-masaje"];
 function bkMsg(t){ $("bk-msg").textContent = t; }
 $("bk-save").addEventListener("click", async () => {
   const data = {}; BK_KEYS.forEach(k => { try{ const v = localStorage.getItem(k); if(v !== null) data[k] = v; }catch(e){} });
@@ -1657,6 +1764,7 @@ $("bk-file").addEventListener("change", () => {
       saveMed(loadMed().concat(JSON.parse(j.data["qigong-med"] || "[]").filter(x => x && x.d && !haveM.has(mk(x)))));
       const haveF = new Set(loadFeel().map(x => x.ts)); saveFeel(loadFeel().concat(JSON.parse(j.data["qigong-sentir"] || "[]").filter(x => x && x.d && !haveF.has(x.ts))).sort((a, b) => a.ts - b.ts));
       saveFlow(Object.assign({}, JSON.parse(j.data["qigong-regla"] || "{}"), loadFlow()));
+      { const have = new Set(loadMas().map(x => x.ts)); saveMas(loadMas().concat(JSON.parse(j.data["qigong-masaje"] || "[]").filter(x => x && x.d && !have.has(x.ts))).sort((a, b) => a.ts - b.ts)); }
       try{ localStorage.setItem("qigong-noche", JSON.stringify([...new Set(loadNight().concat(JSON.parse(j.data["qigong-noche"] || "[]")))].sort())); }catch(e){}
       ["qigong-vol", "qigong-ambient", "qigong-voice"].forEach(k => { if(j.data[k] != null && localStorage.getItem(k) === null) localStorage.setItem(k, j.data[k]); });
       bkMsg("Copia recuperada: " + incoming.length + (incoming.length === 1 ? " día hecho." : " días hechos."));
@@ -2037,7 +2145,7 @@ $("feel-save").addEventListener("click", () => {
   closeFeel(); if(!$("feelhist").hidden) renderFeelHist();
 });
 // Al abrir la app por primera vez cada día (y al volver a ella en un día nuevo)
-function feelOnOpen(){ if(feelDone() || !$("feel").hidden || !$("feel-pop").hidden) return; if(!$("session").hidden || !$("mplay").hidden || !$("lplay").hidden) return; openFeelPop(); }
+function feelOnOpen(){ if(feelDone() || !$("feel").hidden || !$("feel-pop").hidden) return; if(!$("session").hidden || !$("mplay").hidden || !$("lplay").hidden || !$("maplay").hidden) return; openFeelPop(); }
 function openFeelPop(){ if(!$("feel-pop").hidden) return; $("fp-title").textContent = new Date().getHours() < 13 ? "Buenos días" : "¿Cómo estás hoy?"; $("feel-pop").hidden = false; $("feel-bg").hidden = false; }
 function closeFeelPop(){ $("feel-pop").hidden = true; }
 $("fp-go").addEventListener("click", () => { closeFeelPop(); openFeel(null, true); });
@@ -2125,6 +2233,182 @@ $("open-feelhist").addEventListener("click", () => { renderFeelHist(); show("fee
 $("fh-body").addEventListener("click", e => { const b = e.target.closest("[data-cy]"); if(!b || b.disabled) return; const fl = loadFlow(), k = b.dataset.cy; if(fl[k]) delete fl[k]; else fl[k] = 2; saveFlow(fl); const y = window.scrollY; renderFeelHist(); window.scrollTo(0, y); });
 $("fh-new").addEventListener("click", () => openFeel(null));
 $("fh-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
+
+/* Automasaje */
+const MAS = {
+  cara: { n: "Cabeza, cara y mandíbula", d: "Coronilla, entrecejo, cejas, sienes, mandíbula y orejas", steps: [
+    ["Coronilla", "Busca el punto más alto de la cabeza, en la línea que une las puntas de las orejas. Presiónalo con las yemas en círculos lentos.", 30],
+    ["Entrecejo", "Con el dedo corazón, presiona justo entre las cejas y haz círculos pequeños. Respira despacio.", 30],
+    ["Cejas", "Apoya los pulgares al inicio de las cejas, junto a la nariz. Presiona unos segundos y avanza por la ceja hasta el final, punto a punto.", 35],
+    ["Sienes", "Busca el hueco de la sien, un dedo por detrás del final de la ceja. Haz círculos lentos hacia atrás.", 25],
+    ["Mandíbula", "Aprieta los dientes y nota el músculo que se abulta: ahí está el punto. Suelta la mandíbula y presiona en círculos. Después sube al hueco que hay delante de la oreja y repite.", 40],
+    ["Orejas", "Frota las orejas entre el pulgar y el índice, de arriba abajo, hasta que se calienten. Termina tirando suave de los lóbulos.", 25]] },
+  cuello: { n: "Cuello y hombros", d: "Base del cráneo, nuca, lo alto de los hombros y lados del cuello", steps: [
+    ["Base del cráneo", "Busca con los pulgares los dos huecos bajo el cráneo, a los lados del cuello, entre los dos músculos. Presiona hacia arriba y mantén mientras respiras.", 35],
+    ["Centro de la nuca", "Sube el dedo corazón por el centro de la nuca hasta el hueco que hay justo bajo el cráneo. Presiona suave y haz círculos.", 25],
+    ["Hombro derecho", "En lo alto del hombro, a medio camino entre el cuello y la punta del hombro. Presiona con los dedos de la mano izquierda, mantén cinco segundos y suelta. Si estás embarazada, solo roza.", 30],
+    ["Hombro izquierdo", "Ahora con la mano derecha, en el mismo punto del hombro izquierdo. Presiona, mantén cinco segundos y suelta. Si estás embarazada, solo roza.", 30],
+    ["Lados del cuello", "Inclina la cabeza hacia un lado y baja con las yemas desde detrás de la oreja hasta el hombro, presionando a cada paso. A mitad, cambia de lado.", 35],
+    ["Golpecitos", "Con el puño flojo, da golpecitos suaves sobre los hombros, desde el cuello hacia fuera.", 25]] },
+  manos: { n: "Manos y brazos", d: "Centro de la palma, mano, muñeca, codo y recorrido de los brazos", steps: [
+    ["Centro de la palma", "Frota las palmas hasta notar calor. Después presiona con el pulgar el centro de la palma, donde cae la punta del dedo corazón al cerrar el puño. A mitad, cambia de mano.", 35],
+    ["Entre pulgar e índice", "Junta el pulgar y el índice: presiona en lo más alto del músculo que se forma. Mantén cinco segundos y suelta. A mitad, cambia de mano. Si estás embarazada, sáltate este paso.", 30],
+    ["Muñeca por dentro", "Pon tres dedos de la otra mano desde el pliegue de la muñeca hacia el codo. Justo después del tercero, entre los dos tendones, presiona y haz círculos. A mitad, cambia de mano.", 40],
+    ["Pliegue de la muñeca", "En el pliegue de la muñeca, en el lado del dedo meñique, hay un pequeño hueco. Presiónalo suave. A mitad, cambia de mano.", 30],
+    ["Codo", "Dobla el codo. Al final del pliegue, en el lado del pulgar, presiona y haz círculos. A mitad, cambia de brazo.", 30],
+    ["Recorrer los brazos", "Con la palma, da palmaditas bajando por la cara interna del brazo hasta la mano, y sube por la cara externa hasta el hombro. Cambia de brazo.", 30]] },
+  vientre: { n: "Vientre y lumbar", d: "Vientre, riñones, sacro y tobillo. Agradable los días de regla", steps: [
+    ["Bajo el ombligo", "Frota las palmas y apóyalas dos dedos por debajo del ombligo. Respira llevando el aire hacia las manos.", 30],
+    ["Círculos en el vientre", "Con la palma, haz círculos lentos alrededor del ombligo en el sentido de las agujas del reloj, cada vez un poco más amplios. Si estás embarazada, solo apoya la mano.", 45],
+    ["Riñones", "Lleva las manos a la espalda, a la altura del ombligo y a dos dedos de la columna. Frota arriba y abajo hasta notar calor.", 40],
+    ["Sacro", "Con los nudillos, haz círculos pequeños sobre el hueso plano del final de la espalda. Si estás embarazada, sáltate este paso.", 30],
+    ["Encima del tobillo", "Sentada, pon cuatro dedos por encima del hueso del tobillo, por dentro. Justo detrás del hueso de la pierna, presiona y haz círculos. A mitad, cambia de pierna. Si estás embarazada, sáltate este paso.", 40],
+    ["Cierre", "Una mano en el vientre y otra en la zona lumbar. Quédate quieta y respira despacio.", 25]] }
+};
+/* Dibujos del automasaje */
+const MF = (() => {
+  const SK = "#C9775F";
+  const H = (x, y, a = 0, s = 1, m = 1, cls = "") => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s * m} ${s}) translate(0 15)"><g class="mf-h ${cls}"><rect x="-8" y="-3" width="16" height="15" rx="6"/><rect x="-8.2" y="-13" width="3.8" height="12.5" rx="1.9"/><rect x="-4.1" y="-15" width="3.8" height="14.5" rx="1.9"/><rect x="0" y="-14.5" width="3.8" height="14" rx="1.9"/><rect x="4.2" y="-11.5" width="3.6" height="11" rx="1.8"/><ellipse cx="-9.6" cy="3.5" rx="2.6" ry="6.8" transform="rotate(-32 -9.6 3.5)"/></g></g>`;
+  const TIPS = (x, y, a = 0, cls = "") => `<g transform="translate(${x} ${y}) rotate(${a})"><g class="mf-h ${cls}"><circle cx="-3.6" cy="0" r="2.1"/><circle cx="0" cy="-1.3" r="2.1"/><circle cx="3.6" cy="0" r="2.1"/></g></g>`;
+  const THUMB = (x, y, a = 0, cls = "") => `<g transform="translate(${x} ${y}) rotate(${a})"><g class="mf-h ${cls}"><rect x="-2.4" y="-4.5" width="4.8" height="11" rx="2.4"/></g></g>`;
+  const FIST = (x, y, s = 1, cls = "") => `<g transform="translate(${x} ${y}) scale(${s})"><g class="mf-h ${cls}"><rect x="-8" y="-5" width="16" height="12" rx="4.5"/><circle cx="-5.4" cy="-5" r="2.6"/><circle cx="-1.8" cy="-5.6" r="2.6"/><circle cx="1.8" cy="-5.6" r="2.6"/><circle cx="5.4" cy="-5" r="2.6"/></g></g>`;
+  const CIRC = (x, y, r, cw = true) => { const a0 = -60, a1 = a0 + (cw ? 290 : -290), p = a => [x + r * Math.cos(a * Math.PI / 180), y + r * Math.sin(a * Math.PI / 180)];
+    const [sx, sy] = p(a0), [ex, ey] = p(a1), t = (a1 + (cw ? 90 : -90)) * Math.PI / 180, hx = Math.cos(t) * 3.2, hy = Math.sin(t) * 3.2, nx = -hy * .7, ny = hx * .7;
+    return `<g class="mf-ar"><path d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${r} ${r} 0 1 ${cw ? 1 : 0} ${ex.toFixed(1)} ${ey.toFixed(1)}"/><path d="M${(ex - hx + nx).toFixed(1)} ${(ey - hy + ny).toFixed(1)} L${(ex + hx * .4).toFixed(1)} ${(ey + hy * .4).toFixed(1)} L${(ex - hx - nx).toFixed(1)} ${(ey - hy - ny).toFixed(1)}"/></g>`; };
+  const AR = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a);
+    return `<g class="mf-ar"><path d="M${x1} ${y1} L${x2} ${y2}"/><path d="M${(x2 - 4 * c + 2.6 * s).toFixed(1)} ${(y2 - 4 * s - 2.6 * c).toFixed(1)} L${x2} ${y2} L${(x2 - 4 * c - 2.6 * s).toFixed(1)} ${(y2 - 4 * s + 2.6 * c).toFixed(1)}"/></g>`; };
+  const PULSE = (x, y) => `<g class="mf-pulse"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="4" style="animation-delay:1s"/></g>`;
+  const HEAT = (x, y) => `<g class="mf-heat">${[-6, 0, 6].map(d => `<path d="M${x + d} ${y} q-2 -3 0 -6 q2 -3 0 -6"/>`).join("")}</g>`;
+  const SPOT = (x, y, r = 5) => `<circle class="mf-spot" cx="${x}" cy="${y}" r="${r}"/>`;
+  const FRONT = (tilt = 0) => `<path class="mf-b2" d="M44 40 C42 22 50 16 60 16 C70 16 78 22 76 40 C77 52 79 60 74 66 L46 66 C41 60 43 52 44 40Z"/>
+    <rect class="mf-b" x="54" y="50" width="12" height="20" rx="4"/>
+    <path class="mf-b" d="M60 66 C52 66 46 68 38 71 C30 74 26 80 25 90 L24 130 H96 L95 90 C94 80 90 74 82 71 C74 68 68 66 60 66Z"/>
+    <path class="mf-l" d="M40 86 C38 100 38 114 39 130 M80 86 C82 100 82 114 81 130"/>
+    <g transform="rotate(${tilt} 60 54)"><ellipse class="mf-b" cx="60" cy="38" rx="14" ry="17"/>
+    <path class="mf-b2" d="M46 36 C45 23 53 19 60 19 C68 19 75 23 74 36 C70 28 65 25.5 60 25.5 C55 25.5 50 28 46 36Z"/>
+    <path class="mf-l" d="M52.5 39 q2.5 1.8 5 0 M62.5 39 q2.5 1.8 5 0 M57 47 q3 1.8 6 0"/></g>`;
+  const BACK = `<rect class="mf-b" x="54" y="48" width="12" height="22" rx="4"/>
+    <path class="mf-b" d="M60 66 C52 66 46 68 38 71 C30 74 26 80 25 90 L24 130 H96 L95 90 C94 80 90 74 82 71 C74 68 68 66 60 66Z"/>
+    <path class="mf-l" d="M60 70 V128 M44 84 C48 92 52 94 56 94 M76 84 C72 92 68 94 64 94"/>
+    <ellipse class="mf-b2" cx="60" cy="36" rx="14.5" ry="17"/><circle class="mf-b2" cx="60" cy="18" r="6.5"/>
+    <path class="mf-l" d="M50 26 C54 30 58 30 60 26 M70 26 C66 30 62 30 60 26"/>`;
+  const TORSO = back => `<path class="mf-b" d="M18 0 C18 30 20 60 24 92 H31 C28 60 28 30 30 0Z M102 0 C102 30 100 60 96 92 H89 C92 60 92 30 90 0Z"/>
+    <path class="mf-b" d="M31 0 C31 14 35 32 40 48 C42 57 40 66 37 78 C34 90 32 100 33 112 L36 130 H84 L87 112 C88 100 86 90 83 78 C80 66 78 57 80 48 C85 32 89 14 89 0Z"/>
+    <path class="mf-l" d="M60 116 V130"/>${back ? `<path class="mf-l" d="M60 2 V94"/><path class="mf-b2" d="M55 92 H65 L60 104Z" opacity=".35"/>` : `<circle class="mf-l" cx="60" cy="68" r="1.6"/><path class="mf-l" d="M42 18 C48 26 54 27 58 24 M78 18 C72 26 66 27 62 24"/>`}`;
+  const HAND_BIG = `<g transform="translate(60 76) scale(2.7) translate(0 3)"><g class="mf-b mf-bighand"><rect x="-8" y="-3" width="16" height="15" rx="6"/><rect x="-8.2" y="-13" width="3.8" height="12.5" rx="1.9"/><rect x="-4.1" y="-15" width="3.8" height="14.5" rx="1.9"/><rect x="0" y="-14.5" width="3.8" height="14" rx="1.9"/><rect x="4.2" y="-11.5" width="3.6" height="11" rx="1.8"/><ellipse cx="-9.6" cy="3.5" rx="2.6" ry="6.8" transform="rotate(-32 -9.6 3.5)"/><rect x="-5" y="11" width="10" height="20" rx="3"/></g></g>`;
+  const ARM = `<path class="mf-b" d="M30 54 C60 52 90 50 116 48 V74 C90 74 60 74 30 72Z"/><g transform="translate(22 63) rotate(-90) scale(1.5) translate(0 3)"><g class="mf-b"><rect x="-8" y="-3" width="16" height="15" rx="6"/><rect x="-8.2" y="-13" width="3.8" height="12.5" rx="1.9"/><rect x="-4.1" y="-15" width="3.8" height="14.5" rx="1.9"/><rect x="0" y="-14.5" width="3.8" height="14" rx="1.9"/><rect x="4.2" y="-11.5" width="3.6" height="11" rx="1.8"/></g></g><path class="mf-l" d="M104 56 C108 60 108 66 104 70"/>`;
+  const S = (base, over) => `<svg viewBox="0 0 120 130" class="mf" aria-hidden="true">${base}${over}</svg>`;
+  const LEG = `<path class="mf-b" d="M40 0 C40 30 44 60 48 96 C48 104 46 110 42 114 C36 120 40 128 52 128 H78 C86 128 88 120 80 114 C74 108 72 102 72 96 C76 60 80 30 80 0Z"/>
+    <circle class="mf-b2" cx="51" cy="100" r="3.2" opacity=".6"/><path class="mf-l" d="M60 4 C58 40 58 70 60 92"/>`;
+  const RULER = (pts) => `<g class="mf-ruler">${pts.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}"/>`).join("")}</g>`;
+  return {
+    cara: [
+      S(FRONT(), SPOT(60, 21, 3.5) + CIRC(60, 21, 6.5) + TIPS(60, 21, 0, "a-circ")),
+      S(FRONT(), SPOT(60, 32, 2.6) + CIRC(60, 32, 5) + THUMB(60, 26, 0, "a-circ")),
+      S(FRONT(), SPOT(55, 33, 2) + SPOT(51, 32, 2) + SPOT(47, 33.5, 2) + SPOT(65, 33, 2) + SPOT(69, 32, 2) + SPOT(73, 33.5, 2) + AR(55, 28, 46, 29) + AR(65, 28, 74, 29) + THUMB(56, 37, 0, "a-out-l") + THUMB(64, 37, 0, "a-out-r")),
+      S(FRONT(), SPOT(46, 37, 3) + SPOT(74, 37, 3) + CIRC(46, 37, 5.5) + CIRC(74, 37, 5.5, false) + TIPS(46, 37, -80, "a-circ") + TIPS(74, 37, 80, "a-circ")),
+      S(FRONT(), SPOT(49, 48, 3) + SPOT(71, 48, 3) + SPOT(47, 41, 2.2) + SPOT(73, 41, 2.2) + AR(43, 49, 43, 41) + AR(77, 49, 77, 41) + TIPS(49, 48, -70, "a-circ") + TIPS(71, 48, 70, "a-circ")),
+      S(FRONT(), HEAT(40, 28) + HEAT(80, 28) + AR(39, 33, 39, 46) + AR(81, 33, 81, 46) + THUMB(44, 36, 0, "a-down") + THUMB(76, 36, 0, "a-down"))
+    ],
+    cuello: [
+      S(BACK, SPOT(54, 51, 3) + SPOT(66, 51, 3) + AR(50, 60, 52, 53) + AR(70, 60, 68, 53) + THUMB(54, 58, 0, "a-press-up") + THUMB(66, 58, 0, "a-press-up")),
+      S(BACK, SPOT(60, 50, 3) + CIRC(60, 50, 5) + THUMB(60, 56, 0, "a-circ")),
+      S(FRONT(), SPOT(40, 71, 3.2) + PULSE(40, 71) + H(40, 69, 178, .65, 1, "a-press")),
+      S(FRONT(), SPOT(80, 71, 3.2) + PULSE(80, 71) + H(80, 69, -178, .65, -1, "a-press")),
+      S(FRONT(-14), SPOT(70, 52, 1.8) + SPOT(71, 58, 1.8) + SPOT(72, 64, 1.8) + SPOT(76, 69, 1.8) + AR(77, 46, 80, 70) + TIPS(70, 48, -90, "a-slide-neck")),
+      S(FRONT(), AR(30, 62, 30, 70) + AR(90, 62, 90, 70) + FIST(38, 66, .75, "a-knock") + FIST(82, 66, .75, "a-knock2"))
+    ],
+    manos: [
+      S(HAND_BIG, HEAT(55, 70) + SPOT(55, 90, 3.5) + PULSE(55, 90) + THUMB(55, 88, 15, "a-press")),
+      S(HAND_BIG, SPOT(38, 84, 3.5) + PULSE(38, 84) + THUMB(38, 80, -30, "a-press")),
+      S(ARM, RULER([[31, 56, 4, 14], [36, 56, 4, 14], [41, 56, 4, 14]]) + SPOT(50, 63, 3.2) + CIRC(50, 63, 6) + THUMB(50, 63, 0, "a-circ")),
+      S(ARM, SPOT(31, 70, 3) + PULSE(31, 70) + THUMB(31, 76, 0, "a-press-up")),
+      S(ARM, SPOT(106, 52, 3.2) + CIRC(106, 52, 6) + THUMB(106, 46, 0, "a-circ")),
+      S(ARM, AR(100, 86, 40, 86) + AR(40, 40, 100, 40) + H(70, 64, 180, .75, 1, "a-tap"))
+    ],
+    vientre: [
+      S(TORSO(false), HEAT(60, 52) + SPOT(60, 76, 3.2) + H(60, 66, 0, .85, 1, "a-press")),
+      S(TORSO(false), CIRC(60, 68, 15) + CIRC(60, 68, 8) + H(60, 66, 0, .8, 1, "a-circ-big")),
+      S(TORSO(true), HEAT(60, 52) + SPOT(53, 68, 2.6) + SPOT(67, 68, 2.6) + AR(36, 82, 36, 58) + AR(84, 58, 84, 82) + H(47, 62, 0, .85, 1, "a-rub-a") + H(73, 62, 0, .85, -1, "a-rub-b")),
+      S(TORSO(true), SPOT(56, 94, 1.6) + SPOT(64, 94, 1.6) + SPOT(57, 99, 1.6) + SPOT(63, 99, 1.6) + CIRC(60, 98, 9) + FIST(60, 99, .85, "a-circ")),
+      S(LEG, RULER([[46, 82, 12, 3.6], [46, 86.5, 12, 3.6], [46, 91, 12, 3.6], [46, 95.5, 12, 3.6]]) + SPOT(52, 76, 3.2) + CIRC(52, 76, 6) + THUMB(52, 70, 0, "a-circ")),
+      S(TORSO(false), `<g opacity=".45">${H(60, 30, 180, .85, 1, "")}</g>` + H(60, 58, 0, .85, 1, "a-breath") + `<path class="mf-l" d="M98 50 q6 8 0 16 M104 46 q8 12 0 24" style="stroke:#C9775F;opacity:.6"/>`)
+    ]
+  };
+})();
+
+const MAS_KEYS = ["cara","cuello","manos","vientre"];
+const ZONE2MAS = { cabeza: "cara", mandibula: "cara", cuello: "cuello", hombros: "cuello", brazos: "manos", estomago: "vientre", vientre: "vientre", lumbar: "vientre", caderas: "vientre" };
+function loadMas(){ try{ return JSON.parse(localStorage.getItem("qigong-masaje") || "[]"); }catch(e){ return []; } }
+function saveMas(l){ try{ localStorage.setItem("qigong-masaje", JSON.stringify(l.slice(-1000))); }catch(e){} }
+let msSel = { k: null, a: (()=>{ try{ return localStorage.getItem("qigong-masaje-fondo") || "rain"; }catch(e){ return "rain"; } })() };
+const masSecs = k => k === "todo" ? MAS_KEYS.reduce((a, z) => a + masSecs(z), 0) : MAS[k].steps.reduce((a, s) => a + s[2], 0);
+const masMin = k => Math.round(masSecs(k) / 60);
+function masSuggest(){
+  const k = dayKey(new Date()), today = loadFeel().filter(x => x.d === k).pop(), sug = [], names = [];
+  if(today) (today.zones || []).forEach(z => { const m = ZONE2MAS[z]; if(m && !sug.includes(m)) sug.push(m); const zz = ZONES.find(q => q[0] === z); if(m && zz) names.push(zz[1].toLowerCase()); });
+  if(loadFlow()[k] && !sug.includes("vientre")) sug.push("vientre");
+  return { sug, names, flow: !!loadFlow()[k] };
+}
+function renderMas(){
+  const S = masSuggest();
+  if(!msSel.k) msSel.k = S.sug[0] || "cuello";
+  const opts = MAS_KEYS.map(k => [k, MAS[k].n, MAS[k].d]).concat([["todo", "Completo", "Las cuatro zonas seguidas"]]);
+  $("ms-list").innerHTML = opts.map(([k, n, d]) => `<button class="ms-opt${S.sug.includes(k) ? " sug" : ""}" data-k="${k}" aria-pressed="${k === msSel.k}"><b>${n}<small>${masMin(k)} min</small></b><span>${d}${S.sug.includes(k) ? " · " + masMin(k) + " min" : ""}</span></button>`).join("");
+  let t = "";
+  if(S.names.length) t = `Hoy has marcado tensión en ${S.names.slice(0, 3).join(", ")}. ${S.sug.length > 1 ? "Te he señalado las zonas que mejor encajan." : "Te he señalado la zona que mejor encaja."}`;
+  else if(S.flow) t = "Hoy tienes la regla: el de vientre y lumbar puede sentarte bien.";
+  $("ms-sug").textContent = t; $("ms-sug").hidden = !t;
+  document.querySelectorAll("#ms-amb button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === msSel.a)));
+  const wk = new Date(); wk.setDate(wk.getDate() - 6); const n = loadMas().filter(x => x.d >= dayKey(wk)).length;
+  $("ms-sum").textContent = (msSel.k === "todo" ? "Completo" : MAS[msSel.k].n) + " · " + masMin(msSel.k) + " min" + (n ? ` · ${n} esta semana` : "");
+}
+$("go-mas").addEventListener("click", () => { renderMas(); show("masaje"); });
+$("ms-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
+$("ms-list").addEventListener("click", e => { const b = e.target.closest(".ms-opt"); if(!b) return; msSel.k = b.dataset.k; renderMas(); });
+$("ms-amb").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; msSel.a = b.dataset.v; try{ localStorage.setItem("qigong-masaje-fondo", msSel.a); }catch(e){} renderMas(); });
+let ma = null;
+$("ms-start").addEventListener("click", () => {
+  try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){ audio = null; }
+  ensureAmb();
+  const keys = msSel.k === "todo" ? MAS_KEYS : [msSel.k], steps = [];
+  keys.forEach(z => MAS[z].steps.forEach((s, j) => steps.push({ z, j, t: s[0], h: s[1], s: s[2] })));
+  ma = { key: msSel.k, steps, i: 0, left: steps[0].s * 1000, last: performance.now(), running: true, timer: null, el: 0 };
+  $("ma-top").textContent = msSel.k === "todo" ? "Automasaje completo" : "Automasaje";
+  $("ma-run").hidden = false; $("ma-done").hidden = true; $("ma-end").hidden = false; $("ma-pause").textContent = "Pausa";
+  show("maplay"); medAmbient(msSel.a); ambLevel(true); keepAwake(); chime();
+  maRender(); ma.timer = setInterval(maTick, 250);
+});
+function maRender(){
+  const st = ma.steps[ma.i], nx = ma.steps[ma.i + 1];
+  $("ma-zone").textContent = MAS[st.z].n + " · paso " + (ma.i + 1) + " de " + ma.steps.length;
+  $("ma-title").textContent = st.t; $("ma-how").textContent = st.h;
+  $("ma-fig").innerHTML = (MF[st.z] && MF[st.z][st.j]) || "";
+  $("ma-next").textContent = nx ? "Después: " + nx.t.toLowerCase() : "Es el último paso";
+  maRing();
+}
+function maRing(){ const st = ma.steps[ma.i], f = Math.max(0, ma.left) / (st.s * 1000); $("ma-fg").setAttribute("stroke-dashoffset", String(276.5 * (1 - f))); $("ma-sec").textContent = Math.ceil(Math.max(0, ma.left) / 1000); }
+function maTick(){
+  if(!ma || !ma.running) return; const now = performance.now(); ma.left -= now - ma.last; ma.el += now - ma.last; ma.last = now;
+  if(ma.left <= 0) maNext(); else maRing();
+}
+function maNext(){
+  if(ma.i >= ma.steps.length - 1){ endMa(true); return; }
+  ma.i++; ma.left = ma.steps[ma.i].s * 1000; ma.last = performance.now(); chime(); buzz(120); maRender();
+}
+$("ma-skip").addEventListener("click", () => { if(ma) maNext(); });
+$("ma-pause").addEventListener("click", () => { if(!ma) return; ma.running = !ma.running; ma.last = performance.now(); $("ma-pause").textContent = ma.running ? "Pausa" : "Seguir"; ambLevel(ma.running); });
+$("ma-end").addEventListener("click", () => endMa(false));
+function endMa(finished){
+  if(!ma) return; clearInterval(ma.timer);
+  const doneSecs = ma.el / 1000;
+  if(finished || doneSecs >= 60){ const l = loadMas(); l.push({ d: dayKey(new Date()), ts: Date.now(), z: ma.key, min: Math.max(1, Math.round(doneSecs / 60)), fin: !!finished }); saveMas(l); }
+  ma = null; stopAmbient(); releaseAwake();
+  if(finished){ finale(); $("ma-run").hidden = true; $("ma-done").hidden = false; $("ma-end").hidden = true; }
+  else { renderMas(); show("masaje"); }
+}
+$("ma-home").addEventListener("click", () => { show("intro"); refreshIntro(); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && ma && ma.running){ keepAwake(); ambLevel(true); } });
 
 buildGuide();
 
