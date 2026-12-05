@@ -233,6 +233,83 @@ body.night #voice-toggle{display:none}
 .lp-bot{display:flex;justify-content:center}
 .lp-btn{font:inherit;color:#fff;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.55rem 1.1rem;min-height:2.8rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
+/* Cómo estoy */
+.feel{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 2.5rem);z-index:81;background:var(--bg);border-radius:1.5rem 1.5rem 0 0;padding:1.2rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom,0px));overflow-y:auto;max-width:34rem;margin:0 auto;display:flex;flex-direction:column;gap:.85rem;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:feelup .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes feelup{from{transform:translateY(100%)}to{transform:none}}
+#feel-bg{z-index:80}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4)}
+.feel-pop{position:fixed;left:1.25rem;right:1.25rem;top:50%;transform:translateY(-50%);z-index:81;max-width:22rem;margin:0 auto;background:var(--bg);border-radius:1.4rem;padding:1.4rem 1.3rem 1.2rem;box-shadow:0 14px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:.7rem;text-align:center;animation:popin .25s cubic-bezier(.2,.8,.2,1)}
+.feel-pop[hidden]{display:none}
+.feel-pop h2{font-size:1.45rem;margin:0}
+.feel-pop p{margin:0;color:var(--soft);font-size:.95rem}
+.feel-pop .btn{width:100%}
+.feel-pop .later{background:none;border:none;font:inherit;color:var(--soft);padding:.5rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@keyframes popin{from{opacity:0;transform:translateY(-46%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.feel-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.feel-top h2{font-size:1.6rem}
+.feel-sub{margin:-.4rem 0 .2rem;font-size:.92rem}
+.feel-h{font-family:var(--display);font-size:1.12rem;margin:1.1rem 0 0;padding-top:1.1rem;border-top:1px solid var(--track)}
+.feel-sub + .feel-h{border-top:none;padding-top:0;margin-top:.4rem}
+.feel-h .soft{font-family:var(--body);font-size:.85rem;font-weight:400}
+.feel-body{display:flex;gap:.8rem;align-items:flex-start}
+.bodymap{width:42%;max-width:10rem;flex:none}
+.bm-sil{fill:var(--bg2);stroke:var(--track);stroke-width:2;pointer-events:none}
+.bm-hair{fill:color-mix(in srgb, var(--track) 70%, var(--bg2))}
+.bm-z{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all}
+.bm-z.on{fill:color-mix(in srgb, var(--dawn) 65%, transparent);stroke:var(--dawn);stroke-width:1.5}
+.bm-z:focus{outline:none}
+.bm-z:focus-visible{stroke:var(--jade);stroke-width:2;outline:none}
+.feel-zones{flex:1;display:flex;flex-wrap:wrap;gap:.35rem}
+.feel-zones button,.scale button,.emo{font:inherit;border:1.5px solid var(--track);background:none;color:var(--ink);border-radius:999px;cursor:pointer}
+.feel-zones button{font-size:.85rem;padding:.35rem .7rem;min-height:2.3rem}
+.feel-zones button[aria-pressed="true"]{background:var(--dawn);border-color:var(--dawn);color:#2a1e12}
+.emo-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.emo{border-radius:1rem;padding:.6rem .75rem;text-align:left;display:flex;flex-direction:column;gap:.1rem;--e:var(--jade)}
+.emo b{font-weight:600;display:flex;align-items:center;gap:.45rem}
+.emo b::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--e)}
+.emo span{font-size:.78rem;color:var(--soft)}
+.emo[aria-pressed="true"]{border-color:var(--e);background:color-mix(in srgb, var(--e) 16%, transparent)}
+.scale{display:flex;gap:.35rem}
+.scale button{flex:1;border-radius:.8rem;padding:.45rem .2rem;min-height:3rem;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;color:var(--soft)}
+.scale button b{font-family:var(--display);font-size:1.15rem;color:var(--ink)}
+.scale button[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:var(--btn-ink)}
+.scale button[aria-pressed="true"] b{color:var(--btn-ink)}
+#feel-note{min-height:8.5rem;line-height:1.45;font:inherit;border:1.5px solid var(--track);background:var(--bg2);color:var(--ink);border-radius:.9rem;padding:.6rem .8rem;resize:vertical}
+#feel-save{margin-top:.6rem;width:100%}
+.scale.flow button[aria-pressed="true"]:not([data-v="1"]){background:#C2565A;border-color:#C2565A;color:#fff}
+.scale.flow button{justify-content:center}
+.cy-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center}
+.cy-cal span{font-size:.72rem;color:var(--soft)}
+.cy-cal button{font:inherit;font-size:.82rem;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--track);background:none;color:var(--ink);cursor:pointer;padding:0}
+.cy-cal button.on{background:#C2565A;border-color:#C2565A;color:#fff}
+.cy-cal button.today{border-color:var(--ink)}
+.cy-cal button:disabled{opacity:.3;cursor:default}
+.cy-stats{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.92rem}
+.cy-stats b{font-family:var(--display);font-size:1.1rem}
+.cy-ph{border-top:1px solid var(--track);padding-top:.7rem;font-size:.92rem}
+.cy-month{display:flex;flex-direction:column;gap:.45rem}
+.cy-month + .cy-month{margin-top:.6rem;padding-top:1rem;border-top:1px solid var(--track)}
+.cy-month h4{margin:0;font-family:var(--display);font-size:1.05rem;font-weight:600}
+.cy-cal button.pad{visibility:hidden}
+.cy-ph b{font-family:var(--display)}
+.cy-ph p{margin:.15rem 0 0;color:var(--soft)}
+.feelhist{flex:1;display:flex;flex-direction:column;gap:1.1rem}
+#fh-body{display:flex;flex-direction:column;gap:1.6rem}
+.fh-card{background:var(--bg2);border-radius:1.2rem;padding:1.25rem 1.15rem;display:flex;flex-direction:column;gap:.85rem}
+.fh-card h3{font-family:var(--display);font-size:1.15rem;margin:0}
+.fh-bar{display:grid;grid-template-columns:7.5rem 1fr 1.8rem;gap:.5rem;align-items:center;font-size:.9rem}
+.fh-bar i{height:.6rem;border-radius:.3rem;background:var(--track);overflow:hidden;display:block}
+.fh-bar i b{display:block;height:100%;background:var(--e, var(--dawn))}
+.fh-bar span:last-child{text-align:right;color:var(--soft)}
+.fh-pat{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.6rem;line-height:1.45}
+.fh-days{display:flex;flex-direction:column;gap:.5rem}
+.fh-day{border-top:1px solid var(--track);padding-top:.5rem;font-size:.92rem}
+.fh-day b{font-family:var(--display)}
+.fh-day p{margin:.15rem 0 0;color:var(--soft)}
+.fh-dots{display:flex;gap:.2rem;align-items:center}
+.fh-spark{display:flex;align-items:flex-end;gap:3px;height:3rem}
+.fh-spark i{flex:1;border-radius:2px 2px 0 0;background:var(--jade);min-height:2px}
+
 /* Respiración guiada */
 .breath-cue{position:absolute;left:0;right:0;bottom:18%;text-align:center;font-size:.9rem;color:var(--soft);display:none}
 .session.guided .breath-cue{display:block}
@@ -367,7 +444,7 @@ body.night #voice-toggle{display:none}
       <b>Paisajes</b><span>Mira, escucha y relájate</span>
     </button>
     </div>
-    <button class="guide-link avisos-link" id="open-avisos">Avisos y horarios</button>
+    <div class="intro-links"><button class="guide-link" id="open-feelhist">Cómo estoy</button><button class="guide-link" id="open-avisos">Avisos y horarios</button></div>
   </section>
 
   <!-- Qigong -->
@@ -488,6 +565,13 @@ body.night #voice-toggle{display:none}
     </div>
   </section>
 
+  <!-- Cómo estoy: historial -->
+  <section class="feelhist" id="feelhist" hidden>
+    <div class="guide-top"><button class="chip" id="fh-back">Inicio</button><h2>Cómo estoy</h2></div>
+    <button class="btn primary" id="fh-new">Registrar cómo estoy hoy</button>
+    <div id="fh-body"></div>
+  </section>
+
   <!-- Avisos -->
   <section class="avisos" id="avisos" hidden>
     <div class="guide-top"><button class="chip" id="av-back">Inicio</button><h2>Avisos</h2></div>
@@ -512,6 +596,34 @@ body.night #voice-toggle{display:none}
   </section>
 
 </main>
+
+<div class="sheet-bg" id="feel-bg" hidden></div>
+<div class="feel-pop" id="feel-pop" hidden role="dialog" aria-modal="true" aria-labelledby="fp-title">
+  <h2 id="fp-title">¿Cómo estás hoy?</h2>
+  <p>¿Quieres anotar cómo te sientes? Es menos de un minuto.</p>
+  <button class="btn primary" id="fp-go">Registrar</button>
+  <button class="later" id="fp-later">Ahora no</button>
+</div>
+<div class="feel" id="feel" hidden role="dialog" aria-modal="true" aria-labelledby="feel-title">
+  <div class="feel-top"><h2 id="feel-title">¿Cómo estás hoy?</h2><button class="chip" id="feel-skip">Saltar</button></div>
+  <p class="soft feel-sub">Menos de un minuto. Solo lo verás tú.</p>
+  <h3 class="feel-h">¿Dónde notas tensión o molestia?</h3>
+  <div class="feel-body">
+    <svg class="bodymap" id="bodymap" viewBox="0 0 160 300" role="group" aria-label="Mapa del cuerpo"></svg>
+    <div class="feel-zones" id="feel-zones"></div>
+  </div>
+  <h3 class="feel-h">¿Qué emoción predomina hoy? <span class="soft">(una o dos)</span></h3>
+  <div class="emo-grid" id="emo-grid"></div>
+  <h3 class="feel-h">¿Cómo has dormido?</h3>
+  <div class="scale" id="sc-sleep" data-k="sleep"></div>
+  <h3 class="feel-h">¿Cuánta energía tienes?</h3>
+  <div class="scale" id="sc-energy" data-k="energy"></div>
+  <h3 class="feel-h">¿Tienes la regla hoy?</h3>
+  <div class="scale flow" id="sc-flow" data-k="flow"></div>
+  <h3 class="feel-h">Una nota <span class="soft">(opcional)</span></h3>
+  <textarea id="feel-note" rows="5" placeholder="Algo que quieras recordar de hoy"></textarea>
+  <button class="btn primary" id="feel-save">Guardar</button>
+</div>
 <script>
 const STEPS = [
   {name:"Respiración abdominal", how:"Inspira despacio por la nariz llenando la tripa y suelta el aire largo por la boca."},
@@ -903,7 +1015,7 @@ $("amb-toggle").addEventListener("click", () => {
 renderAmbBtn();
 const volEl = $("amb-vol"); volEl.value = ambVol;
 volEl.addEventListener("input", () => { ambVol = +volEl.value; try{ localStorage.setItem("qigong-vol", String(ambVol)); }catch(e){} ambLevel(running); });
-function show(id){ ["intro","qhome","session","done","guide","history","medit","mplay","avisos","land","lplay"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
+function show(id){ ["intro","qhome","session","done","guide","history","medit","mplay","avisos","land","lplay","feelhist"].forEach(s => $(s).hidden = s!==id); window.scrollTo(0,0); }
 
 function setStep(i, rest = false){
   idx = i; resting = rest; total = (rest ? (i === 0 ? PREP : REST) : DUR)*1000; remaining = total; lastSec = null;
@@ -1518,7 +1630,7 @@ $("open-mhist").addEventListener("click", () => openHistory("m"));
 $("hist-back").addEventListener("click", () => { if(histMode === "m"){ show("medit"); renderMedPick(); renderMedWeek(); } else { show("qhome"); refreshIntro(); } });
 
 /* Copia de seguridad */
-const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice", "qigong-med", "qigong-noche", "qigong-avisos"];
+const BK_KEYS = ["qigong-log", "qigong-skip", "qigong-vol", "qigong-ambient", "qigong-voice", "qigong-med", "qigong-noche", "qigong-avisos", "qigong-sentir", "qigong-regla"];
 function bkMsg(t){ $("bk-msg").textContent = t; }
 $("bk-save").addEventListener("click", async () => {
   const data = {}; BK_KEYS.forEach(k => { try{ const v = localStorage.getItem(k); if(v !== null) data[k] = v; }catch(e){} });
@@ -1543,6 +1655,8 @@ $("bk-file").addEventListener("change", () => {
       const s = Object.assign({}, JSON.parse(j.data["qigong-skip"] || "{}"), loadSkips()); merged.forEach(k => delete s[k]); saveSkips(s);
       const mk = x => x.d + "|" + x.min + "|" + x.t, haveM = new Set(loadMed().map(mk));
       saveMed(loadMed().concat(JSON.parse(j.data["qigong-med"] || "[]").filter(x => x && x.d && !haveM.has(mk(x)))));
+      const haveF = new Set(loadFeel().map(x => x.ts)); saveFeel(loadFeel().concat(JSON.parse(j.data["qigong-sentir"] || "[]").filter(x => x && x.d && !haveF.has(x.ts))).sort((a, b) => a.ts - b.ts));
+      saveFlow(Object.assign({}, JSON.parse(j.data["qigong-regla"] || "{}"), loadFlow()));
       try{ localStorage.setItem("qigong-noche", JSON.stringify([...new Set(loadNight().concat(JSON.parse(j.data["qigong-noche"] || "[]")))].sort())); }catch(e){}
       ["qigong-vol", "qigong-ambient", "qigong-voice"].forEach(k => { if(j.data[k] != null && localStorage.getItem(k) === null) localStorage.setItem(k, j.data[k]); });
       bkMsg("Copia recuperada: " + incoming.length + (incoming.length === 1 ? " día hecho." : " días hechos."));
@@ -1771,6 +1885,7 @@ function startLand(id){
   lp = { L, S: {}, t0: performance.now(), end: landSel.d ? performance.now() + landSel.d * 60000 : 0, raf: null, last: 0, hideT: null, muted: false };
   $("lp-name").textContent = L.n; $("lp-mute").textContent = "Silenciar";
   show("lplay"); medAmbient(L.snd); ambLevel(true); keepAwake(); lpShowUI();
+  landMusic(id);
   // Vídeos: paisaje-<id>.mp4 o varios paisaje-<id>-1.mp4, -2… que se encadenan con fundidos, al estilo de los vídeos aéreos de relajación
   lp.video = false; lp.clips = []; lp.ci = 0; lp.cur = 0;
   landClips(id).then(list => { if(!lp || lp.L.id !== id || !list.length) return; lp.clips = list; playClip(0); });
@@ -1805,10 +1920,211 @@ function playClip(k){
   }).catch(() => {}); };
   next.load();
 }
-function closeLand(){ if(!lp) return; cancelAnimationFrame(lp.raf); clearTimeout(lp.hideT); lp = null; [$("land-vid"), $("land-vid2")].forEach(v => { v.pause(); v.onended = null; v.removeAttribute("src"); v.load(); v.hidden = true; v.classList.remove("on"); }); $("land-cv").hidden = false; stopAmbient(); releaseAwake(); renderLand(); show("land"); }
+/* Música de cada paisaje: musica-<id>.mp3 junto a la app. Suena por encima de los sonidos de fondo, que bajan. */
+let lmEl = null, lmSrc = null, lmGain = null;
+function landMusic(id){
+  if(!audio || !ambMaster) return;
+  if(!lmEl){ lmEl = new Audio(); lmEl.loop = true; lmEl.preload = "auto"; lmEl.crossOrigin = "anonymous";
+    try{ lmSrc = audio.createMediaElementSource(lmEl); lmGain = audio.createGain(); lmGain.gain.value = 0; lmSrc.connect(lmGain).connect(ambMaster); }catch(e){ lmSrc = null; } }
+  lmEl.src = "musica-" + id + ".mp3";
+  lmEl.oncanplay = () => { lmEl.oncanplay = null; lmEl.play().then(() => {
+    if(!lp || lp.L.id !== id) return;
+    const t = audio.currentTime;
+    if(lmGain){ lmGain.gain.cancelScheduledValues(t); lmGain.gain.setValueAtTime(0, t); lmGain.gain.linearRampToValueAtTime(0.9, t + 3); }
+    if(ambCur) ambCur.g.gain.setTargetAtTime(id === "playa" ? 0.55 : 0.3, t, 1.2);
+  }).catch(() => {}); };
+  lmEl.onerror = () => {};
+  lmEl.load();
+}
+function stopLandMusic(){
+  if(!lmEl) return;
+  if(lmGain && audio){ const t = audio.currentTime; lmGain.gain.cancelScheduledValues(t); lmGain.gain.setTargetAtTime(0, t, 0.4); }
+  const el = lmEl; setTimeout(() => { el.pause(); el.removeAttribute("src"); el.load(); }, 1500);
+}
+function closeLand(){ if(!lp) return; stopLandMusic(); cancelAnimationFrame(lp.raf); clearTimeout(lp.hideT); lp = null; [$("land-vid"), $("land-vid2")].forEach(v => { v.pause(); v.onended = null; v.removeAttribute("src"); v.load(); v.hidden = true; v.classList.remove("on"); }); $("land-cv").hidden = false; stopAmbient(); releaseAwake(); renderLand(); show("land"); }
 $("lplay").addEventListener("click", e => { if(e.target.closest(".lp-btn")) return; lpShowUI(); });
 $("lp-close").addEventListener("click", closeLand);
 $("lp-mute").addEventListener("click", () => { if(!lp) return; lp.muted = !lp.muted; $("lp-mute").textContent = lp.muted ? "Activar sonido" : "Silenciar"; ambLevel(!lp.muted); lpShowUI(); });
+
+/* ---------- Cómo estoy ---------- */
+const ZONES = [
+  ["cabeza","Cabeza",'<ellipse cx="80" cy="22" rx="14" ry="13"/>'],
+  ["mandibula","Mandíbula",'<ellipse cx="80" cy="39" rx="8" ry="4"/>'],
+  ["cuello","Cuello",'<rect x="73" y="45" width="14" height="10" rx="4"/>'],
+  ["hombros","Hombros",'<ellipse cx="61" cy="64" rx="11" ry="6"/><ellipse cx="99" cy="64" rx="11" ry="6"/>'],
+  ["pecho","Pecho",'<rect x="64" y="70" width="32" height="24" rx="8"/>'],
+  ["brazos","Brazos y manos",'<rect x="36" y="74" width="12" height="92" rx="6"/><rect x="112" y="74" width="12" height="92" rx="6"/>'],
+  ["estomago","Estómago",'<ellipse cx="80" cy="106" rx="14" ry="9"/>'],
+  ["vientre","Bajo vientre",'<ellipse cx="80" cy="134" rx="17" ry="10"/>'],
+  ["lumbar","Zona lumbar",'<rect x="55" y="108" width="7" height="22" rx="3"/><rect x="98" y="108" width="7" height="22" rx="3"/>'],
+  ["caderas","Caderas",'<ellipse cx="55" cy="153" rx="9" ry="10"/><ellipse cx="105" cy="153" rx="9" ry="10"/>'],
+  ["piernas","Piernas y pies",'<rect x="58" y="176" width="20" height="114" rx="8"/><rect x="82" y="176" width="20" height="114" rx="8"/>']
+];
+const EMOS = [
+  ["calma","Alegría o calma","Corazón · Fuego","#D9604A"],
+  ["preocupacion","Preocupación","Bazo · Tierra","#D3A43A"],
+  ["tristeza","Tristeza","Pulmón · Metal","#9AA3AE"],
+  ["miedo","Miedo o inquietud","Riñón · Agua","#3E6E9E"],
+  ["irritacion","Irritación","Hígado · Madera","#4E9A62"]
+];
+const SL = ["Muy mal","Mal","Regular","Bien","Muy bien"], EN = ["Muy baja","Baja","Normal","Buena","Mucha"];
+function loadFeel(){ try{ return JSON.parse(localStorage.getItem("qigong-sentir") || "[]"); }catch(e){ return []; } }
+function saveFeel(l){ try{ localStorage.setItem("qigong-sentir", JSON.stringify(l.slice(-1500))); }catch(e){} }
+let feelSel = null, feelThen = null;
+const FLOW = ["No","Leve","Media","Abundante"];
+function loadFlow(){ try{ return JSON.parse(localStorage.getItem("qigong-regla") || "{}"); }catch(e){ return {}; } }
+function saveFlow(o){ try{ localStorage.setItem("qigong-regla", JSON.stringify(o)); }catch(e){} }
+function keyDate(k){ const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); }
+function dayDiff(a, b){ return Math.round((keyDate(b) - keyDate(a)) / 864e5); }
+// Ciclos: un día de regla empieza ciclo si no hubo regla en los 10 días anteriores
+function cycleInfo(){
+  const fl = loadFlow(), pd = Object.keys(fl).filter(k => fl[k] > 0).sort(), starts = [];
+  pd.forEach((k, i) => { if(i === 0 || dayDiff(pd[i - 1], k) > 10) starts.push(k); });
+  const lens = []; for(let i = 1; i < starts.length; i++){ const n = dayDiff(starts[i - 1], starts[i]); if(n >= 18 && n <= 50) lens.push(n); }
+  const avgLen = lens.length ? Math.round(lens.reduce((a, b) => a + b, 0) / lens.length) : null;
+  const periodLens = starts.map(st => { let n = 0; pd.forEach(k => { const d = dayDiff(st, k); if(d >= 0 && d < 11) n = Math.max(n, d + 1); }); return n; });
+  return { fl, pd: new Set(pd), starts, lens, avgLen, avgPeriod: periodLens.length ? Math.round(periodLens.reduce((a, b) => a + b, 0) / periodLens.length) : null };
+}
+// Fase del ciclo de un día (null si no se puede saber)
+function cyclePhase(k, ci){
+  if(ci.pd.has(k)) return "regla";
+  let prev = null, next = null; ci.starts.forEach(st => { if(st <= k) prev = st; else if(!next) next = st; });
+  if(!prev) return null;
+  const cd = dayDiff(prev, k) + 1, len = next ? dayDiff(prev, next) : ci.avgLen;
+  if(next && dayDiff(prev, next) > 50) return null;
+  if(len && cd > len) return null;
+  if(len && len - cd < 7) return "pre";
+  if(cd <= 13) return "post";
+  return len ? "mitad" : null;
+}
+const PHASES = [["regla","Durante la regla"],["post","Después de la regla"],["mitad","Mitad del ciclo"],["pre","Los 7 días antes de la regla"]];
+function feelDone(){ const k = dayKey(new Date()); return loadFeel().some(x => x.d === k) || (()=>{ try{ return localStorage.getItem("qigong-sentir-salto") === k; }catch(e){ return false; } })(); }
+let feelAuto = false;
+function openFeel(then, auto){
+  feelThen = then || null; feelAuto = !!auto; feelSel = {zones: [], emo: [], sleep: 0, energy: 0};
+  $("bodymap").innerHTML = '<g class="bm-sil"><path d="M85 43 C86.8 44.5 84.3 49.7 86 52 C87.7 54.3 92.0 55.5 95 57 C98.0 58.5 101.2 59.5 104 61 C106.8 62.5 110.0 63.2 112 66 C114.0 68.8 115.0 72.7 116 78 C117.0 83.3 117.3 91.0 118 98 C118.7 105.0 119.3 113.0 120 120 C120.7 127.0 121.3 134.3 122 140 C122.7 145.7 123.8 150.2 124 154 C124.2 157.8 123.8 161.0 123 163 C122.2 165.0 120.2 166.5 119 166 C117.8 165.5 116.8 164.0 116 160 C115.2 156.0 114.8 148.3 114 142 C113.2 135.7 112.0 128.7 111 122 C110.0 115.3 108.8 107.3 108 102 C107.2 96.7 106.7 89.7 106 90 C105.3 90.3 104.8 99.7 104 104 C103.2 108.3 101.0 111.3 101 116 C101.0 120.7 102.5 126.7 104 132 C105.5 137.3 108.7 143.0 110 148 C111.3 153.0 112.0 156.3 112 162 C112.0 167.7 111.0 173.7 110 182 C109.0 190.3 107.2 202.0 106 212 C104.8 222.0 103.8 233.0 103 242 C102.2 251.0 101.2 259.7 101 266 C100.8 272.3 101.3 276.2 102 280 C102.7 283.8 105.3 286.8 105 289 C104.7 291.2 102.5 292.5 100 293 C97.5 293.5 92.0 293.8 90 292 C88.0 290.2 88.5 287.3 88 282 C87.5 276.7 87.5 269.0 87 260 C86.5 251.0 85.7 238.3 85 228 C84.3 217.7 83.7 206.3 83 198 C82.3 189.7 81.5 182.0 81 178 C80.5 174.0 80.3 174.0 80 174 C79.7 174.0 79.5 174.0 79 178 C78.5 182.0 77.7 189.7 77 198 C76.3 206.3 75.7 217.7 75 228 C74.3 238.3 73.5 251.0 73 260 C72.5 269.0 72.5 276.7 72 282 C71.5 287.3 72.0 290.2 70 292 C68.0 293.8 62.5 293.5 60 293 C57.5 292.5 55.3 291.2 55 289 C54.7 286.8 57.3 283.8 58 280 C58.7 276.2 59.2 272.3 59 266 C58.8 259.7 57.8 251.0 57 242 C56.2 233.0 55.2 222.0 54 212 C52.8 202.0 51.0 190.3 50 182 C49.0 173.7 48.0 167.7 48 162 C48.0 156.3 48.7 153.0 50 148 C51.3 143.0 54.5 137.3 56 132 C57.5 126.7 59.0 120.7 59 116 C59.0 111.3 56.8 108.3 56 104 C55.2 99.7 54.7 90.3 54 90 C53.3 89.7 52.8 96.7 52 102 C51.2 107.3 50.0 115.3 49 122 C48.0 128.7 46.8 135.7 46 142 C45.2 148.3 44.8 156.0 44 160 C43.2 164.0 42.2 165.5 41 166 C39.8 166.5 37.8 165.0 37 163 C36.2 161.0 35.8 157.8 36 154 C36.2 150.2 37.3 145.7 38 140 C38.7 134.3 39.3 127.0 40 120 C40.7 113.0 41.3 105.0 42 98 C42.7 91.0 43.0 83.3 44 78 C45.0 72.7 46.0 68.8 48 66 C50.0 63.2 53.2 62.5 56 61 C58.8 59.5 62.0 58.5 65 57 C68.0 55.5 72.3 54.3 74 52 C75.7 49.7 73.2 44.5 75 43 C76.8 41.5 83.2 41.5 85 43 Z"/><ellipse cx="80" cy="27" rx="12.5" ry="15.5"/><path class="bm-hair" d="M80 6 C 66 6 61 16 61 28 C 61 40 60 50 64 56 C 68 58 72 55 72 50 C 70 44 68 36 68 28 C 68 20 74 14 80 14 C 86 14 92 20 92 28 C 92 36 90 44 88 50 C 88 55 92 58 96 56 C 100 50 99 40 99 28 C 99 16 94 6 80 6 Z"/></g>'
+    + ZONES.map(([k, n, s]) => `<g class="bm-z" data-z="${k}" tabindex="0" role="button" aria-label="${n}" aria-pressed="false">${s}</g>`).join("");
+  $("feel-zones").innerHTML = ZONES.map(([k, n]) => `<button data-z="${k}" aria-pressed="false">${n}</button>`).join("") + `<button data-z="ninguna" aria-pressed="false">Ninguna</button>`;
+  $("emo-grid").innerHTML = EMOS.map(([k, n, s, c]) => `<button class="emo" data-e="${k}" style="--e:${c}" aria-pressed="false"><b>${n}</b><span>${s}</span></button>`).join("");
+  ["sleep","energy"].forEach(k => { const L = k === "sleep" ? SL : EN; $(k === "sleep" ? "sc-sleep" : "sc-energy").innerHTML = L.map((t, i) => `<button data-v="${i + 1}" aria-pressed="false"><b>${i + 1}</b>${t}</button>`).join(""); });
+  { const f = loadFlow()[dayKey(new Date())] || 0; feelSel.flow = f + 1; $("sc-flow").innerHTML = FLOW.map((t, i) => `<button data-v="${i + 1}" aria-pressed="${i === f}">${t}</button>`).join(""); }
+  $("feel-note").value = "";
+  $("feel-skip").textContent = feelAuto ? "Ahora no" : "Cerrar";
+  $("feel-save").textContent = "Guardar";
+  $("feel-title").textContent = feelAuto ? (new Date().getHours() < 13 ? "Buenos días. ¿Cómo estás hoy?" : "¿Cómo estás hoy?") : "¿Cómo estás hoy?";
+  $("feel").hidden = false; $("feel-bg").hidden = false; $("feel").scrollTop = 0;
+}
+function toggleZone(z){
+  if(z === "ninguna"){ feelSel.zones = feelSel.zones.includes("ninguna") ? [] : ["ninguna"]; }
+  else { feelSel.zones = feelSel.zones.filter(x => x !== "ninguna"); feelSel.zones = feelSel.zones.includes(z) ? feelSel.zones.filter(x => x !== z) : feelSel.zones.concat(z); }
+  document.querySelectorAll("#feel [data-z]").forEach(el => { const on = feelSel.zones.includes(el.dataset.z); el.setAttribute("aria-pressed", String(on)); el.classList.toggle("on", on); });
+}
+$("feel").addEventListener("click", e => {
+  const z = e.target.closest("[data-z]"); if(z){ toggleZone(z.dataset.z); return; }
+  const em = e.target.closest(".emo"); if(em){ const k = em.dataset.e; if(feelSel.emo.includes(k)) feelSel.emo = feelSel.emo.filter(x => x !== k); else { feelSel.emo.push(k); if(feelSel.emo.length > 2) feelSel.emo.shift(); }
+    document.querySelectorAll(".emo").forEach(b => b.setAttribute("aria-pressed", String(feelSel.emo.includes(b.dataset.e)))); return; }
+  const sb = e.target.closest(".scale button"); if(sb){ const k = sb.parentElement.dataset.k; feelSel[k] = +sb.dataset.v; sb.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === feelSel[k]))); }
+});
+$("bodymap").addEventListener("keydown", e => { const z = e.target.closest("[data-z]"); if(z && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleZone(z.dataset.z); } });
+function closeFeel(){ $("feel").hidden = true; $("feel-bg").hidden = true; const f = feelThen; feelThen = null; if(f) f(); }
+function skipFeel(){ if(feelAuto){ try{ localStorage.setItem("qigong-sentir-salto", dayKey(new Date())); }catch(e){} } closeFeel(); }
+$("feel-skip").addEventListener("click", skipFeel);
+$("feel-bg").addEventListener("click", () => { if(!$("feel-pop").hidden){ closeFeelPop(); feelAuto = true; } skipFeel(); });
+$("feel-save").addEventListener("click", () => {
+  const l = loadFeel(); l.push({ d: dayKey(new Date()), ts: Date.now(), zones: feelSel.zones.filter(z => z !== "ninguna"), emo: feelSel.emo, sleep: feelSel.sleep || null, energy: feelSel.energy || null, note: $("feel-note").value.trim() || null });
+  saveFeel(l);
+  { const fl = loadFlow(), k = dayKey(new Date()), v = (feelSel.flow || 1) - 1; if(v > 0) fl[k] = v; else delete fl[k]; saveFlow(fl); }
+  closeFeel(); if(!$("feelhist").hidden) renderFeelHist();
+});
+// Al abrir la app por primera vez cada día (y al volver a ella en un día nuevo)
+function feelOnOpen(){ if(feelDone() || !$("feel").hidden || !$("feel-pop").hidden) return; if(!$("session").hidden || !$("mplay").hidden || !$("lplay").hidden) return; openFeelPop(); }
+function openFeelPop(){ if(!$("feel-pop").hidden) return; $("fp-title").textContent = new Date().getHours() < 13 ? "Buenos días" : "¿Cómo estás hoy?"; $("feel-pop").hidden = false; $("feel-bg").hidden = false; }
+function closeFeelPop(){ $("feel-pop").hidden = true; }
+$("fp-go").addEventListener("click", () => { closeFeelPop(); openFeel(null, true); });
+$("fp-later").addEventListener("click", () => { closeFeelPop(); feelAuto = true; feelThen = null; skipFeel(); });
+setTimeout(feelOnOpen, 900);
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") setTimeout(feelOnOpen, 600); });
+
+function cycleCard(byDay){
+  const ci = cycleInfo(), today = new Date(), tk = dayKey(today);
+  // Calendario: 8 semanas, de lunes a domingo
+  let cal = "";
+  for(let mo = 2; mo >= 0; mo--){
+    const first = new Date(today.getFullYear(), today.getMonth() - mo, 1), nd = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    let g = "LMXJVSD".split("").map(c => `<span>${c}</span>`).join("") + `<button class="pad" disabled tabindex="-1" aria-hidden="true"></button>`.repeat((first.getDay() + 6) % 7);
+    for(let dd = 1; dd <= nd; dd++){ const d = new Date(first.getFullYear(), first.getMonth(), dd), k = dayKey(d), fut = k > tk;
+      g += `<button data-cy="${k}" class="${ci.pd.has(k) ? "on" : ""}${k === tk ? " today" : ""}" ${fut ? "disabled" : ""} aria-pressed="${ci.pd.has(k)}" aria-label="${dd} de ${MONTHS[d.getMonth()]}">${dd}</button>`; }
+    const mn = MONTHS[first.getMonth()];
+    cal += `<div class="cy-month"><h4>${mn[0].toUpperCase() + mn.slice(1)}${first.getFullYear() !== today.getFullYear() ? " " + first.getFullYear() : ""}</h4><div class="cy-cal">${g}</div></div>`;
+  }
+  const last = ci.starts[ci.starts.length - 1];
+  let stats = "";
+  if(last){ const [y, m, d] = last.split("-").map(Number); stats += `<span>Última regla: <b>${d} ${MONTHS[m - 1].slice(0, 3)}</b></span><span>Día del ciclo: <b>${dayDiff(last, tk) + 1}</b></span>`; }
+  if(ci.avgLen){ stats += `<span>Ciclo medio: <b>${ci.avgLen} días</b></span>`;
+    if(ci.lens.length >= 2 && last){ const n = keyDate(last); n.setDate(n.getDate() + ci.avgLen); if(dayKey(n) >= tk) stats += `<span>Próxima, hacia el <b>${n.getDate()} ${MONTHS[n.getMonth()].slice(0, 3)}</b></span>`; } }
+  // Cómo estás en cada fase (últimos 6 meses)
+  const since = new Date(); since.setDate(since.getDate() - 183); const sk = dayKey(since);
+  const R = Object.keys(byDay).filter(k => k >= sk).map(k => byDay[k]), groups = {}, pats = [];
+  R.forEach(x => { const ph = cyclePhase(x.d, ci); if(ph) (groups[ph] = groups[ph] || []).push(x); });
+  const avgOf = (A, f) => { const v = A.map(x => x[f]).filter(Boolean); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const f1 = n => n.toFixed(1).replace(".", ",");
+  const top = (A, f) => { const c = {}; A.forEach(x => (x[f] || []).forEach(v => c[v] = (c[v] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]; };
+  const known = Object.values(groups).flat();
+  const enPats = [];
+  const rows = PHASES.filter(([k]) => (groups[k] || []).length >= 3).map(([k, n]) => { const A = groups[k], e = avgOf(A, "energy"), sl = avgOf(A, "sleep"), te = top(A, "emo"), tz = top(A, "zones");
+    const eN = te ? EMOS.find(x => x[0] === te[0]) : null, zN = tz ? ZONES.find(z => z[0] === tz[0]) : null;
+    // Patrón: emoción mucho más frecuente en esta fase que en el resto
+    EMOS.forEach(([ek, en]) => { const a = A.filter(x => (x.emo || []).includes(ek)).length, B = known.filter(x => cyclePhase(x.d, ci) !== k), b = B.filter(x => (x.emo || []).includes(ek)).length;
+      if(a >= 3 && B.length >= 3 && a / A.length >= 0.4 && a / A.length >= 1.5 * (b / B.length)) pats.push(`${n}: más ${en.toLowerCase()} (${a} de ${A.length} días, frente a ${Math.round(b / B.length * 100)} % el resto del ciclo).`); });
+    const eAll = avgOf(known.filter(x => cyclePhase(x.d, ci) !== k), "energy"); if(e && eAll && Math.abs(e - eAll) >= 0.5) enPats.push([e - eAll, `${n}: ${e < eAll ? "menos" : "más"} energía (${f1(e)} frente a ${f1(eAll)} el resto del ciclo).`]);
+    return `<div class="cy-ph"><b>${n}</b> <span class="soft">· ${A.length} días</span><p>${[e ? "energía " + f1(e) : "", sl ? "sueño " + f1(sl) : "", eN ? eN[1].toLowerCase() : "", zN ? "tensión en " + zN[1].toLowerCase() : ""].filter(Boolean).join(" · ")}</p></div>`; }).join("");
+  // De la energía, solo la fase más baja y la más alta, para no repetir
+  if(enPats.length){ enPats.sort((x, y) => x[0] - y[0]); const lo = enPats[0], hi = enPats[enPats.length - 1]; if(lo[0] < 0) pats.push(lo[1]); if(hi[0] > 0 && hi !== lo) pats.push(hi[1]); }
+  return { pats, html: `<div class="fh-card"><h3>Ciclo</h3><p class="soft" style="margin:0;font-size:.88rem">Toca los días que has tenido la regla para marcarlos o desmarcarlos. También se guarda al registrar cómo estás.</p>
+    <div id="cy-cal">${cal}</div>${stats ? `<div class="cy-stats">${stats}</div>` : ""}
+    ${rows ? `<h3 style="margin-top:.4rem">Cómo estás en cada fase</h3>${rows}` : `<p class="soft" style="margin:0;font-size:.88rem">Cuando tengas un par de ciclos marcados y varios registros en cada fase, verás aquí cómo cambian tus emociones, tu energía y tu sueño a lo largo del ciclo.</p>`}</div>` };
+}
+function renderFeelHist(){
+  const all = loadFeel(), since = new Date(); since.setDate(since.getDate() - 30); const sk = dayKey(since);
+  const byDay = {}; all.forEach(x => { byDay[x.d] = x; });
+  const days = Object.keys(byDay).filter(k => k >= sk).sort(), L = days.map(k => byDay[k]);
+  const CY = cycleCard(byDay);
+  if(!L.length){ $("fh-body").innerHTML = CY.html + `<p class="soft">Aún no hay registros. La primera vez que abras la app cada día te preguntará cómo estás. También puedes registrarlo ahora.</p>`; return; }
+  const cnt = (arr) => { const c = {}; arr.forEach(v => c[v] = (c[v] || 0) + 1); return c; };
+  const zc = cnt(L.flatMap(x => x.zones || [])), ec = cnt(L.flatMap(x => x.emo || []));
+  const bars = (c, lab, col) => { const tot = L.length; return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `<div class="fh-bar" style="--e:${col(k)}"><span>${lab(k)}</span><i><b style="width:${Math.round(v / tot * 100)}%"></b></i><span>${v}</span></div>`).join("") || `<p class="soft">Sin datos.</p>`; };
+  const avg = k => { const v = L.map(x => x[k]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const spark = k => `<div class="fh-spark">${L.slice(-21).map(x => `<i style="height:${x[k] ? x[k] * 20 : 4}%;opacity:${x[k] ? 1 : .25}"></i>`).join("")}</div>`;
+  // Patrones sencillos: necesitan al menos 3 días en cada grupo
+  const pats = [], night = new Set(loadNight()), qlog = new Set(loadLog()), med = new Set(loadMed().map(x => x.d));
+  const prevKey = k => { const [y, m, d] = k.split("-").map(Number), dt = new Date(y, m - 1, d - 1); return dayKey(dt); };
+  const cmp = (test, field, txtYes, txtNo) => { const a = L.filter(x => x[field] && test(x)), b = L.filter(x => x[field] && !test(x));
+    if(a.length >= 3 && b.length >= 3){ const ma = a.reduce((s, x) => s + x[field], 0) / a.length, mb = b.reduce((s, x) => s + x[field], 0) / b.length;
+      if(Math.abs(ma - mb) >= 0.4) pats.push((ma > mb ? txtYes : txtNo) + ` (${fmt1(ma)} frente a ${fmt1(mb)} de media).`); } };
+  const fmt1 = n => n.toFixed(1).replace(".", ",");
+  cmp(x => night.has(prevKey(x.d)), "sleep", "Duermes mejor las noches que haces el Qigong de noche", "Las noches con Qigong de noche no has dormido mejor, por ahora");
+  cmp(x => med.has(prevKey(x.d)), "sleep", "Duermes mejor cuando meditas el día anterior", "Meditar el día anterior no ha cambiado tu sueño, por ahora");
+  cmp(x => qlog.has(prevKey(x.d)), "energy", "Tienes más energía los días después de hacer el Qigong de mañana", "El Qigong de mañana no ha cambiado tu energía al día siguiente, por ahora");
+  const topZ = Object.entries(zc).sort((a, b) => b[1] - a[1])[0], topE = Object.entries(ec).sort((a, b) => b[1] - a[1])[0];
+  if(topZ && topZ[1] >= 3) pats.push(`La tensión aparece sobre todo en ${ZONES.find(z => z[0] === topZ[0])[1].toLowerCase()} (${topZ[1]} de ${L.length} días).`);
+  CY.pats.forEach(t => pats.push(t));
+  if(topE && topE[1] >= 3){ const e = EMOS.find(x => x[0] === topE[0]); pats.push(`La emoción más frecuente es ${e[1].toLowerCase()} (${e[2]}), ${topE[1]} de ${L.length} días.`); }
+  const zName = k => (ZONES.find(z => z[0] === k) || [0, k])[1], eName = k => (EMOS.find(x => x[0] === k) || [0, k])[1], eCol = k => (EMOS.find(x => x[0] === k) || [0, 0, 0, "#999"])[3];
+  const sa = avg("sleep"), ea = avg("energy");
+  $("fh-body").innerHTML =
+    `<div class="fh-card"><h3>Lo que se repite</h3>${pats.length ? `<ul class="fh-pat">${pats.map(p => `<li>${p}</li>`).join("")}</ul>` : `<p class="soft">Con unos días más de registros aparecerán aquí patrones, como si duermes mejor tras el Qigong de noche.</p>`}</div>` +
+    CY.html +
+    `<div class="fh-card"><h3>Dónde notas tensión</h3>${bars(zc, zName, () => "var(--dawn)")}</div>` +
+    `<div class="fh-card"><h3>Emociones</h3>${bars(ec, eName, eCol)}</div>` +
+    `<div class="fh-card"><h3>Sueño${sa ? ": " + fmt1(sa) + " de media" : ""}</h3>${spark("sleep")}<h3>Energía${ea ? ": " + fmt1(ea) + " de media" : ""}</h3>${spark("energy")}</div>` +
+    `<div class="fh-card"><h3>Últimos días</h3><div class="fh-days">${L.slice(-10).reverse().map(x => { const [y, m, d] = x.d.split("-").map(Number);
+      return `<div class="fh-day"><b>${d} de ${MONTHS[m - 1]}</b>${loadFlow()[x.d] ? ` · <span style="color:#C2565A">regla</span>` : ""}${x.sleep ? " · sueño " + x.sleep : ""}${x.energy ? " · energía " + x.energy : ""}<p>${[(x.emo || []).map(eName).join(", "), (x.zones || []).map(zName).join(", ")].filter(Boolean).join(" · ") || "Sin tensión"}</p>${x.note ? `<p>“${x.note.replace(/[<>&]/g, "")}”</p>` : ""}</div>`; }).join("")}</div></div>` +
+    `<p class="soft" style="font-size:.85rem">Son tus propios registros, de los últimos 30 días. No son un diagnóstico.</p>`;
+}
+$("open-feelhist").addEventListener("click", () => { renderFeelHist(); show("feelhist"); });
+$("fh-body").addEventListener("click", e => { const b = e.target.closest("[data-cy]"); if(!b || b.disabled) return; const fl = loadFlow(), k = b.dataset.cy; if(fl[k]) delete fl[k]; else fl[k] = 2; saveFlow(fl); const y = window.scrollY; renderFeelHist(); window.scrollTo(0, y); });
+$("fh-new").addEventListener("click", () => openFeel(null));
+$("fh-back").addEventListener("click", () => { show("intro"); refreshIntro(); });
 
 buildGuide();
 
